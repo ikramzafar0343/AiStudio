@@ -10,7 +10,7 @@
   const S = NQ.safe = { on: false, step: 0, how: 'app', codes: ['4F7K-22QD', 'M9XA-71LP', 'T3RC-60HV', 'B8WN-15ZE', 'J2YS-94GU', 'K6DM-38TC'] };
   NQ.devices = [['laptop', 'Chrome on Windows', 'Lisbon, Portugal', 'Now', true], ['smartphone', 'Safari on iPhone', 'Lisbon, Portugal', '2 hours ago'], ['laptop', 'Firefox on Mac', 'Porto, Portugal', '6 days ago']].map(([i, n, w, t, me], id) => ({ id: id + 1, i, n, w, t, me: !!me }));
   const SEEN = [['Logged in', 'Chrome on Windows', 'Today, 09:12', true], ['Password changed', 'Chrome on Windows', '3 days ago', true], ['Log in stopped: wrong password, 3 times', 'Unknown browser', '5 days ago', false], ['Logged in', 'Safari on iPhone', '6 days ago', true]];
-  const KEY = 'NAQS HSAM PLEK EY42';   // a made-up setup key, labelled as a sample wherever it shows
+  const KEY = 'OMNI SAMP LEKE Y742';   // a made-up setup key, labelled as a sample wherever it shows
   const drawSafe = (run) => {
     if (!gate('sf')) return; const others = NQ.devices.filter((d) => !d.me).length;
     const steps = S.step === 1 ? `<div class="sf-st"><h3>How do you want to get your code?</h3><div class="seg lt" role="group" aria-label="Where the code comes from"><button type="button" data-sf="how" data-id="app" aria-pressed="${S.how === 'app'}">An authenticator app</button><button type="button" data-sf="how" data-id="mail" aria-pressed="${S.how === 'mail'}">An email to me</button></div><p>${S.how === 'app' ? 'Any authenticator app works. It gives a new six-digit code every thirty seconds, with no signal needed.' : 'We send a six-digit code to your email each time you log in on a new device.'}</p><div class="sf-a"><button class="btn glass sm" type="button" data-sf="stop">Cancel</button><button class="btn lime sm" type="button" data-sf="next">Continue</button></div></div>`
@@ -40,7 +40,7 @@
   const drawTix = (run) => {
     if (!gate('tq')) return;
     $('#tq-l').innerHTML = NQ.tix.length ? NQ.tix.map((t, i) => `<li class="pv in" style="--d:${Math.min(i, 4)}"><button class="tq-h" type="button" data-tq="open" data-id="${t.id}" aria-expanded="${t.id === topen}" aria-controls="tq-${t.id}"><span><b>${esc(t.topic)}</b><small>#${t.id}, ${t.when.toLowerCase()}</small></span>${tagOf(...TST[t.st])}${icon('chevron-down')}</button>
-      <div class="tq-b" id="tq-${t.id}"${t.id === topen ? '' : ' hidden'}><ol>${t.msgs.map(([from, m]) => `<li class="${from}"><span>${from === 'me' ? 'You' : 'Naqsh support'}</span><p>${esc(m)}</p></li>`).join('')}</ol>${t.st === 'closed' ? `<p class="fine">This one is closed. Start a new one if it comes back.</p>` : `<form data-tq-re="${t.id}" novalidate><label class="vh" for="tq-r${t.id}">Add to this conversation</label><textarea id="tq-r${t.id}" rows="2" maxlength="500" placeholder="Add a message" aria-describedby="tq-r${t.id}-e"></textarea><p class="fd-e" id="tq-r${t.id}-e" hidden></p><div><button class="btn line sm" type="button" data-tq="close" data-id="${t.id}">It is solved</button><button class="btn dark sm" type="submit">Send</button></div></form>`}</div></li>`).join('')
+      <div class="tq-b" id="tq-${t.id}"${t.id === topen ? '' : ' hidden'}><ol>${t.msgs.map(([from, m]) => `<li class="${from}"><span>${from === 'me' ? 'You' : 'Ai Omni Suite support'}</span><p>${esc(m)}</p></li>`).join('')}</ol>${t.st === 'closed' ? `<p class="fine">This one is closed. Start a new one if it comes back.</p>` : `<form data-tq-re="${t.id}" novalidate><label class="vh" for="tq-r${t.id}">Add to this conversation</label><textarea id="tq-r${t.id}" rows="2" maxlength="500" placeholder="Add a message" aria-describedby="tq-r${t.id}-e"></textarea><p class="fd-e" id="tq-r${t.id}-e" hidden></p><div><button class="btn line sm" type="button" data-tq="close" data-id="${t.id}">It is solved</button><button class="btn dark sm" type="submit">Send</button></div></form>`}</div></li>`).join('')
       : `<li class="none"><b>No tickets yet</b><p>Ask anything with the form. Most answers come within a working day.</p></li>`;
     if (run) UI.arrive($('#tq-l'));
   };
@@ -79,12 +79,12 @@
 
   // ---------- webhooks ----------
   const EV = [['result.ready', 'A result is ready'], ['result.failed', 'A result failed'], ['credits.low', 'Credits are running low'], ['plan.changed', 'The plan changed']];
-  NQ.hooks = [{ id: 1, url: 'https://shop.example/hooks/naqsh', ev: ['result.ready', 'result.failed'], on: true, tail: '9f2c' }];
+  NQ.hooks = [{ id: 1, url: 'https://shop.example/hooks/ai-omni-suite', ev: ['result.ready', 'result.failed'], on: true, tail: '9f2c' }];
   const SENT = [['result.ready', 200, '4 minutes ago'], ['result.ready', 200, '1 hour ago'], ['result.failed', 500, '3 hours ago'], ['credits.low', 200, 'Yesterday']].map(([ev, code, when], id) => ({ id: id + 1, ev, code, when })); let wseq = 4;
   const drawHooks = (run) => {
     if (!gate('wk')) return;
     $('#wk-l').innerHTML = NQ.hooks.length ? NQ.hooks.map((h) => `<li class="pv in${h.on ? '' : ' idle'}"><div class="wk-u"><code>${esc(h.url)}</code>${sw(`data-wk="on" data-id="${h.id}"`, h.on, 'This address is on')}</div><p>${h.ev.map((k) => `<span>${EV.find((x) => x[0] === k)[1]}</span>`).join('')}</p><div class="wk-s"><span>Signing secret</span><code>whsec &bull;&bull;&bull;&bull; ${h.tail}</code></div><div class="wk-a"><button class="btn line sm" type="button" data-wk="test" data-id="${h.id}"${h.on ? '' : ' disabled'}>${icon('send')}Send a test</button><button class="btn line sm" type="button" data-wk="roll" data-id="${h.id}">New secret</button><button class="rnd" type="button" data-wk="rm" data-id="${h.id}" aria-label="Remove this address">${icon('trash')}</button></div></li>`).join('')
-      : `<li class="none"><b>No address yet</b><p>Add one and Naqsh tells your server the moment something happens.</p></li>`;
+      : `<li class="none"><b>No address yet</b><p>Add one and Ai Omni Suite tells your server the moment something happens.</p></li>`;
     $('#wk-ev').innerHTML = EV.map(([k, n], i) => `<label><input type="checkbox" name="ev" value="${k}"${i < 2 ? ' checked' : ''}><span>${n}</span></label>`).join('');
     $('#wk-d').innerHTML = SENT.map((s) => `<li><code>${s.ev}</code><span>${s.when}</span>${tagOf(s.code === 200 ? 'ok' : 'bad', s.code === 200 ? 'Got it, 200' : 'Failed, 500')}${s.code === 200 ? '<i></i>' : `<button class="btn line sm" type="button" data-wk="again" data-id="${s.id}">Send again</button>`}</li>`).join('');
     if (run) UI.arrive($('#wk-l'));
@@ -94,7 +94,7 @@
     else if (a === 'test') { SENT.unshift({ id: ++wseq, ev: 'result.ready', code: 200, when: 'Just now' }); drawHooks(); UI.toast('Test sent. In this preview nothing leaves the page.'); }
     else if (a === 'again') { const s = SENT.find((x) => x.id === id); s.code = 200; s.when = 'Just now'; drawHooks(); UI.toast('Sent again, and it went through.'); $('#ap-webhooks h1').focus(); }
     else if (a === 'roll') UI.ask({ title: 'Make a new signing secret?', lines: ['The old secret stops working right away.', 'In the real product the new one is shown once, and only its last four characters afterwards.'], yes: 'Make a new secret', note: NOTE, run: () => { h.tail = (Math.random().toString(16) + '0000').slice(2, 6); drawHooks(); UI.toast('New secret made.'); $(`[data-wk="roll"][data-id="${id}"]`).focus(); } });
-    else UI.ask({ title: 'Remove this address?', lines: [`<code>${esc(h.url)}</code>`, 'Naqsh stops sending events to it.'], yes: 'Remove it', danger: true, note: NOTE, run: () => { NQ.hooks.splice(NQ.hooks.indexOf(h), 1); drawHooks(); UI.toast('Address removed.'); $('#ap-webhooks h1').focus(); } }); });
+    else UI.ask({ title: 'Remove this address?', lines: [`<code>${esc(h.url)}</code>`, 'Ai Omni Suite stops sending events to it.'], yes: 'Remove it', danger: true, note: NOTE, run: () => { NQ.hooks.splice(NQ.hooks.indexOf(h), 1); drawHooks(); UI.toast('Address removed.'); $('#ap-webhooks h1').focus(); } }); });
   $('#f-wk').addEventListener('submit', (e) => { e.preventDefault(); const u = $('#wk-url'), ev = $$('[name="ev"]:checked', e.target).map((c) => c.value);
     if (!err(u, /^https:\/\/[^\s/]+\.[^\s]+$/.test(u.value.trim()) ? (ev.length ? '' : 'Pick at least one event.') : 'Enter an address that starts with https://')) return;
     NQ.hooks.push({ id: ++wseq, url: u.value.trim(), ev, on: true, tail: (Math.random().toString(16) + '0000').slice(2, 6) }); u.value = ''; drawHooks(); UI.toast('Address added.'); $('#ap-webhooks h1').focus(); });
@@ -104,7 +104,7 @@
   const OPT = { image: ['Size', ['1024 by 1024', '1536 by 1024', '1024 by 1536']], video: ['Length', ['5 seconds', '8 seconds']], voice: ['Voice', ['Warm, low', 'Bright, quick', 'Calm, slow']], music: ['Length', ['10 seconds', '20 seconds', '30 seconds']] };
   const P = { t: 'txt2img', line: '', opt: 0, tab: 'req', busy: false, out: null }, slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '_');
   const body = () => { const t = tool(P.t), o = OPT[t.out], obj = { tool: P.t, line: P.line || t.ex || 'Write a line', ...(o ? { [slug(o[0])]: slug(o[1][P.opt] || o[1][0]) } : {}) }; return JSON.stringify(obj, null, 2); };
-  const req = () => `curl https://api.naqsh.example/v1/results \\\n  -H "Authorization: Bearer YOUR_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '${body().replace(/\n/g, '\n  ')}'`;
+  const req = () => `curl https://api.aiomnisuite.example/v1/results \\\n  -H "Authorization: Bearer YOUR_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '${body().replace(/\n/g, '\n  ')}'`;
   const drawPlay = (run) => {
     if (!gate('pgd')) return; const t = tool(P.t), o = OPT[t.out];
     if (run || !$('#pgd-tool').options.length) { $('#pgd-tool').innerHTML = TOOLS.map((x) => `<option value="${x.id}"${x.id === P.t ? ' selected' : ''}>${x.n}</option>`).join(''); $('#pgd-line').value = P.line; }

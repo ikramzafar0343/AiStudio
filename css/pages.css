@@ -1,4 +1,4 @@
-/* Naqsh inner pages: plans, one tool, sign up, log in, dashboard, library, credits and billing */
+/* Ai Omni Suite inner pages: plans, one tool, sign up, log in, dashboard, library, credits and billing */
 #site.bare > .nav, #site.bare > .ft, #site.bare > .skip { display: none; }
 .pg h1:focus { outline: 0; }
 .nav-l { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 99px; font-size: 15px; font-weight: 600; transition: background .3s; } .nav-l:hover { background: rgba(255, 255, 255, .16); } .nav.pin .nav-l:hover { background: rgba(0, 0, 0, .06); }

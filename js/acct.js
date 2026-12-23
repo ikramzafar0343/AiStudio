@@ -150,7 +150,7 @@
     else if (d.f) { f = d.f; drawLib(true); }
     else if ('clear' in d) { f = 'all'; q = ''; $('#lb-q').value = ''; drawLib(true); }
     else if (d.to) toPlan(d.to);
-    else if ('addcard' in d) ask({ title: 'Add a card', lines: ['In the real app this opens the payment provider\'s own secure page. Card details are typed there and never on Naqsh.', 'That page is not connected in this preview.'] });
+    else if ('addcard' in d) ask({ title: 'Add a card', lines: ['In the real app this opens the payment provider\'s own secure page. Card details are typed there and never on Ai Omni Suite.', 'That page is not connected in this preview.'] });
     else if ('out' in d) { NQ.user = null; NQ.want = ''; NQ.emit(); location.hash = '#top'; toast('You are logged out.'); }
     else if (d.eye) { const i = $('#' + d.eye), on = i.type === 'password'; i.type = on ? 'text' : 'password'; eye(b, on); }
   });

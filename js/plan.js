@@ -89,7 +89,7 @@
   });
 
   // ---------- something broke ----------
-  const er = $('#pg-error'), ref = () => 'NQ-' + Array.from({ length: 8 }, () => '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random() * 32)]).join('');
+  const er = $('#pg-error'), ref = () => 'AO-' + Array.from({ length: 8 }, () => '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random() * 32)]).join('');
   er.addEventListener('click', (e) => {
     const b = e.target.closest('[data-er-again], [data-er-copy]'); if (!b) return;
     if ('erCopy' in b.dataset) return UI.copy($('#er-id').textContent, 'Reference copied.');

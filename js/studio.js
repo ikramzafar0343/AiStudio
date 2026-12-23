@@ -4,7 +4,7 @@ class Studio {
     this.root = root; this.demo = demo; if (demo) this.credits = 120; else { Object.defineProperty(this, 'credits', { get: () => NQ.credits, set: (v) => { NQ.credits = v; } }); addEventListener('nq', () => this.root.isConnected && this.$('cr') && this.pay()); } this.items = []; this.job = 0; this.opts = {}; this.tab = 'create';
     const groups = ['Image', 'Video', 'Voice', 'Music', '3D'];
     root.innerHTML = `
-      <aside class="st-side"><div class="st-brand"><svg class="logo-m" aria-hidden="true"><use href="#logo"></use></svg><b>Naqsh</b></div>
+      <aside class="st-side"><div class="st-brand"><svg class="logo-m" aria-hidden="true"><use href="#logo"></use></svg><b>Ai Omni Suite</b></div>
         <nav aria-label="Tools">${groups.map((g) => `<div class="st-g"><span>${g}</span>${TOOLS.filter((t) => t.g === g).map((t) => `<button type="button" data-tool="${t.id}">${icon(t.i)}<span>${t.n}</span><em aria-hidden="true">${t.cost}</em></button>`).join('')}</div>`).join('')}</nav>
         <div class="st-cr"><div><span>Credits left</span><b data-cr>120</b></div><i><u data-crbar></u></i><button type="button" class="st-more" data-more>Get more credits</button></div></aside>
       <section class="st-main"><header class="st-top"><div><b data-name></b><span data-desc></span></div>

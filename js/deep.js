@@ -1,7 +1,7 @@
 // One guide, one use case, the compare page and the page for bigger teams
 {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const { esc, cr } = UI, slug = () => location.hash.split('-').slice(1).join('-'), title = (t) => { document.title = `${t} | Naqsh`; };
+  const { esc, cr } = UI, slug = () => location.hash.split('-').slice(1).join('-'), title = (t) => { document.title = `${t} | Ai Omni Suite`; };
   const go = (id, line, label, cls = 'lime') => `<a class="btn ${cls} arr" href="#app" data-tool="${id}" data-line="${esc(line)}">${label}<i>${icon('arrow-up-right')}</i></a>`;
 
   // ---------- one guide ----------
@@ -57,7 +57,7 @@
     $('#cm-f').innerHTML = KINDS.map((k) => `<button type="button" data-cm="${k}" aria-pressed="${on.has(k)}">${k}</button>`).join('');
     const rows = [['Logins to remember', n, 1], ['Bills each month', n, 1], ['Credit balances to watch', n, 1], ['Places your results end up', n, 1]];
     $('#cm-b').innerHTML = `<div class="cm-c"><h2>Separate apps</h2><p>${n} ${w(n, 'app', 'apps')} for ${[...on].join(', ').toLowerCase() || 'nothing yet'}</p><ul>${rows.map(([t, a]) => `<li><span>${t}</span><b>${a}</b></li>`).join('')}<li><span>Moving a result to the next tool</span><b class="tx2">${n > 1 ? 'Download, then upload' : 'Not needed'}</b></li></ul></div>
-      <div class="cm-c us"><h2>Naqsh</h2><p>One studio for ${n === 5 ? 'all five' : n ? `those ${w(n, 'one', n === 2 ? 'two' : n === 3 ? 'three' : 'four')}` : 'all five'}${n < 5 && n ? ', and the rest when you need them' : ''}</p><ul>${rows.map(([t, , b]) => `<li><span>${t}</span><b>${b}</b></li>`).join('')}<li><span>Moving a result to the next tool</span><b class="tx2">One click</b></li></ul></div>
+      <div class="cm-c us"><h2>Ai Omni Suite</h2><p>One studio for ${n === 5 ? 'all five' : n ? `those ${w(n, 'one', n === 2 ? 'two' : n === 3 ? 'three' : 'four')}` : 'all five'}${n < 5 && n ? ', and the rest when you need them' : ''}</p><ul>${rows.map(([t, , b]) => `<li><span>${t}</span><b>${b}</b></li>`).join('')}<li><span>Moving a result to the next tool</span><b class="tx2">One click</b></li></ul></div>
       <p class="cm-s">${n <= 1 ? 'With one kind of work, a single specialised app may be all you need. One studio starts to pay off from the second kind.' : `That is ${n - 1} fewer ${w(n - 1, 'login', 'logins')}, ${w(n - 1, 'bill', 'bills')} and ${w(n - 1, 'balance', 'balances')} to keep track of.`}</p>`;
     $('#cm-r').innerHTML = ROWS.map(([a, b, c]) => `<tr><th scope="row">${a}</th><td>${b}</td><td>${c}</td></tr>`).join('');
   };

@@ -11,7 +11,7 @@
   NQ.follow = new Set();
   const drawMaker = () => { const id = location.hash.slice(7), m = MAKERS[id]; if (!m) return location.replace('#explore');
     const main = $('#pg-maker'), top = {}; m.lines.forEach(([t]) => { top[tool(t).n] = (top[tool(t).n] || 0) + 1; }); const on = NQ.follow.has(id);
-    main.style.setProperty('--hue', m.hue); main.style.setProperty('--ink', m.ink); $('#mkr-h').textContent = m.n; $('#mkr-v').innerHTML = id === 'mira' && UI.badge ? UI.badge('ok', 'Verified maker', 'badge-check') : ''; document.title = `${m.n} | Made with Naqsh`;
+    main.style.setProperty('--hue', m.hue); main.style.setProperty('--ink', m.ink); $('#mkr-h').textContent = m.n; $('#mkr-v').innerHTML = id === 'mira' && UI.badge ? UI.badge('ok', 'Verified maker', 'badge-check') : ''; document.title = `${m.n} | Made with Ai Omni Suite`;
     $('#mkr-i').textContent = m.n.split(' ').map((w) => w[0]).join(''); $('#mkr-w').textContent = m.what;
     $('#mkr-f').innerHTML = `<button class="btn ${on ? 'line' : 'dark'}" type="button" data-mkr="follow" aria-pressed="${on}">${on ? 'Following' : 'Follow'}</button><button class="btn line" type="button" data-mkr="copy">${icon('link')}Copy the link</button>`;
     $('#mkr-n').innerHTML = [[m.lines.length, 'shared results'], [Object.keys(top).sort((a, b) => top[b] - top[a])[0], 'used most'], [m.since, 'sharing since']].map(([v, k]) => `<li><b>${v}</b><span>${k}</span></li>`).join('');
@@ -19,7 +19,7 @@
     $('#mkr-o').innerHTML = Object.entries(MAKERS).filter(([k]) => k !== id).map(([k, o]) => `<a href="#maker-${k}"><i style="background:${o.hue};color:${o.ink}">${o.n.split(' ').map((w) => w[0]).join('')}</i><span><b>${o.n}</b>${o.what}</span>${arrow}</a>`).join(''); };
   view('maker', drawMaker);
   $('#pg-maker').addEventListener('click', (e) => { const b = e.target.closest('[data-mkr]'); if (!b) return; const id = location.hash.slice(7);
-    if (b.dataset.mkr === 'copy') return UI.copy(`naqsh.example/maker/${id}`, 'Link copied. The address is an example.');
+    if (b.dataset.mkr === 'copy') return UI.copy(`aiomnisuite.example/maker/${id}`, 'Link copied. The address is an example.');
     NQ.follow.has(id) ? NQ.follow.delete(id) : NQ.follow.add(id); drawMaker(); UI.toast(NQ.follow.has(id) ? `You follow ${MAKERS[id].n}.` : 'Unfollowed.'); $('[data-mkr="follow"]').focus(); });
   const strip = document.createElement('section'); strip.className = 'wrap mkr-s'; strip.innerHTML = `<h2>People who share</h2><p>Sample profiles, to show how a maker's page looks.</p><nav aria-label="Makers">${Object.entries(MAKERS).map(([k, o]) => `<a href="#maker-${k}"><i style="background:${o.hue};color:${o.ink}">${o.n.split(' ').map((w) => w[0]).join('')}</i><span><b>${o.n}</b>${o.what}</span>${arrow}</a>`).join('')}</nav>`;
   $('#pg-explore').appendChild(strip);
@@ -36,17 +36,17 @@
   ];
   const TAG = { new: 'New', better: 'Improved', fixed: 'Fixed' };
   view('post', () => { const N = UI.NEWS, i = +location.hash.slice(6) - 1, p = N[i]; if (!p) return location.replace('#news'); const [tag, ver, h, d] = p, m = MORE[i] || [d, '', 'news', 'All news'];
-    $('#pst-h').textContent = h; document.title = `${h} | Naqsh`; $('#pst-m').innerHTML = `<span class="tg ${tag}">${TAG[tag]}</span><span>${ver}</span>`; $('#pst-d').textContent = d;
+    $('#pst-h').textContent = h; document.title = `${h} | Ai Omni Suite`; $('#pst-m').innerHTML = `<span class="tg ${tag}">${TAG[tag]}</span><span>${ver}</span>`; $('#pst-d').textContent = d;
     $('#pst-b').innerHTML = `<p>${m[0]}</p>${m[1] ? `<p>${m[1]}</p>` : ''}<a class="btn dark arr" href="#${m[2]}">${m[3]}<i>${arrow}</i></a>`;
     $('#pst-n').innerHTML = [[i - 1, 'Newer'], [i + 1, 'Older']].map(([j, l]) => (N[j] ? `<a href="#post-${j + 1}"><small>${l}</small><b>${N[j][2]}</b></a>` : '<span></span>')).join(''); });
 
   // ---------- integrations ----------
-  const ADDR = 'https://mcp.naqsh.example/mcp';
-  const WAYS = [['claude', 'Claude', 'Ask for a picture, a clip or a voice in the middle of a conversation.', ['Open Settings, then Connectors.', 'Choose Add custom connector.', 'Paste the address and log in to Naqsh.'], ADDR],
-    ['code', 'Claude Code', 'Make the pictures and sounds a project needs without leaving the terminal.', ['Run the command once.', 'Log in when the browser opens.', 'Ask for what you need by name.'], `claude mcp add --transport http naqsh ${ADDR}`],
-    ['cursor', 'Cursor', 'Fill a design with real pictures while you build it.', ['Open .cursor/mcp.json in the project.', 'Add the block below.', 'Restart the editor and log in.'], `{\n  "mcpServers": {\n    "naqsh": { "url": "${ADDR}" }\n  }\n}`],
+  const ADDR = 'https://mcp.aiomnisuite.example/mcp';
+  const WAYS = [['claude', 'Claude', 'Ask for a picture, a clip or a voice in the middle of a conversation.', ['Open Settings, then Connectors.', 'Choose Add custom connector.', 'Paste the address and log in to Ai Omni Suite.'], ADDR],
+    ['code', 'Claude Code', 'Make the pictures and sounds a project needs without leaving the terminal.', ['Run the command once.', 'Log in when the browser opens.', 'Ask for what you need by name.'], `claude mcp add --transport http ai-omni-suite ${ADDR}`],
+    ['cursor', 'Cursor', 'Fill a design with real pictures while you build it.', ['Open .cursor/mcp.json in the project.', 'Add the block below.', 'Restart the editor and log in.'], `{\n  "mcpServers": {\n    "ai-omni-suite": { "url": "${ADDR}" }\n  }\n}`],
     ['any', 'Any MCP client', 'Anything that speaks MCP over HTTP can use the same address.', ['Add a server with the address below.', 'Send your API key as a bearer token.', 'List the tools and call one.'], `${ADDR}\nAuthorization: Bearer YOUR_KEY`],
-    ['api', 'Your own code', 'One request in, one result out, from any language.', ['Make a key on the API page.', 'Send a line to the results address.', 'Wait for the webhook, or ask again.'], `curl https://api.naqsh.example/v1/results \\\n  -H "Authorization: Bearer YOUR_KEY" \\\n  -d '{"tool":"txt2img","line":"A red kite over a grey sea"}'`]];
+    ['api', 'Your own code', 'One request in, one result out, from any language.', ['Make a key on the API page.', 'Send a line to the results address.', 'Wait for the webhook, or ask again.'], `curl https://api.aiomnisuite.example/v1/results \\\n  -H "Authorization: Bearer YOUR_KEY" \\\n  -d '{"tool":"txt2img","line":"A red kite over a grey sea"}'`]];
   let way = 'claude';
   const drawWays = () => { const w = WAYS.find((x) => x[0] === way);
     $('#itg-t').innerHTML = WAYS.map(([k, n]) => `<button type="button" role="tab" id="itg-t-${k}" aria-selected="${k === way}" aria-controls="itg-p" tabindex="${k === way ? 0 : -1}" data-itg="${k}">${n}</button>`).join('');
@@ -61,7 +61,7 @@
   // ---------- careers ----------
   const ROLES = [['Product engineer', 'Engineering', 'Remote', 'Builds the studio people use every day, from the first sketch to the last pixel.', ['You have shipped an app people pay for', 'You care how a slow connection feels', 'You write as clearly as you code']],
     ['Designer for the studio', 'Design', 'Remote', 'Owns how fourteen very different tools feel like one calm place.', ['You can show work that is in real hands', 'You prototype your own ideas', 'You cut more than you add']],
-    ['Support lead', 'Support', 'Remote, European hours', 'Answers the people who use Naqsh, and turns what they say into fixes.', ['You have run a support inbox before', 'You explain money matters kindly', 'You notice the same question twice']]];
+    ['Support lead', 'Support', 'Remote, European hours', 'Answers the people who use Ai Omni Suite, and turns what they say into fixes.', ['You have run a support inbox before', 'You explain money matters kindly', 'You notice the same question twice']]];
   let role = -1;
   const drawRoles = () => { $('#crr-l').innerHTML = ROLES.map(([n, team, where, d, need], i) => `<li class="pv in${i === role ? ' on' : ''}" style="--d:${i}"><button type="button" data-crr="${i}" aria-expanded="${i === role}" aria-controls="crr-${i}"><b>${n}</b><span>${team}</span><span>${where}</span>${icon('plus')}</button><div id="crr-${i}"${i === role ? '' : ' hidden'}><p>${d}</p><ul>${need.map((x) => `<li>${icon('check')}${x}</li>`).join('')}</ul><a class="btn dark sm" href="#contact">Write to us about this role</a></div></li>`).join(''); };
   $('#pg-careers').addEventListener('click', (e) => { const b = e.target.closest('[data-crr]'); if (!b) return; const i = +b.dataset.crr; role = role === i ? -1 : i; drawRoles(); $(`[data-crr="${i}"]`).focus(); });
@@ -70,15 +70,15 @@
   // ---------- press kit ----------
   const INK = [['Black', '#0b0b0c', '#fff'], ['Lime', '#d4f35a', '#0b0b0c'], ['Blue', '#1f6fe5', '#fff'], ['Page', '#f2f2ef', '#0b0b0c']], cs = getComputedStyle(document.documentElement);
   [['--k', 0], ['--lime', 1], ['--blue', 2], ['--page', 3]].forEach(([v, i]) => { const x = cs.getPropertyValue(v).trim(); if (/^#[0-9a-f]{3,8}$/i.test(x)) INK[i][1] = x; });
-  const ABOUT = ['Naqsh is an AI studio that makes pictures, video, voice, music and 3D from one line.', 'Naqsh is an AI studio with fourteen tools in one place and one balance of credits. Write one line, pick a tool, and get a picture, a clip, a voice, a piece of music or a 3D object back.'];
+  const ABOUT = ['Ai Omni Suite is an AI studio that makes pictures, video, voice, music and 3D from one line.', 'Ai Omni Suite is an AI studio with fourteen tools in one place and one balance of credits. Write one line, pick a tool, and get a picture, a clip, a voice, a piece of music or a 3D object back.'];
   $('#prs-c').innerHTML = INK.map(([n, hex, ink]) => `<li><button type="button" data-prs="${hex}" style="background:${hex};color:${ink}" aria-label="Copy ${n}, ${hex}"><b>${n}</b><span>${hex.toUpperCase()}</span>${icon('copy')}</button></li>`).join('');
   $('#prs-a').innerHTML = ABOUT.map((t, i) => `<li><small>${i ? 'In two sentences' : 'In one sentence'}</small><p>${t}</p><button class="btn line sm" type="button" data-prs-t="${i}">${icon('copy')}Copy</button></li>`).join('');
   $('#pg-press').addEventListener('click', (e) => { const b = e.target.closest('[data-prs], [data-prs-t]'); if (!b) return; b.dataset.prs ? UI.copy(b.dataset.prs.toUpperCase(), `${b.dataset.prs.toUpperCase()} copied.`) : UI.copy(ABOUT[+b.dataset.prsT], 'Text copied.'); });
 
   // ---------- site map ----------
   const MAP = [['Start', [['top', 'Home'], ['plans', 'Pricing'], ['compare', 'Compare'], ['sales', 'Bigger teams'], ['signup', 'Create an account'], ['login', 'Log in']]], ['Tools', TOOLS.map((t) => ['tool-' + t.id, t.n])],
-    ['Learn', [['all-tools', 'All tools'], ['uses', 'Use cases'], ['guides', 'Guides'], ['templates', 'Presets'], ['gallery', 'Sample work'], ['explore', 'Made with Naqsh'], ['help', 'Questions']]],
-    ['Build', [['integrations', 'Integrations'], ['docs', 'API docs'], ['status', 'Status'], ['security', 'Security'], ['pieces', 'Interface pieces']]], ['Naqsh', [['about', 'About'], ['news', "What's new"], ['careers', 'Careers'], ['press', 'Press kit'], ['affiliate', 'Affiliates'], ['contact', 'Contact'], ['emails', 'Emails we send']]],
+    ['Learn', [['all-tools', 'All tools'], ['uses', 'Use cases'], ['guides', 'Guides'], ['templates', 'Presets'], ['gallery', 'Sample work'], ['explore', 'Made with Ai Omni Suite'], ['help', 'Questions']]],
+    ['Build', [['integrations', 'Integrations'], ['docs', 'API docs'], ['status', 'Status'], ['security', 'Security'], ['pieces', 'Interface pieces']]], ['Ai Omni Suite', [['about', 'About'], ['news', "What's new"], ['careers', 'Careers'], ['press', 'Press kit'], ['affiliate', 'Affiliates'], ['contact', 'Contact'], ['emails', 'Emails we send']]],
     ['Your account', [['dashboard', 'Dashboard'], ['library', 'Library'], ['activity', 'Activity'], ['history', 'Line history'], ['billing', 'Credits and billing'], ['account', 'Account'], ['safety', 'Log in safety'], ['tickets', 'Support tickets'], ['api', 'API'], ['webhooks', 'Webhooks'], ['playground', 'API playground']]],
     ['Small print', [['terms', 'Terms'], ['privacy', 'Privacy'], ['refunds', 'Refunds'], ['delivery', 'Delivery and cancellation'], ['disclaimer', 'Disclaimers'], ['rules', 'Acceptable use'], ['cookies', 'Cookies'], ['licence', 'Licence'], ['accessibility', 'Accessibility'], ['dpa', 'Data processing']]]];
   $('#smp-g').innerHTML = MAP.map(([h, links]) => `<section><h2>${h}<span>${links.length}</span></h2><ul>${links.map(([k, n]) => `<li><a href="#${k}">${n}</a></li>`).join('')}</ul></section>`).join('');
@@ -88,7 +88,7 @@
   const KINDS = [['news', 'Product news', 'New tools and changes, about once a month'], ['tips', 'Tips', 'Short ideas for better lines'], ['low', 'Credit reminders', 'When your credits are nearly gone']];
   const U = { on: { news: true, tips: true, low: true }, done: false };
   const drawUnsub = () => { const any = Object.values(U.on).some(Boolean);
-    $('#usb-b').innerHTML = U.done ? `<div class="usb-ok"><i>${icon('check')}</i><h2 tabindex="-1">${any ? 'Saved' : 'You are unsubscribed'}</h2><p>${any ? `You still get: ${KINDS.filter(([k]) => U.on[k]).map(([, n]) => n.toLowerCase()).join(', ')}.` : 'No more emails like these. Receipts and password emails still arrive, because your account needs them.'}</p><div><button class="btn line" type="button" data-usb="back">Change this</button><a class="btn dark" href="#top">Go to Naqsh</a></div></div>`
+    $('#usb-b').innerHTML = U.done ? `<div class="usb-ok"><i>${icon('check')}</i><h2 tabindex="-1">${any ? 'Saved' : 'You are unsubscribed'}</h2><p>${any ? `You still get: ${KINDS.filter(([k]) => U.on[k]).map(([, n]) => n.toLowerCase()).join(', ')}.` : 'No more emails like these. Receipts and password emails still arrive, because your account needs them.'}</p><div><button class="btn line" type="button" data-usb="back">Change this</button><a class="btn dark" href="#top">Go to Ai Omni Suite</a></div></div>`
       : `<ul>${KINDS.map(([k, n, d]) => `<li><div><b id="usb-${k}">${n}</b><span>${d}</span></div><button class="sw" type="button" role="switch" aria-checked="${U.on[k]}" aria-labelledby="usb-${k}" data-usb="flip" data-id="${k}"><i></i></button></li>`).join('')}</ul><div class="usb-a"><button class="btn line" type="button" data-usb="none">Turn all of them off</button><button class="btn dark" type="button" data-usb="save">Save</button></div>`; };
   $('#pg-unsubscribe').addEventListener('click', (e) => { const b = e.target.closest('[data-usb]'); if (!b) return; const a = b.dataset.usb;
     if (a === 'flip') { U.on[b.dataset.id] = !U.on[b.dataset.id]; drawUnsub(); return $(`[data-usb="flip"][data-id="${b.dataset.id}"]`).focus(); }

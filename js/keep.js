@@ -107,7 +107,7 @@
   const drawShared = () => {
     const id = +location.hash.split('-')[1], it = NQ.shared.has(id) ? byId(id) : null, mine = !!(it && NQ.user);
     hush(); sid = it ? id : 0; sb.hidden = !it; s0.hidden = !!it; own.hidden = !mine; if (!it) { sb.innerHTML = ''; return; }
-    const t = tool(it.tool), who = NQ.user ? esc(NQ.user.name.trim().split(/\s+/).map((w, i) => (i ? w[0].toUpperCase() : w)).slice(0, 2).join(' ')) : 'a Naqsh user';
+    const t = tool(it.tool), who = NQ.user ? esc(NQ.user.name.trim().split(/\s+/).map((w, i) => (i ? w[0].toUpperCase() : w)).slice(0, 2).join(' ')) : 'an Ai Omni Suite user';
     $('#shp-bk').href = '#result-' + id;
     sb.innerHTML = `<section class="shp-st pv in">${UI.stage(it)}</section>
       <section class="shp-i"><div class="pv in" style="--d:1"><small>Shared by ${who}. Made with ${t.n}, ${UI.when(it).toLowerCase()}.</small><h1 tabindex="-1">${esc(it.p)}</h1></div>
@@ -143,7 +143,7 @@
     else {
       vb.innerHTML = `<h1 tabindex="-1">Check your inbox</h1><p>We sent a six-digit code to <b>${esc(u.email)}</b>. It works for 15 minutes.</p>
         <form id="f-vf" novalidate><fieldset class="vf-d"><legend class="vh">Six-digit code</legend>${Array.from({ length: 6 }, (_, i) => `<input type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" autocomplete="${i ? 'off' : 'one-time-code'}" aria-label="Digit ${i + 1} of 6">`).join('')}</fieldset><p class="fd-e" id="vf-e" role="alert" hidden></p><button class="btn dark" type="submit">Confirm email</button></form>
-        <div class="vf-x"><button type="button" data-vf-again></button><button type="button" data-vf-other>Use a different email</button></div><p class="vf-h">${icon('info')}Not there? Look in spam or promotions. The email comes from Naqsh.</p>`;
+        <div class="vf-x"><button type="button" data-vf-again></button><button type="button" data-vf-other>Use a different email</button></div><p class="vf-h">${icon('info')}Not there? Look in spam or promotions. The email comes from Ai Omni Suite.</p>`;
       count();
     }
   };

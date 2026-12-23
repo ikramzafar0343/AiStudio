@@ -26,7 +26,7 @@
     $('#ad-t').innerHTML = ORDER.map(([g, keys]) => `${g ? `<b>${g}</b>` : ''}${keys.filter((k) => AD.sec[k]).map((k) => { const x = AD.sec[k], c = x.count ? x.count() : 0; return `<a href="#admin${k === 'overview' ? '' : '-' + k}"${k === cur ? ' aria-current="page"' : ''}>${icon(x.i)}<span>${x.n}</span>${c ? `<em>${c}</em>` : ''}</a>`; }).join('')}`).join('');
     $('#ad-me-n').textContent = NQ.staff.name; $('#ad-me-r').textContent = NQ.staff.role; $('#ad-me-i').textContent = NQ.staff.name.split(' ').map((w) => w[0]).slice(0, 2).join('');
     $('#ad-h').textContent = s.h || s.n; $('#ad-d').textContent = s.d; $('#ad-a').innerHTML = s.act ? s.act() : ''; $('#ad-v').innerHTML = s.draw(); $('#ad-v').className = 'ad-' + cur;
-    document.title = `${s.n} | Admin | Naqsh`;
+    document.title = `${s.n} | Admin | Ai Omni Suite`;
     if (run) { UI.arrive($('#ad-v')); const a = $('#ad-t [aria-current]'); if (a && a.scrollIntoView && innerWidth <= 1000) a.scrollIntoView({ block: 'nearest', inline: 'center' }); }
     requestAnimationFrame(() => $$('.ad-bars u').forEach((u) => u.classList.add('in')));
   };
@@ -77,7 +77,7 @@
 
   // ---------- staff ----------
   const ROLES = { Owner: [1, 1, 1, 1, 1], Admin: [1, 1, 1, 1, 0], Support: [1, 1, 0, 0, 0], Editor: [0, 0, 1, 0, 0] }, AREAS = ['People', 'Money', 'Content', 'AI', 'System'];
-  const STAFF = [['Aisha Khan', 'Admin', 0], ['Mina Park', 'Support', 0], ['Jonas Weber', 'Editor', 3]].map(([n, role, days], id) => ({ id: id + 1, n, mail: n.toLowerCase().replace(' ', '.') + '@naqsh.example', role, days }));
+  const STAFF = [['Aisha Khan', 'Admin', 0], ['Mina Park', 'Support', 0], ['Jonas Weber', 'Editor', 3]].map(([n, role, days], id) => ({ id: id + 1, n, mail: n.toLowerCase().replace(' ', '.') + '@aiomnisuite.example', role, days }));
   let sseq = 9;
   AD.add('staff', { n: 'Staff and roles', i: 'user-cog', d: 'Who can open this panel, and which parts of it.',
     draw: () => `<div class="ad-tb"><table><thead><tr><th scope="col">Person</th><th scope="col">Role</th><th scope="col">Last seen</th><th scope="col"><span class="vh">Actions</span></th></tr></thead><tbody><tr><th scope="row"><b>${esc(NQ.staff.name)} (you)</b><span>${esc(NQ.staff.mail)}</span></th><td>Owner</td><td>Now</td><td></td></tr>${STAFF.map((s) => `<tr><th scope="row"><b>${esc(s.n)}</b><span>${esc(s.mail)}</span></th><td><label class="vh" for="sr-${s.id}">Role for ${esc(s.n)}</label><select class="ad-in sm" id="sr-${s.id}" data-role="${s.id}">${Object.keys(ROLES).slice(1).map((r) => `<option${r === s.role ? ' selected' : ''}>${r}</option>`).join('')}</select></td><td>${s.new ? tag('warn', 'Invited') : ago(s.days)}</td><td><div><button class="btn line sm" type="button" data-ad="rm" data-id="${s.id}">Remove</button></div></td></tr>`).join('')}</tbody></table></div>
@@ -93,7 +93,7 @@
   const INV = [0, 1, 3, 5, 6, 2, 4, 1, 0, 5, 7, 3, 6, 4].map((u, i) => { const x = USERS[u], [what, amt] = i % 5 === 4 ? WHAT.free : WHAT[x.plan]; return { id: 2054 - i, who: x.n, what, amt, days: i * 2 + (i % 3), st: i === 3 ? 'failed' : i === 6 || i === 11 ? 'refunded' : 'paid' }; });
   const ST = { paid: ['ok', 'Paid'], refunded: ['mut', 'Refunded'], failed: ['bad', 'Failed'] }; let iq = '', ist = 'all';
   const ilist = () => INV.filter((x) => (ist === 'all' || x.st === ist) && (!iq || (x.who + ' nq-' + x.id).toLowerCase().includes(iq)));
-  const irows = () => { const list = ilist(); return list.length ? `<table><thead><tr><th scope="col">Invoice</th><th scope="col">Account</th><th scope="col">For</th><th scope="col">Date</th><th scope="col">Amount</th><th scope="col">State</th><th scope="col"><span class="vh">Actions</span></th></tr></thead><tbody>${list.map((x) => `<tr><th scope="row"><b>NQ-${x.id}</b></th><td>${x.who}</td><td>${x.what}</td><td>${ago(x.days)}</td><td>$${x.amt}.00</td><td>${tag(...ST[x.st])}</td><td><div><button class="btn line sm" type="button" data-ad="open" data-id="${x.id}">Open</button>${x.st === 'failed' ? `<button class="btn dark sm" type="button" data-ad="retry" data-id="${x.id}">Try again</button>` : x.st === 'paid' ? `<button class="btn line sm" type="button" data-ad="refund" data-id="${x.id}">Refund</button>` : ''}</div></td></tr>`).join('')}</tbody></table>` : none('No invoice matches', 'Try another name, number or state.'); };
+  const irows = () => { const list = ilist(); return list.length ? `<table><thead><tr><th scope="col">Invoice</th><th scope="col">Account</th><th scope="col">For</th><th scope="col">Date</th><th scope="col">Amount</th><th scope="col">State</th><th scope="col"><span class="vh">Actions</span></th></tr></thead><tbody>${list.map((x) => `<tr><th scope="row"><b>AO-${x.id}</b></th><td>${x.who}</td><td>${x.what}</td><td>${ago(x.days)}</td><td>$${x.amt}.00</td><td>${tag(...ST[x.st])}</td><td><div><button class="btn line sm" type="button" data-ad="open" data-id="${x.id}">Open</button>${x.st === 'failed' ? `<button class="btn dark sm" type="button" data-ad="retry" data-id="${x.id}">Try again</button>` : x.st === 'paid' ? `<button class="btn line sm" type="button" data-ad="refund" data-id="${x.id}">Refund</button>` : ''}</div></td></tr>`).join('')}</tbody></table>` : none('No invoice matches', 'Try another name, number or state.'); };
   AD.add('invoices', { n: 'Invoices', i: 'receipt', d: 'One for every payment, with its state.',
     draw: () => { const sum = (st) => INV.filter((x) => x.st === st).reduce((n, x) => n + x.amt, 0);
       return `<ul class="ad-n three">${[['Paid, last 30 days', '$' + num(sum('paid'))], ['Refunded', '$' + num(sum('refunded'))], ['Payments that failed', INV.filter((x) => x.st === 'failed').length]].map(([k, v]) => `<li><span>${k}</span><b>${v}</b></li>`).join('')}</ul>
@@ -101,9 +101,9 @@
     input: (t) => { if (t.id === 'ad-iq') { iq = t.value.trim().toLowerCase(); $('#ad-il').innerHTML = irows(); } },
     on: (a, id) => { const x = INV.find((v) => v.id === +id);
       if (a === 'st') { ist = id; AD.draw(); $(`[data-ad="st"][data-id="${id}"]`).focus(); }
-      else if (a === 'open') UI.ask({ title: `Invoice NQ-${x.id}`, lines: L([['Account', x.who], ['For', x.what], ['Amount', `$${x.amt}.00`], ['Date', ago(x.days)], ['State', ST[x.st][1]]]) });
-      else if (a === 'retry') { x.st = 'paid'; AD.log('Money', `Charged NQ-${x.id} again for ${x.who}`); AD.draw(); UI.toast(`NQ-${x.id} is paid now.`); }
-      else UI.ask({ title: `Refund $${x.amt}?`, lines: L([['Invoice', 'NQ-' + x.id], ['Account', x.who], ['Paid', ago(x.days)]]), yes: `Refund $${x.amt}`, note: NOTE, run: () => { x.st = 'refunded'; AD.log('Money', `Refunded $${x.amt} to ${x.who}`); AD.draw(); UI.toast(`$${x.amt} goes back to ${x.who}.`); } }); } });
+      else if (a === 'open') UI.ask({ title: `Invoice AO-${x.id}`, lines: L([['Account', x.who], ['For', x.what], ['Amount', `$${x.amt}.00`], ['Date', ago(x.days)], ['State', ST[x.st][1]]]) });
+      else if (a === 'retry') { x.st = 'paid'; AD.log('Money', `Charged AO-${x.id} again for ${x.who}`); AD.draw(); UI.toast(`AO-${x.id} is paid now.`); }
+      else UI.ask({ title: `Refund $${x.amt}?`, lines: L([['Invoice', 'AO-' + x.id], ['Account', x.who], ['Paid', ago(x.days)]]), yes: `Refund $${x.amt}`, note: NOTE, run: () => { x.st = 'refunded'; AD.log('Money', `Refunded $${x.amt} to ${x.who}`); AD.draw(); UI.toast(`$${x.amt} goes back to ${x.who}.`); } }); } });
 
   // ---------- refunds ----------
   const REFUNDS = [

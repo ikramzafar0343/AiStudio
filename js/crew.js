@@ -42,7 +42,7 @@
 
   // ---------- invite a friend ----------
   const GIFT = 200, MOST = 5; NQ.ref = { sent: [], joined: 0 };
-  const code = () => (NQ.user.name.replace(/[^a-z]/gi, '').slice(0, 4) || 'NAQS').toUpperCase() + '-4K7Q', link = () => `https://naqsh.example/r/${code()}`;
+  const code = () => (NQ.user.name.replace(/[^a-z]/gi, '').slice(0, 4) || 'OMNI').toUpperCase() + '-4K7Q', link = () => `https://aiomnisuite.example/r/${code()}`;
   const drawInvite = () => {
     if (!gate('iv')) return; const r = NQ.ref;
     $('#iv-link').value = link(); $('#iv-n').textContent = `${r.joined} of ${MOST} friends joined`; $('#iv-got').textContent = `${cr(r.joined * GIFT)} earned so far`;

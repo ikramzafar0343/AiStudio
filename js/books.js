@@ -20,9 +20,9 @@
   const SAMPLE = { at: 'Sample date', what: 'Creator plan, 1 month', usd: 19, sample: true }; let open = 0, demo = false;
   const drawInv = () => {
     if (!gate('nv')) return; const list = NQ.inv.length ? NQ.inv : demo ? [SAMPLE] : [], has = list.length > 0; open = Math.min(open, Math.max(0, list.length - 1));
-    $('#nv-none').hidden = has; $('#nv-on').hidden = !has; if (!has) return; const v = list[open], no = (i) => 'NQ-' + String(1000 + list.length - i);
+    $('#nv-none').hidden = has; $('#nv-on').hidden = !has; if (!has) return; const v = list[open], no = (i) => 'AO-' + String(1000 + list.length - i);
     $('#nv-l').innerHTML = list.map((x, i) => `<li><button type="button" data-nv="${i}" aria-pressed="${i === open}"><b>${no(i)}</b><span>${esc(x.what)}</span><em>$${x.usd}.00</em><small>${x.at}</small></button></li>`).join('');
-    $('#nv-p').innerHTML = `<header><div><svg class="logo-m" aria-hidden="true"><use href="#logo"></use></svg><b>Naqsh</b></div><span class="tg">${v.sample ? 'Sample invoice' : 'Preview, not charged'}</span></header>
+    $('#nv-p').innerHTML = `<header><div><svg class="logo-m" aria-hidden="true"><use href="#logo"></use></svg><b>Ai Omni Suite</b></div><span class="tg">${v.sample ? 'Sample invoice' : 'Preview, not charged'}</span></header>
       <h2>Invoice ${no(open)}</h2><dl><div><dt>Date</dt><dd>${v.at}</dd></div><div><dt>Billed to</dt><dd>${esc(NQ.user.name)}<br>${esc(NQ.user.email)}</dd></div></dl>
       <table><thead><tr><th scope="col">Item</th><th scope="col">Amount</th></tr></thead><tbody><tr><td>${esc(v.what)}</td><td>$${v.usd}.00</td></tr><tr><td>Tax</td><td>$0.00</td></tr></tbody><tfoot><tr><th scope="row">Total</th><td>$${v.usd}.00</td></tr></tfoot></table>
       <p>Tax is worked out on the payment page in the real app. No payment was taken for this invoice.</p><div class="nv-a"><button class="btn dark sm" type="button" data-nv-pdf>${icon('download')}Download PDF</button><a class="tx" href="#contact">Something wrong with it?</a></div>`;
@@ -31,9 +31,9 @@
   // ---------- API ----------
   NQ.keys = []; let fresh = '', lang = 'curl';
   const CODE = {
-    curl: 'curl https://api.naqsh.example/v1/images \\\n  -H "Authorization: Bearer $NAQSH_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d \'{"line": "Orange armchair in a sunlit white room", "count": 4}\'',
-    js: 'const res = await fetch("https://api.naqsh.example/v1/images", {\n  method: "POST",\n  headers: {\n    Authorization: `Bearer ${process.env.NAQSH_KEY}`,\n    "Content-Type": "application/json",\n  },\n  body: JSON.stringify({ line: "Orange armchair in a sunlit white room", count: 4 }),\n});\nconst { id, status } = await res.json();',
-    py: 'import os, requests\n\nres = requests.post(\n    "https://api.naqsh.example/v1/images",\n    headers={"Authorization": f"Bearer {os.environ[\'NAQSH_KEY\']}"},\n    json={"line": "Orange armchair in a sunlit white room", "count": 4},\n)\nresult = res.json()',
+    curl: 'curl https://api.aiomnisuite.example/v1/images \\\n  -H "Authorization: Bearer $AI_OMNI_SUITE_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d \'{"line": "Orange armchair in a sunlit white room", "count": 4}\'',
+    js: 'const res = await fetch("https://api.aiomnisuite.example/v1/images", {\n  method: "POST",\n  headers: {\n    Authorization: `Bearer ${process.env.AI_OMNI_SUITE_KEY}`,\n    "Content-Type": "application/json",\n  },\n  body: JSON.stringify({ line: "Orange armchair in a sunlit white room", count: 4 }),\n});\nconst { id, status } = await res.json();',
+    py: 'import os, requests\n\nres = requests.post(\n    "https://api.aiomnisuite.example/v1/images",\n    headers={"Authorization": f"Bearer {os.environ[\'AI_OMNI_SUITE_KEY\']}"},\n    json={"line": "Orange armchair in a sunlit white room", "count": 4},\n)\nresult = res.json()',
   };
   const ENDS = [['POST', '/v1/images', 'Pictures from a line, or from a line and a picture', 'txt2img'], ['POST', '/v1/videos', 'A clip from a line, a picture or another clip', 'img2vid'], ['POST', '/v1/speech', 'Text read aloud, in a stock voice or a saved one', 'tts'], ['POST', '/v1/music', 'A track from a line', 'music'], ['POST', '/v1/models', 'A 3D model from a line or a picture', 'txt23d'], ['GET', '/v1/results/{id}', 'The status of a result, and its files when ready', '']];
   const mask = (k) => k.slice(0, 8) + '\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022' + k.slice(-4);
@@ -48,7 +48,7 @@
   fk.addEventListener('submit', (e) => {
     e.preventDefault(); const n = fl.value.trim(), bad = !n ? 'Give the key a name, like "Website" or "Test script".' : NQ.keys.length >= 5 ? 'Five keys is the most. Revoke one first.' : '';
     fl.setAttribute('aria-invalid', !!bad); fe.hidden = !bad; fe.textContent = bad; if (bad) { fl.focus(); return; }
-    const abc = 'abcdefghjkmnpqrstuvwxyz23456789'; fresh = 'nq_demo_' + Array.from({ length: 24 }, () => abc[Math.floor(Math.random() * abc.length)]).join('');
+    const abc = 'abcdefghjkmnpqrstuvwxyz23456789'; fresh = 'ao_demo_' + Array.from({ length: 24 }, () => abc[Math.floor(Math.random() * abc.length)]).join('');
     NQ.keys.unshift({ n, v: fresh, at: UI.today() }); fl.value = ''; drawApi(); $('#ak-new').focus(); UI.toast('Sample key made. It does not work anywhere.');
   });
   fl.addEventListener('input', () => { if (fl.value.trim()) { fl.removeAttribute('aria-invalid'); fe.hidden = true; } });

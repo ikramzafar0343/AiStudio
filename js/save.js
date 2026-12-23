@@ -26,7 +26,7 @@
     const on = (k) => (document.querySelector(`[data-${k}][aria-pressed="true"]`) || { dataset: {} }).dataset[k], kind = on('uk') || 'all', days = +on('ud') || 30;
     const rows = NQ.log.filter((l) => l.days < days && (kind === 'all' || tool(l.tool).g === kind));
     if (!rows.length) return UI.toast('There is nothing to download yet.');
-    give('\ufeff' + [['Date', 'Tool', 'Kind', 'Credits'], ...rows.map((l) => [date(l.days), tool(l.tool).n, tool(l.tool).g, l.cost])].map((r) => r.map(cell).join(',')).join('\r\n'), 'naqsh-usage.csv', 'text/csv');
+    give('\ufeff' + [['Date', 'Tool', 'Kind', 'Credits'], ...rows.map((l) => [date(l.days), tool(l.tool).n, tool(l.tool).g, l.cost])].map((r) => r.map(cell).join(',')).join('\r\n'), 'ai-omni-suite-usage.csv', 'text/csv');
   };
 
   // a one-page PDF written by hand, so no library is needed
@@ -41,7 +41,7 @@
   const saveInvoice = () => {
     const paper = document.querySelector('#nv-p'), no = paper.querySelector('h2').textContent.replace('Invoice ', ''), [at, to] = [...paper.querySelectorAll('dd')], [what, usd] = [...paper.querySelectorAll('tbody tr:first-child td')].map((c) => c.textContent);
     const [name, mail] = to.innerHTML.split('<br>').map((h) => { const s = document.createElement('span'); s.innerHTML = h; return s.textContent; });
-    give(pdf([[60, 770, 22, 'Naqsh', 1], [400, 772, 10, 'SAMPLE, NOT CHARGED', 1], [60, 720, 16, `Invoice ${no}`, 1], [60, 692, 11, `Date: ${at.textContent}`], [60, 660, 11, 'Billed to', 1], [60, 643, 11, name], [60, 627, 11, mail || ''],
+    give(pdf([[60, 770, 22, 'Ai Omni Suite', 1], [400, 772, 10, 'SAMPLE, NOT CHARGED', 1], [60, 720, 16, `Invoice ${no}`, 1], [60, 692, 11, `Date: ${at.textContent}`], [60, 660, 11, 'Billed to', 1], [60, 643, 11, name], [60, 627, 11, mail || ''],
       [60, 570, 11, 'Item', 1], [460, 570, 11, 'Amount', 1], [60, 535, 11, what], [460, 535, 11, usd], [60, 510, 11, 'Tax'], [460, 510, 11, '$0.00'], [60, 468, 12, 'Total', 1], [460, 468, 12, usd, 1],
       [60, 420, 9, 'This is a sample from a design preview. No payment was taken.']]), `${no}-sample.pdf`, 'application/pdf');
   };
