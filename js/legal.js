@@ -16,7 +16,7 @@
     dpa: { t: 'Data processing', d: 'For teams that need to know who handles their data, and how.', short: ['You stay in charge of the data you put in.', 'We only use it to give you the service.', 'A signed agreement is available on the Studio plan.'], s: [
       ['Who does what', ['When you use Ai Omni Suite for work, you decide what goes in and why. We handle it for you, to make your results and keep your account running.']],
       ['What we handle', ['Lines you write, files you upload, the results that come back, and the account details needed to log in and to bill you.']],
-      ['Other companies involved', ['Results are made by AI providers, and payments go through Paddle, our Merchant of Record. Ask us for the current list and what each one receives, and we send it to you.']],
+      ['Other companies involved', ['Results are made by AI providers, and payments go through an outside payment company. Ask us for the current list and what each one receives, and we send it to you.']],
       ['Keeping it safe', ['The <a class="tx" href="/security">security page</a> describes how data is protected and who inside Ai Omni Suite can reach it.']],
       ['How long', ['Your work stays until you delete it or close the account. The <a class="tx" href="/privacy-policy">privacy policy</a> gives the times for everything else.']],
       ['Getting a signed copy', ['Teams on the Studio plan can ask for a signed data processing agreement through <a class="tx" href="/contact-sales">bigger teams</a>.']] ] },
@@ -25,6 +25,7 @@
       pairs: [['An advert with your own product photos', 'A fake advert that uses a brand you do not own'], ['Your own voice, saved and reused', 'Someone else\'s voice without their clear yes'], ['A made-up character in any style', 'A real person shown doing something they never did'], ['Edits of pictures you own or licensed', 'Removing a watermark from someone else\'s work']], s: [
       ['Who this covers', ['Everyone who uses Ai Omni Suite, on any plan, in the studio or anywhere else on the site. Team owners answer for what their team makes.']],
       ['Real people', ['Do not make a picture, clip or recording that shows a real person saying or doing something they did not, unless that person agreed and the result is clearly labelled.', 'Sexual or degrading content of a real person is never allowed, with or without a label.']],
+      ['Deepfakes, face swaps and adult content', ['Do not make deepfakes, put one person\'s face on another person, or imitate someone\'s voice or appearance without their clear consent.', 'Nude, sexual or pornographic content is not allowed in any tool, whether the person in it is real or invented. We can block a line, remove a result or close an account that breaks this rule.']],
       ['Voices', ['Save a voice only if it is yours, or if its owner said yes in a way you can show. The studio asks you to confirm this each time.', 'Do not use a saved voice to trick someone, for example to get past a voice check or to pretend to be a relative, a boss or an official.']],
       ['Children', ['No sexual content involving anyone under 18, real or invented. We report it where the law requires and close the account.']],
       ['Harm and hate', ['No content that threatens or harasses a person, praises violence against a group, or gives instructions for serious harm.']],
@@ -39,7 +40,7 @@
       ['Needed cookies', ['These keep you logged in, remember what is in your checkout and protect forms from misuse. The site cannot work without them, so they have no switch.', 'They last for your session, or up to 30 days if you tick Keep me logged in.']],
       ['Preference cookies', ['These remember choices such as monthly or yearly prices and the last tool you used. Off by default.']],
       ['Statistics cookies', ['These count which pages are opened so we can see what to improve. The numbers are grouped and not tied to your name. Off by default.']],
-      ['Other companies', ['Paddle sets its own cookies in the checkout to prevent fraud. Its own cookie policy covers those.', 'Ai Omni Suite uses no advertising networks and no social media trackers.']],
+      ['Other companies', ['The payment company sets its own cookies in the checkout to prevent fraud. Its own cookie policy covers those.', 'Ai Omni Suite uses no advertising networks and no social media trackers.']],
       ['Changing your mind', ['Use the switches at the top of this page at any time. You can also clear cookies in your browser settings, which logs you out.']],
       ['Changes to this policy', ['If a new kind of cookie is added, this page is updated first and the switch for it starts in the off position.']],
     ] },

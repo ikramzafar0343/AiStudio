@@ -63,7 +63,7 @@
       <div class="ck-oa"><a class="btn lime arr" href="/studio">Open the studio<i>${icon('arrow-up-right')}</i></a><a class="btn line" href="/invoices">See the invoice</a></div>`;
     scrollTo({ top: 0, behavior: 'instant' }); $('h1', ok).focus({ preventScroll: true });
   };
-  // the server answers with the address of the Paddle checkout, and the customer pays there
+  // the server answers with the address of the payment company's checkout, and the customer pays there
   UI.wire($('#f-ck'), 'Opening the payment page', async (v) => {
     const btn = $('#f-ck [type=submit]'), old = $('#f-ck .fd-x'); if (old) old.remove(); btn.disabled = true;
     try {
