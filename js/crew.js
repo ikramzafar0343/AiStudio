@@ -8,10 +8,10 @@
   UI.gate = gate; UI.copy = copy;
 
   // ---------- team ----------
-  const SEATS = 5; NQ.team = [{ name: 'Maya Chen', email: 'maya.chen@example.com', role: 'Editor' }, { name: 'Omar Haddad', email: 'omar.haddad@example.com', role: 'Viewer', pending: true }];
+  NQ.team = NQ.team || [];
   let role = 'Editor';
   const drawTeam = () => {
-    if (!gate('tm')) return; const paid = NQ.plan === 'studio', all = [{ name: NQ.user.name, email: NQ.user.email, role: 'Owner' }, ...NQ.team], free = SEATS - all.length;
+    if (!gate('tm')) return; const SEATS = planOf(NQ.plan).seats, paid = SEATS > 1, all = [{ name: NQ.user.name, email: NQ.user.email, role: 'Owner' }, ...NQ.team], free = SEATS - all.length;
     $('#tm-lock').hidden = paid; $('#tm-on').hidden = !paid; if (!paid) return;
     $('#tm-n').textContent = `${all.length} of ${SEATS} seats used`;
     $('#tm-seats').innerHTML = Array.from({ length: SEATS }, (_, i) => { const m = all[i]; return m ? `<li class="${m.pending ? 'wait' : 'on'}"><b>${initials(m.name)}</b><span>${esc(m.name.split(' ')[0])}</span></li>` : `<li><button type="button" data-tm-add aria-label="Invite someone to this seat">${icon('plus')}</button><span>Free seat</span></li>`; }).join('');
@@ -20,17 +20,17 @@
     const full = free <= 0; $('#f-tm [type=submit]').disabled = full; $('#tm-mail').disabled = full; $('#tm-full').hidden = !full;
     $$('[data-tm-pick]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tmPick === role));
   };
-  UI.wire($('#f-tm'), 'Sending', (v) => { const n = v.email.split('@')[0].split(/[._-]/).map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' '); NQ.team.push({ name: n, email: v.email, role, pending: true }); drawTeam(); UI.toast(`Invite written for ${v.email}. Nothing is sent in this preview.`); });
+  UI.wire($('#f-tm'), 'Sending', (v) => { const n = v.email.split('@')[0].split(/[._-]/).map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' '); NQ.team.push({ name: n, email: v.email, role, pending: true }); drawTeam(); UI.toast(`Invite sent to ${v.email}.`); }, false, 'invite');
 
   // ---------- saved voices ----------
-  const SLOTS = { free: 0, creator: 3, studio: 10 }; let vseq = 2, said = 0, editing = 0;
-  NQ.voices = [{ id: 1, n: 'My narration voice', tone: 'Warm', lang: 'English', days: 3, line: 'Welcome back. Tonight we follow the river to the sea.' }, { id: 2, n: 'Podcast intro', tone: 'Deep', lang: 'English', days: 12, line: 'This is the weekly show about small studios and big ideas.' }];
+  let said = 0, editing = 0;
+  NQ.voices = NQ.voices || [];
   const hush = () => { if (said) Sound.stop(); said = 0; };
   const drawVoices = () => {
-    if (!gate('vc')) return; const max = SLOTS[NQ.plan], n = NQ.voices.length, left = Math.max(0, max - n);
+    if (!gate('vc')) return; const max = planOf(NQ.plan).vo, n = NQ.voices.length, left = Math.max(0, max - n);
     $('#vc-lock').hidden = !!max; $('#vc-on').hidden = !max; if (!max) { $('#vc-n').textContent = 'Not part of the Free plan'; $('#vc-bar').style.width = '0%'; return; }
-    $('#vc-n').innerHTML = `<b>${n}</b> of ${max} ${max === 1 ? 'slot' : 'slots'} used on the ${PLANS.find((p) => p.id === NQ.plan).n} plan`; $('#vc-bar').style.width = Math.min(100, n / max * 100) + '%';
-    $('#vc-g').innerHTML = NQ.voices.map((v, i) => `<li class="vc-c c${i % 3}">
+    $('#vc-n').innerHTML = `<b>${n}</b> of ${max} ${max === 1 ? 'slot' : 'slots'} used on the ${planOf(NQ.plan).n} plan`; $('#vc-bar').style.width = Math.min(100, n / max * 100) + '%';
+    $('#vc-g').innerHTML = !NQ.voices.length ? `<li class="none"><b>No saved voices yet</b><p>Record a voice with Voice cloning, and it is kept here for Text to speech.</p><a class="btn lime" href="/studio" data-tool="clone">Record a voice</a></li>` : NQ.voices.map((v, i) => `<li class="vc-c c${i % 3}">
         <div class="vc-w"><button class="vc-p" type="button" data-vc-play="${v.id}" aria-label="${said === v.id ? 'Stop' : 'Play a sample of'} ${esc(v.n)}" aria-pressed="${said === v.id}">${icon(said === v.id ? 'pause' : 'play')}</button>${UI.wave(22, v.id * 2.3)}</div>
         ${editing === v.id ? `<form data-vc-form="${v.id}"><label class="vh" for="vc-i">Name of this voice</label><input id="vc-i" value="${esc(v.n)}" maxlength="40" autocomplete="off"><button class="btn dark sm" type="submit">Save</button></form>` : `<h2>${esc(v.n)}</h2>`}
         <p>${v.tone}, ${v.lang}. Saved ${UI.when(v).toLowerCase()}.</p>
@@ -69,10 +69,10 @@
     const b = e.target.closest('[data-tm-add], [data-tm-pick], [data-tm-out], [data-vc-play], [data-vc-edit], [data-vc-del], [data-iv-copy], [data-iv-join], [data-wl-way], [data-wl-line], [data-wl-go]'); if (!b) return; const d = b.dataset;
     if ('tmAdd' in d) $('#tm-mail').focus();
     else if (d.tmPick) { role = d.tmPick; $$('[data-tm-pick]').forEach((x) => x.setAttribute('aria-pressed', x === b)); }
-    else if (d.tmOut) { const m = NQ.team[+d.tmOut]; UI.ask({ title: `Remove ${m.name}?`, yes: 'Remove from the team', danger: true, note: 'Preview only. Sample teammates come back when you reload.', lines: [`${m.name} loses access to the shared Library and credits at once.`, 'What they made stays in the Library.'], run: () => { NQ.team.splice(+d.tmOut, 1); drawTeam(); UI.toast(`${m.name} was removed.`); } }); }
+    else if (d.tmOut) { const m = NQ.team[+d.tmOut]; UI.ask({ title: `Remove ${m.name}?`, yes: 'Remove from the team', danger: true, lines: [`${m.name} loses access to the shared Library and credits at once.`, 'What they made stays in the Library.'], run: () => { NQ.team.splice(+d.tmOut, 1); drawTeam(); UI.toast(`${m.name} was removed.`); } }); }
     else if (d.vcPlay) { const v = NQ.voices.find((x) => x.id === +d.vcPlay), was = said; hush(); if (was !== v.id) { said = v.id; const done = () => { if (said === v.id) { said = 0; if (window.NQview === 'voices') drawVoices(); } }; if (Sound.speak(v.line, v.tone, v.lang, done) === false) { said = 0; UI.toast('This browser cannot read text aloud.'); } } drawVoices(); const again = $(`[data-vc-play="${v.id}"]`); if (again) again.focus(); }
     else if (d.vcEdit) { editing = editing === +d.vcEdit ? 0 : +d.vcEdit; drawVoices(); }
-    else if (d.vcDel) { const v = NQ.voices.find((x) => x.id === +d.vcDel); UI.ask({ title: `Delete "${v.n}"?`, yes: 'Delete this voice', danger: true, note: 'Preview only. Sample voices come back when you reload.', lines: ['The voice and its recording are removed for good.', 'Results already made with it stay in your Library.'], run: () => { hush(); NQ.voices = NQ.voices.filter((x) => x !== v); drawVoices(); UI.toast('Voice deleted.'); } }); }
+    else if (d.vcDel) { const v = NQ.voices.find((x) => x.id === +d.vcDel); UI.ask({ title: `Delete "${v.n}"?`, yes: 'Delete this voice', danger: true, lines: ['The voice and its recording are removed for good.', 'Results already made with it stay in your Library.'], run: () => { hush(); NQ.voices = NQ.voices.filter((x) => x !== v); drawVoices(); UI.toast('Voice deleted.'); } }); }
     else if ('ivCopy' in d) copy(link(), 'Link copied.');
     else if (d.ivJoin) { const r = NQ.ref; if (r.joined >= MOST) { UI.toast(`The reward stops after ${MOST} friends.`); return; } r.sent[+d.ivJoin].in = true; r.joined++; NQ.credits += GIFT; NQ.emit(); UI.toast(`${cr(GIFT)} added to your balance.`); }
     else if (d.wlWay) { way = +d.wlWay; pick = 0; drawWelcome(); $(`[data-wl-way="${way}"]`).focus(); }

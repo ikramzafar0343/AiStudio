@@ -17,15 +17,15 @@
   };
 
   // ---------- invoices ----------
-  const SAMPLE = { at: 'Sample date', what: 'Creator plan, 1 month', usd: 19, sample: true }; let open = 0, demo = false;
+  let open = 0;
   const drawInv = () => {
-    if (!gate('nv')) return; const list = NQ.inv.length ? NQ.inv : demo ? [SAMPLE] : [], has = list.length > 0; open = Math.min(open, Math.max(0, list.length - 1));
+    if (!gate('nv')) return; const list = NQ.inv, has = list.length > 0; open = Math.min(open, Math.max(0, list.length - 1));
     $('#nv-none').hidden = has; $('#nv-on').hidden = !has; if (!has) return; const v = list[open], no = (i) => 'AO-' + String(1000 + list.length - i);
     $('#nv-l').innerHTML = list.map((x, i) => `<li><button type="button" data-nv="${i}" aria-pressed="${i === open}"><b>${no(i)}</b><span>${esc(x.what)}</span><em>$${x.usd}.00</em><small>${x.at}</small></button></li>`).join('');
-    $('#nv-p').innerHTML = `<header><div><svg class="logo-m" aria-hidden="true"><use href="#logo"></use></svg><b>Ai Omni Suite</b></div><span class="tg">${v.sample ? 'Sample invoice' : 'Preview, not charged'}</span></header>
+    $('#nv-p').innerHTML = `<header><div><svg class="logo-m" aria-hidden="true"><use href="#logo"></use></svg><b>Ai Omni Suite</b></div><span class="tg">Paid</span></header>
       <h2>Invoice ${no(open)}</h2><dl><div><dt>Date</dt><dd>${v.at}</dd></div><div><dt>Billed to</dt><dd>${esc(NQ.user.name)}<br>${esc(NQ.user.email)}</dd></div></dl>
       <table><thead><tr><th scope="col">Item</th><th scope="col">Amount</th></tr></thead><tbody><tr><td>${esc(v.what)}</td><td>$${v.usd}.00</td></tr><tr><td>Tax</td><td>$0.00</td></tr></tbody><tfoot><tr><th scope="row">Total</th><td>$${v.usd}.00</td></tr></tfoot></table>
-      <p>Tax is worked out on the payment page in the real app. No payment was taken for this invoice.</p><div class="nv-a"><button class="btn dark sm" type="button" data-nv-pdf>${icon('download')}Download PDF</button><a class="tx" href="/contact">Something wrong with it?</a></div>`;
+      <p>Tax is worked out on the payment page and shown there before you pay.</p><div class="nv-a"><button class="btn dark sm" type="button" data-nv-pdf>${icon('download')}Download PDF</button><a class="tx" href="/contact">Something wrong with it?</a></div>`;
   };
 
   // ---------- API ----------
@@ -54,18 +54,18 @@
   fl.addEventListener('input', () => { if (fl.value.trim()) { fl.removeAttribute('aria-invalid'); fe.hidden = true; } });
 
   document.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-uk], [data-ud], [data-ug-csv], [data-nv], [data-nv-demo], [data-nv-pdf], [data-ak], [data-ak-copy], [data-ak-code], [data-ak-hide], [data-ak-out]'); if (!b) return; const d = b.dataset;
+    const b = e.target.closest('[data-uk], [data-ud], [data-ug-csv], [data-nv], [data-nv-pdf], [data-ak], [data-ak-copy], [data-ak-code], [data-ak-hide], [data-ak-out]'); if (!b) return; const d = b.dataset;
     if (d.uk) { uk = d.uk; drawUsage(); $(`[data-uk="${uk}"]`).focus(); }
     else if (d.ud) { days = +d.ud; drawUsage(); $(`[data-ud="${days}"]`).focus(); }
     else if ('ugCsv' in d) UI.saveUsage();
     else if ('nvPdf' in d) UI.saveInvoice();
     else if (d.nv) { open = +d.nv; drawInv(); $(`[data-nv="${open}"]`).focus(); }
-    else if ('nvDemo' in d) { demo = true; drawInv(); $('[data-nv="0"]').focus(); }
+    
     else if (d.ak) { lang = d.ak; drawApi(); $(`[data-ak="${lang}"]`).focus(); }
     else if ('akCopy' in d) copy(fresh, 'Key copied.');
     else if ('akCode' in d) copy(CODE[lang], 'Example copied.');
     else if ('akHide' in d) { fresh = ''; drawApi(); fl.focus(); }
-    else if (d.akOut) { const k = NQ.keys[+d.akOut]; UI.ask({ title: `Revoke "${k.n}"?`, yes: 'Revoke this key', danger: true, note: 'Preview only. Sample keys never worked.', lines: ['Anything that uses this key stops working at once.', 'This cannot be undone. You can make a new key at any time.'], run: () => { if (k.v === fresh) fresh = ''; NQ.keys.splice(+d.akOut, 1); drawApi(); UI.toast('Key revoked.'); } }); }
+    else if (d.akOut) { const k = NQ.keys[+d.akOut]; UI.ask({ title: `Revoke "${k.n}"?`, yes: 'Revoke this key', danger: true, note: '', lines: ['Anything that uses this key stops working at once.', 'This cannot be undone. You can make a new key at any time.'], run: () => { if (k.v === fresh) fresh = ''; NQ.keys.splice(+d.akOut, 1); drawApi(); UI.toast('Key revoked.'); } }); }
   });
   Object.assign(UI.draw, { usage: drawUsage, invoices: drawInv, api: drawApi });
   addEventListener('nq:view', (e) => { if (e.detail.k !== 'api' && fresh) fresh = ''; });   // a new key is shown once, then only its ends

@@ -1,7 +1,7 @@
 // Sign up, log in and the signed-in pages: dashboard, library, credits and billing
 {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const { fmt, esc } = UI, app = $('#pg-app'), plan = (id = NQ.plan) => PLANS.find((p) => p.id === id);
+  const { fmt, esc } = UI, app = $('#pg-app'), plan = (id = NQ.plan) => planOf(id);
   const cr = (n) => `${fmt(n)} credit${n === 1 ? '' : 's'}`;
 
   // ---------- the message strip and the two dialogs ----------
@@ -13,9 +13,9 @@
   };
   const dgOk = $('#dg-ok'), shut = icon('x');
   dgOk.addEventListener('click', (e) => { if (e.target === dgOk || e.target.closest('[data-close]')) dgOk.close(); });
-  const ask = ({ title, lines, yes, run, note = 'Preview only. No payment is taken and no card is asked for.', danger }) => {
+  const ask = ({ title, lines, yes, run, note = '', danger }) => {
     dgOk.innerHTML = `<div class="dg-b"><button class="rnd dg-x" type="button" data-close aria-label="Close">${shut}</button><h2 id="dg-ok-h">${title}</h2>${lines.map((l) => `<p>${l}</p>`).join('')}`
-      + (yes ? `<p class="dg-n" style="margin-top:18px">${note}</p><div class="dg-a"><button class="btn line" type="button" data-close>Cancel</button><button class="btn ${danger ? 'red' : 'dark'}" type="button" data-yes>${yes}</button></div>` : '<div class="dg-a"><button class="btn dark" type="button" data-close>Got it</button></div>') + '</div>';
+      + (yes ? `${note ? `<p class="dg-n" style="margin-top:18px">${note}</p>` : ''}<div class="dg-a"><button class="btn line" type="button" data-close>Cancel</button><button class="btn ${danger ? 'red' : 'dark'}" type="button" data-yes>${yes}</button></div>` : '<div class="dg-a"><button class="btn dark" type="button" data-close>Got it</button></div>') + '</div>';
     if (yes) $('[data-yes]', dgOk).onclick = () => { dgOk.close(); run(); };
     dgOk.showModal();
   };
@@ -31,22 +31,24 @@
   };
   const secret = (i) => i.autocomplete.includes('password');
   const check = (i) => { const rule = RULE[i.name]; if (!rule) return true; const msg = rule(i.value, i.form, i), e = $('#' + i.id + '-e'); i.setAttribute('aria-invalid', !!msg); e.hidden = !msg; e.textContent = msg; return !msg; };
-  const wire = (form, busy, done, keep) => {
+  const wire = (form, busy, done, keep, kind) => {
     const fields = $$('input, textarea', form), btn = $('[type=submit]', form), label = $('span', btn) || btn, was = label.textContent; let tried = false;
     fields.forEach((i) => { i.addEventListener('input', () => tried && check(i)); i.addEventListener('blur', () => (tried || i.value) && check(i)); });
     form.addEventListener('submit', (e) => {
       e.preventDefault(); if (btn.disabled) return; tried = true;
       const bad = fields.filter((i) => !check(i)); if (bad.length) { bad[0].focus(); return; }
       btn.disabled = true; label.textContent = busy;
-      setTimeout(() => {
+      const old = $('.fd-x', form); if (old) old.remove();
+      const v0 = Object.fromEntries(fields.filter((i) => !secret(i)).map((i) => [i.name, i.value.trim()]));
+      setTimeout(() => (kind ? Live.send(kind, v0) : Promise.resolve()).then(() => {
         const v = Object.fromEntries(fields.filter((i) => !secret(i)).map((i) => [i.name, i.value.trim()]));   // passwords are checked on the page and never kept
         btn.disabled = false; label.textContent = was; tried = false; if (!keep) form.reset(); fields.forEach((i) => { i.removeAttribute('aria-invalid'); if (secret(i)) { i.type = 'password'; i.value = ''; } });
         $$('[data-eye]', form).forEach((b) => eye(b, false)); done(v);
-      }, calm ? 0 : 700);
+      }, (err) => { btn.disabled = false; label.textContent = was; btn.insertAdjacentHTML('beforebegin', `<p class="fd-x" role="alert">${icon('info')}<span>${esc(err.message)}</span></p>`); }), calm ? 0 : 700);
     });
   };
   const eye = (b, on) => { b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Hide password' : 'Show password'); $('use', b).setAttribute('href', on ? '#i-eye-off' : '#i-eye'); };
-  wire($('#f-up'), 'Creating your account', (v) => { NQ.user = v; NQ.fresh = true; NQ.emit(); Nav.to('/verify-email'); toast(`Almost there, ${v.name.split(' ')[0]}. Confirm your email to finish.`); });
+  wire($('#f-up'), 'Creating your account', (v) => { NQ.user = v; NQ.fresh = true; NQ.emit(); toast(`Welcome, ${v.name.split(' ')[0]}.`); Nav.to(NQ.want ? '/checkout' : '/welcome'); });
   wire($('#f-in'), 'Logging in', (v) => { const n = v.email.split('@')[0].split(/[._-]/)[0]; NQ.user = { name: n.charAt(0).toUpperCase() + n.slice(1), email: v.email }; NQ.emit(); toast('You are logged in.');
     const n2 = NQ.next || {}; NQ.next = null;
     if (NQ.want) Nav.to('/checkout');
@@ -124,7 +126,7 @@
   // ---------- credits and billing ----------
   const today = () => new Date().toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
   const drawBill = () => {
-    $('#bl-pl').innerHTML = PLANS.map((p) => {
+    $('#bl-pl').innerHTML = listPlans().map((p) => {
       const mine = NQ.plan === p.id;
       return `<div class="bl-row${mine ? ' cur' : ''}"><div><h3>${p.n}</h3><p>${p.d}</p></div><b>$${NQ.per === 'y' ? p.y : p.m}${p.m ? '<small>a month</small>' : ''}</b><p>${cr(p.cr)} ${p.unit}</p>${mine ? `<span class="is">${icon('check')}Your plan</span>` : p.m ? `<a class="btn ${p.id === 'creator' ? 'lime' : 'dark'}" href="/checkout" data-cart="plan:${p.id}">Switch to ${p.n}</a>` : `<button class="btn dark" type="button" data-to="${p.id}">Switch to ${p.n}</button>`}</div>`;
     }).join('');
@@ -133,11 +135,11 @@
     const by = {}; NQ.log.filter((l) => l.days < 14).forEach((l) => { by[l.tool] = (by[l.tool] || 0) + l.cost; });
     const rows = Object.entries(by).sort((a, b) => b[1] - a[1]), top = rows.length ? rows[0][1] : 1;
     $('#bl-by').innerHTML = rows.map(([id, n]) => `<li><span>${tool(id).n}</span><i><u style="width:${Math.max(3, Math.round(n / top * 100))}%"></u></i><span>${n}</span></li>`).join('');
-    $('#bl-inv').innerHTML = NQ.inv.length ? `<table class="inv"><thead><tr><th scope="col">Date</th><th scope="col">For</th><th scope="col">Amount</th><th scope="col">Status</th></tr></thead><tbody>${NQ.inv.map((v) => `<tr><td>${v.at}</td><td>${v.what}</td><td>$${v.usd}.00</td><td>Preview, not charged</td></tr>`).join('')}</tbody></table>` : '<p>No invoices yet. They appear here after your first payment.</p>';
+    $('#bl-inv').innerHTML = NQ.inv.length ? `<table class="inv"><thead><tr><th scope="col">Date</th><th scope="col">For</th><th scope="col">Amount</th><th scope="col">Status</th></tr></thead><tbody>${NQ.inv.map((v) => `<tr><td>${v.at}</td><td>${v.what}</td><td>$${v.usd}.00</td><td>Paid</td></tr>`).join('')}</tbody></table>` : '<p>No invoices yet. They appear here after your first payment.</p>';
   };
   const toPlan = (id) => {
     const p = plan(id), y = NQ.per === 'y' && p.m;
-    ask({ title: `Switch to ${p.n}`, yes: `Switch to ${p.n}`, lines: [p.m ? (y ? `$${p.yr} a year, which works out at $${p.y} a month.` : `$${p.m} a month.`) + ' Example price.' : 'No monthly charge.', `Your balance becomes ${cr(p.cr)}${p.m ? ' and refills every month' : ''}.`],
+    ask({ title: `Switch to ${p.n}`, yes: `Switch to ${p.n}`, lines: [p.m ? (y ? `$${p.yr} a year, which works out at $${p.y} a month.` : `$${p.m} a month.`) + '' : 'No monthly charge.', `Your balance becomes ${cr(p.cr)}${p.m ? ' and refills every month' : ''}.`],
       run: () => { NQ.plan = id; NQ.credits = p.cr; NQ.emit(); toast(`You are on the ${p.n} plan.`); } });
   };
 
@@ -146,12 +148,13 @@
   document.addEventListener('click', (e) => {
     const link = e.target.closest('dialog a[href="/studio"]'); if (link) link.closest('dialog').close();
     const b = e.target.closest('[data-it], [data-f], [data-clear], [data-to], [data-addcard], [data-out], [data-eye]'); if (!b) return; const d = b.dataset;
-    if (d.it) Nav.to('/result-' + d.it);
+    if (d.it) Nav.to(Nav.url('result-' + d.it));
     else if (d.f) { f = d.f; drawLib(true); }
     else if ('clear' in d) { f = 'all'; q = ''; $('#lb-q').value = ''; drawLib(true); }
     else if (d.to) toPlan(d.to);
-    else if ('addcard' in d) ask({ title: 'Add a card', lines: ['In the real app this opens the payment provider\'s own secure page. Card details are typed there and never on Ai Omni Suite.', 'That page is not connected in this preview.'] });
-    else if ('out' in d) { NQ.user = null; NQ.want = ''; NQ.emit(); Nav.to('/'); toast('You are logged out.'); }
+    else if ('addcard' in d) ask({ title: 'Add a card', lines: ['You add a card on the secure page of Stripe or PayPal when you pay for a plan or a top-up.', 'Ai Omni Suite never sees or stores the card number.'] });
+    else if ('out' in d) { NQ.user = null; NQ.want = ''; NQ.emit(); location.assign('/');   // a fresh page, so nothing of this account stays in memory
+     }
     else if (d.eye) { const i = $('#' + d.eye), on = i.type === 'password'; i.type = on ? 'text' : 'password'; eye(b, on); }
   });
 

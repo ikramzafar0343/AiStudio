@@ -11,7 +11,7 @@
     if (!fy.contains(document.activeElement)) { $('#you-name').value = u.name; $('#you-mail').value = u.email; }
     $('#ac-av').textContent = u.name.trim().split(/\s+/).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
     $$('[data-mail]').forEach((b) => b.setAttribute('aria-checked', !!NQ.mail[b.dataset.mail]));
-    const p = PLANS.find((x) => x.id === NQ.plan); $('[data-ac-plan]').textContent = p.n; $('[data-ac-cr]').textContent = `${cr(NQ.credits)} left`;
+    const p = planOf(NQ.plan); $('[data-ac-plan]').textContent = p.n; $('[data-ac-cr]').textContent = `${cr(NQ.credits)} left`;
   };
   UI.wire(fy, 'Saving', (v) => { NQ.user = { ...NQ.user, ...v }; NQ.emit(); drawAcct(); UI.toast('Profile saved.'); }, true);
   UI.wire($('#f-pw'), 'Changing', () => UI.toast('Password changed.'));
@@ -19,12 +19,12 @@
   const spy = new IntersectionObserver((es) => { const on = es.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]; if (on && !spy.hold) mark(on.target.id); }, { rootMargin: '-20% 0px -60% 0px' });
   $$('.ac-m > article').forEach((a) => spy.observe(a));
   document.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-go], [data-mail], [data-del]'); if (!b) return; const d = b.dataset;
+    const b = e.target.closest('#ac-n [data-go], [data-mail], [data-del]'); if (!b) return; const d = b.dataset;
     if (d.go) { mark(d.go); spy.hold = true; clearTimeout(spy.t); spy.t = setTimeout(() => { spy.hold = false; }, 900); document.getElementById(d.go).scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); }
     else if (d.mail) { NQ.mail[d.mail] = !NQ.mail[d.mail]; b.setAttribute('aria-checked', NQ.mail[d.mail]); UI.toast(NQ.mail[d.mail] ? 'You will get this email.' : 'This email is off.'); }
-    else UI.ask({ title: 'Delete your account?', yes: 'Delete my account', danger: true, note: 'Preview only. No real account exists, so this just logs you out.',
+    else if ('del' in d) UI.ask({ title: 'Delete your account?', yes: 'Delete my account', danger: true,
       lines: ['Your profile, your Library and the credits you have left are removed for good.', 'A paid plan stops at once, with no further charge.'],
-      run: () => { NQ.user = null; NQ.want = ''; NQ.plan = 'free'; NQ.emit(); Nav.to('/'); UI.toast('Account deleted in this preview.'); } });
+      run: () => { NQ.user = null; NQ.want = ''; NQ.plan = 'free'; NQ.emit(); location.assign('/'); } });
   });
 
   // ---------- one result ----------
@@ -53,7 +53,7 @@
     box.innerHTML = `<div class="rt-a pv in">${stage(it)}${vs.length ? `<div class="rt-v" role="group" aria-label="Versions in this set">${vs.map((v, i) => `<button type="button" data-rt-v="${i}" aria-pressed="${!i}" aria-label="Version ${i + 1}"><img src="/img/${it.s + (v || '-s')}.webp" alt="" loading="lazy"></button>`).join('')}<p>Four versions from one line</p></div>` : ''}</div>
       <div class="rt-b pv in" style="--d:1"><small>${t.n}, ${UI.when(it).toLowerCase()}</small><h1 tabindex="-1">${esc(it.p)}</h1>
         <div class="rt-c"><a class="btn lime arr" href="/studio" data-tool="${t.id}" data-line="${esc(it.p)}">Open in the studio<i>${icon('arrow-up-right')}</i></a><button class="btn line" type="button" data-rt="save">${icon('download')}Download</button></div>
-        <div class="rt-q"><button type="button" data-rt="line">${icon('copy')}<span>Copy the line</span></button><button type="button" data-rt="link">${icon('link')}<span>Copy the link</span></button>${NQ.shared.has(it.id) ? UI.sharedLink(it.id) : ''}<button type="button" data-rt="fav" aria-pressed="${NQ.fav.has(it.id)}">${icon('star')}<span>${NQ.fav.has(it.id) ? 'In favourites' : 'Add to favourites'}</span></button><button type="button" data-rt="dir">${icon('folder-plus')}<span>Add to a folder</span></button><button type="button" data-rt="rm" class="rd">${icon('trash')}<span>Remove</span></button></div>
+        <div class="rt-q"><button type="button" data-rt="line">${icon('copy')}<span>Copy the line</span></button>${Live.on ? `<button type="button" data-rt="link">${icon('link')}<span>Copy the link</span></button>` : ''}${NQ.shared.has(it.id) ? UI.sharedLink(it.id) : ''}<button type="button" data-rt="fav" aria-pressed="${NQ.fav.has(it.id)}">${icon('star')}<span>${NQ.fav.has(it.id) ? 'In favourites' : 'Add to favourites'}</span></button><button type="button" data-rt="dir">${icon('folder-plus')}<span>Add to a folder</span></button><button type="button" data-rt="rm" class="rd">${icon('trash')}<span>Remove</span></button></div>
         <ul class="f-list"><li><span>Kind</span><span>${UI.TAG[t.out]}</span></li><li><span>Made with</span><span>${t.n}</span></li><li><span>Made</span><span>${UI.when(it)}</span></li><li><span>Cost</span><span>${cr(it.cost)}</span></li></ul>
         ${next.length ? `<h2>Take it further</h2><nav class="rt-n" aria-label="Tools that can use this result">${next.map((x) => `<a href="/studio" data-tool="${x.id}">${icon(x.i)}<b>${x.n}</b><span>${cr(x.cost)}</span></a>`).join('')}</nav>` : ''}</div>`;
     const cv = $('[data-solid]', box); if (cv) makeSolid(cv, 'Copper');

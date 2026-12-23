@@ -1,5 +1,12 @@
 {
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/sample-work",
+      "destination": "/gallery",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/((?!img/|css/|js/|lib/|font/|vid/)[^.]*)",

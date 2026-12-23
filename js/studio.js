@@ -17,7 +17,7 @@ class Studio {
       <aside class="st-hist"><div class="st-steps" data-steps></div><div class="st-rec"><b>Recent</b><div data-hist></div></div></aside>`;
     this.$ = (k) => root.querySelector(`[data-${k}]`);
     if (demo) { root.inert = true; root.setAttribute('aria-hidden', 'true'); }
-    this.items = [['sea', 'txt2vid'], ['bottle', 'txt2img'], ['court', 'img2vid'], ['fjord', 'txt2img']].map(([s, t]) => ({ s, tool: t, p: GALLERY.find((g) => g.s === s).p, sample: true }));
+    this.items = !demo ? NQ.items.map((x) => ({ ...x })) : [['sea', 'txt2vid'], ['bottle', 'txt2img'], ['court', 'img2vid'], ['fjord', 'txt2img']].map(([s, t]) => ({ s, tool: t, p: GALLERY.find((g) => g.s === s).p, sample: true }));
     this.bind(); this.pick('txt2img'); this.history();
   }
 

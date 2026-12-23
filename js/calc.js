@@ -12,7 +12,7 @@
   const update = () => {
     const parts = inputs.map((i) => { i.style.setProperty('--p', (i.value / i.max * 100) + '%'); document.querySelector('#o-' + i.dataset.id).textContent = i.value + ' ' + i.dataset.unit; return i.value * cost(i.dataset.id); });
     const sum = parts.reduce((a, b) => a + b, 0), top = Math.max(1, ...parts); fills.forEach((f, i) => { f.style.height = Math.max(4, parts[i] / top * 100) + '%'; f.title = parts[i] + ' credits'; });
-    const plan = PLANS.find((p) => sum <= p[0]); document.querySelector('#c-plan').textContent = plan ? plan[1] : 'Studio'; document.querySelector('#c-price').textContent = plan ? plan[2] : 'plus extra credits'; count(sum);
+    const plan = PLANS.find((p) => sum <= p[0]); document.querySelector('#c-plan').textContent = plan ? plan[1] : 'Studio'; document.querySelector('#c-price').textContent = plan ? plan[2] : 'plus extra credits'; total.dataset.sum = sum; count(sum);
   };
   form.addEventListener('input', update); update();
 })();

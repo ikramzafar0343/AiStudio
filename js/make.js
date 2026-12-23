@@ -98,7 +98,7 @@
     else { $('#af-ok').hidden = true; $('#f-af').hidden = false; $('#af-name').focus(); }
   });
   UI.wire($('#f-af'), 'Sending', (v) => { const ok = $('#af-ok'); $('#f-af').hidden = true; ok.hidden = false;
-    $('p', ok).textContent = `Thanks, ${v.name.split(' ')[0]}. We would answer at ${v.email} about sharing through ${where.size ? [...where].join(', ').toLowerCase() : 'your own channels'}. Nothing was sent in this preview.`; $('h2', ok).focus(); });
+    $('p', ok).textContent = `Thanks, ${v.name.split(' ')[0]}. We would answer at ${v.email} about sharing through ${where.size ? [...where].join(', ').toLowerCase() : 'your own channels'}.`; $('h2', ok).focus(); });
 
   addEventListener('nq:view', (e) => { const k = e.detail.k; if (k === 'templates') drawPresets(); else if (k === 'explore') drawFeed(); else if (k === 'affiliate') { drawEarn(); drawWhere(); } });
 }

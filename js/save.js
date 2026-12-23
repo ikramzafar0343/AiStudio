@@ -5,7 +5,7 @@
   const keep = () => {
     try {
       if (!NQ.user && !NQ.staff) return sessionStorage.removeItem(KEY);
-      sessionStorage.setItem(KEY, JSON.stringify(Object.fromEntries(KEEP.map((k) => [k, NQ[k]]))));
+      sessionStorage.setItem(KEY, JSON.stringify(Object.fromEntries(KEEP.map((k) => [k, NQ[k] instanceof Set ? [...NQ[k]] : NQ[k]]))));
     } catch (e) { /* storage is blocked: the page still works until it is refreshed */ }
   };
   addEventListener('nq', keep); addEventListener('pagehide', keep);
@@ -41,9 +41,9 @@
   const saveInvoice = () => {
     const paper = document.querySelector('#nv-p'), no = paper.querySelector('h2').textContent.replace('Invoice ', ''), [at, to] = [...paper.querySelectorAll('dd')], [what, usd] = [...paper.querySelectorAll('tbody tr:first-child td')].map((c) => c.textContent);
     const [name, mail] = to.innerHTML.split('<br>').map((h) => { const s = document.createElement('span'); s.innerHTML = h; return s.textContent; });
-    give(pdf([[60, 770, 22, 'Ai Omni Suite', 1], [400, 772, 10, 'SAMPLE, NOT CHARGED', 1], [60, 720, 16, `Invoice ${no}`, 1], [60, 692, 11, `Date: ${at.textContent}`], [60, 660, 11, 'Billed to', 1], [60, 643, 11, name], [60, 627, 11, mail || ''],
+    give(pdf([[60, 770, 22, 'Ai Omni Suite', 1], [400, 772, 10, 'PAID', 1], [60, 720, 16, `Invoice ${no}`, 1], [60, 692, 11, `Date: ${at.textContent}`], [60, 660, 11, 'Billed to', 1], [60, 643, 11, name], [60, 627, 11, mail || ''],
       [60, 570, 11, 'Item', 1], [460, 570, 11, 'Amount', 1], [60, 535, 11, what], [460, 535, 11, usd], [60, 510, 11, 'Tax'], [460, 510, 11, '$0.00'], [60, 468, 12, 'Total', 1], [460, 468, 12, usd, 1],
-      [60, 420, 9, 'This is a sample from a design preview. No payment was taken.']]), `${no}-sample.pdf`, 'application/pdf');
+      [60, 420, 9, 'Thank you for your order.']]), `${no}-sample.pdf`, 'application/pdf');
   };
 
   // the music sample, worked out offline and written as a WAV file

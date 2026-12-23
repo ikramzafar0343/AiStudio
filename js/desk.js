@@ -3,12 +3,12 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const { esc, cr, gate } = UI, n2 = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, num = (n) => n.toLocaleString('en-US');
   const L = (rows) => rows.map(([k, v]) => `<span style="color:var(--mute)">${k}</span><br>${esc(String(v))}`);
-  const NOTE = 'Preview only. Nothing is charged, sent or removed for real.';
+  const NOTE = '';
 
   // ---------- brand kit ----------
   const TYPES = [['sans', 'Clean sans', 'inherit'], ['serif', 'Classic serif', 'Georgia, "Times New Roman", serif'], ['mono', 'Typewriter', 'ui-monospace, Consolas, "Courier New", monospace'], ['narrow', 'Condensed', '"Arial Narrow", "Roboto Condensed", Arial, sans-serif']];
   const TONES = { Friendly: 'Come and see what is new', Bold: 'New. Now.', Calm: 'Take your time with it', Playful: 'Guess what just landed', Formal: 'Introducing the new collection', Direct: 'New collection, out today' };
-  NQ.kit = { name: '', line: '', cols: ['#0b0b0c', '#d4f65a', '#1f6fe5'], type: 'sans', tone: ['Friendly', 'Direct'], on: true };
+  NQ.kit = NQ.kit || { name: '', line: '', cols: ['#0b0b0c', '#d4f65a', '#1f6fe5'], type: 'sans', tone: ['Friendly', 'Direct'], on: true };
   const ink = (hex) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.3 ? '#0b0b0c' : '#ffffff'; };
   const kitText = () => { const k = NQ.kit, t = TYPES.find((x) => x[0] === k.type)[1].toLowerCase();
     return `Use ${k.cols.join(', ')} as the main colours. Set any text in a ${t} typeface.${k.tone.length ? ` Keep the tone ${(k.tone.length > 2 ? k.tone.slice(0, -1).join(', ') + ' and ' + k.tone[k.tone.length - 1] : k.tone.join(' and ')).toLowerCase()}.` : ''}${k.line ? ` End with the line "${k.line}".` : ''}`; };
@@ -43,22 +43,16 @@
   UI.draw.brand = drawKit;
 
   // ---------- activity ----------
-  NQ.jobs = [
-    { id: 14, tool: 'txt2vid', p: 'Slow push in toward a lighthouse at dusk', st: 'run', pct: 62 },
-    { id: 15, tool: 'txt2img', p: 'Halved lemons on cobalt tiles, hard midday sun', st: 'wait' },
-    { id: 16, tool: 'music', p: 'Warm guitar and soft drums, ten seconds', st: 'wait' },
-    { id: 17, tool: 'tts', p: 'Three colours. One weekend. The spring sale starts Friday.', st: 'wait' },
-    { id: 13, tool: 'upscale', p: 'Mountain ridge clip, phone footage to 4K', st: 'fail' },
-  ];
+  NQ.jobs = [];
   const SLOTS = { free: 1, creator: 3, studio: 6 }, STEP = { image: 9, cutout: 14, video: 3, upscale: 4, voice: 12, text: 12, music: 6, solid: 4 };
   let tick = 0, jseq = 17;
   const jobs = (st) => NQ.jobs.filter((j) => j.st === st), job = (id) => NQ.jobs.find((j) => j.id === +id);
-  const done = () => [...jobs('done').map((j) => ({ ...j, href: '/library' })), ...NQ.items.slice(0, 3).map((it) => ({ id: 'r' + it.id, tool: it.tool, p: it.p, href: '/result-' + it.id }))];
+  const done = () => [...jobs('done').map((j) => ({ ...j, href: '/library' })), ...NQ.items.slice(0, 3).map((it) => ({ id: 'r' + it.id, tool: it.tool, p: it.p, href: Nav.url('result-' + it.id) }))];
   const left = (j) => { const s = Math.ceil((100 - j.pct) / (STEP[tool(j.tool).out] || 5)); return s < 60 ? `About ${n2(s, 'second')} left` : `About ${n2(Math.ceil(s / 60), 'minute')} left`; };
   const drawJobs = (run) => {
     if (!gate('jb')) return;
-    const r = jobs('run'), w = jobs('wait'), f = jobs('fail'), d = done(), pl = PLANS.find((x) => x.id === NQ.plan) || PLANS[0];
-    $('#jb-n').innerHTML = [['Being made', r.length, 'on'], ['Waiting', w.length], ['Finished today', d.length], [`At once on ${pl.n}`, SLOTS[pl.id] || 1]].map(([k, v, c]) => `<li${c && v ? ' class="on"' : ''}><b>${v}</b><span>${k}</span></li>`).join('');
+    const r = jobs('run'), w = jobs('wait'), f = jobs('fail'), d = done(), pl = planOf(NQ.plan);
+    $('#jb-n').innerHTML = [['Being made', r.length, 'on'], ['Waiting', w.length], ['Finished today', d.length], [`At once on ${pl.n}`, planOf(NQ.plan).first ? 6 : 3]].map(([k, v, c]) => `<li${c && v ? ' class="on"' : ''}><b>${v}</b><span>${k}</span></li>`).join('');
     const row = (j, body) => { const t = tool(j.tool); return `<i class="jb-i">${icon(t.i)}</i><div class="jb-t"><b>${esc(j.p)}</b><span>${t.n}, ${cr(t.cost)}</span></div>${body}`; };
     $('#jb-l').innerHTML = (r.length || w.length ? '' : `<div class="none"><b>Nothing is being made</b><p>Start something in the studio and it shows up here while it is made.</p><a class="btn lime" href="/studio">Open the studio</a></div>`)
       + r.map((j) => `<article class="jb-r pv in" data-jb-run="${j.id}"><div class="jb-rt">${row(j, `<button class="btn glass sm" type="button" data-jb-x="${j.id}">${icon('x')}Cancel</button>`)}</div><div class="jb-p"><b><span data-jb-pct>${j.pct}</span>%</b><p data-jb-eta>${left(j)}</p></div><div class="jb-bar" role="progressbar" aria-label="Progress of ${esc(j.p)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${j.pct}"><u style="width:${j.pct}%"></u></div></article>`).join('')
@@ -67,7 +61,7 @@
       + (d.length ? `<h2>Finished today</h2><ul class="jb-d">${d.map((j, i) => `<li class="pv in" style="--d:${Math.min(i, 4)}">${row(j, `<div class="jb-a"><a class="btn line sm" href="${j.href}">${j.href === '/library' ? 'Open the Library' : 'Open the result'}${icon('arrow-up-right')}</a></div>`)}</li>`).join('')}</ul>` : '');
     if (run) UI.arrive($('#jb-l'));
   };
-  const next = () => { const s = SLOTS[NQ.plan] || 1; while (jobs('run').length < s && jobs('wait').length) { const j = jobs('wait')[0]; j.st = 'run'; j.pct = 0; } };
+  const next = () => { const s = planOf(NQ.plan).first ? 6 : 3; while (jobs('run').length < s && jobs('wait').length) { const j = jobs('wait')[0]; j.st = 'run'; j.pct = 0; } };
   const beat = () => {
     if (window.NQview !== 'activity' || !NQ.user) { clearInterval(tick); tick = 0; return; }
     let turn = false;

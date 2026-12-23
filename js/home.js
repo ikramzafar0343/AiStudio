@@ -45,7 +45,7 @@
   // ---------- 8 the carousel: loops, drifts, drags, snaps ----------
   const WORK = [['a11', 'Singer at a studio microphone, orange light', 'Text to image'], ['robot', 'Ceramic robot head with an orange glass visor', 'Text to 3D'], ['shades', 'Freckled face in orange sunglasses, sky in the lenses', 'Text to image'], ['astro', 'Astronaut in a field of orange poppies', 'Image to image'], ['surf', 'Surfer inside a turquoise wave at golden hour', 'Text to video'], ['car', 'Red vintage car on an empty desert road', 'Text to video'], ['phones', 'Orange headphones on a cream background', 'Text to image'], ['run', 'Sprinter in blue and orange light', 'Text to image']];
   const reel = $('#reel'), car = $('#car'), N = WORK.length, cs = { pos: 0 }; let CW = 316, hold = false, tw = null, shown = true;
-  reel.innerHTML = [0, 1, 2].map((r) => WORK.map(([s, p, t]) => `<figure class="fr" data-cut="tr" data-a="0.42" data-b="44"${r === 1 ? '' : ' aria-hidden="true"'}><div class="fr-m"><img src="/img/${s}.webp" alt="${r === 1 ? p : ''}" loading="lazy" draggable="false"></div><figcaption><b>${p}</b>${t}, sample</figcaption></figure>`).join('')).join('');
+  reel.innerHTML = [0, 1, 2].map((r) => WORK.map(([s, p, t]) => `<figure class="fr" data-cut="tr" data-a="0.42" data-b="44"${r === 1 ? '' : ' aria-hidden="true"'}><div class="fr-m"><img src="/img/${s}.webp" alt="${r === 1 ? p : ''}" loading="lazy" draggable="false"></div><figcaption><b>${p}</b>${t}</figcaption></figure>`).join('')).join('');
   $('#dots').innerHTML = WORK.map((w, i) => `<button type="button" aria-label="Sample ${i + 1}: ${w[1]}"></button>`).join('');
   const cards = $$('.fr', reel), dots = $$('#dots button');
   const draw = () => {

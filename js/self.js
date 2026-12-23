@@ -1,7 +1,7 @@
 // Group E, the account side: log in safety, support tickets, line history, webhooks, the API playground
 {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const { esc, cr, gate } = UI, n2 = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, NOTE = 'Preview only. Nothing is stored or sent.';
+  const { esc, cr, gate } = UI, n2 = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, NOTE = '';
   const sw = (attr, on, label) => `<button class="sw" type="button" role="switch" aria-checked="${!!on}" aria-label="${esc(label)}" ${attr}><i></i></button>`;
   const err = (i, msg) => { const e = $('#' + i.id + '-e'); i.setAttribute('aria-invalid', !!msg); e.hidden = !msg; e.textContent = msg; if (msg) i.focus(); return !msg; };
   const tagOf = (k, t) => `<em class="sf-tag ${k}">${t}</em>`;
@@ -56,7 +56,7 @@
   UI.draw.tickets = drawTix;
 
   // ---------- line history ----------
-  NQ.lines = [['txt2img', 'Ceramic mug on a linen cloth, morning window light', 0], ['txt2vid', 'Slow push in on a lighthouse at dusk, waves below', 0], ['tts', 'Thanks for calling. We open at nine tomorrow.', 0], ['txt2img', 'Paper lanterns over a narrow street, light rain', 1], ['music', 'Calm piano with soft rain, twenty seconds', 1], ['img2vid', 'The steam rises and the cup turns slowly', 1], ['txt23d', 'Low stool with three legs, pale wood', 4], ['txt2img', 'Flat lay of spring vegetables on a marble counter', 6], ['stt', 'Meeting recording, forty minutes, two speakers', 9]].map(([t, p, day], id) => ({ id: id + 1, t, p, day, pin: id === 3 }));
+  NQ.lines = NQ.lines || [];
   const DAY = (d) => (d === 0 ? 'Today' : d === 1 ? 'Yesterday' : 'Earlier'), HG = [['all', 'All'], ['Image', 'Pictures'], ['Video', 'Video'], ['Voice', 'Voice'], ['Music', 'Music'], ['3D', '3D'], ['pin', 'Pinned']]; let hq = '', hf = 'all';
   const drawLines = (run) => {
     if (!gate('lh')) return;

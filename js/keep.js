@@ -5,17 +5,10 @@
   const byId = (id) => NQ.items.find((x) => x.id === id);
 
   // ---------- notifications ----------
-  NQ.notes = [
-    { id: 6, kind: 'done', t: 'Your video is ready', d: 'Dancer turning in blue and red light', min: 12, href: '/library/8', go: 'Open the result' },
-    { id: 5, kind: 'news', t: 'Your invite link is ready', d: 'Give 200 credits, get 200 credits, for your first five friends.', min: 190, href: '/invite', go: 'See the link' },
-    { id: 4, kind: 'done', t: 'Your picture set is ready', d: 'Same street, rainy night', min: 2 * 1440, href: '/library/5', go: 'Open the result', read: true },
-    { id: 3, kind: 'bill', t: 'A failed result gave 4 credits back', d: 'Text to image could not finish, so nothing was charged.', min: 3 * 1440, href: '/usage', go: 'See usage', read: true },
-    { id: 2, kind: 'news', t: 'Saved voices can now be renamed', d: 'Give each voice a name you will recognise later.', min: 5 * 1440, href: '/news', go: 'Read what is new', read: true },
-    { id: 1, kind: 'bill', t: '120 credits to start', d: 'Added to your balance when you joined.', min: 8 * 1440, href: '/billing', go: 'See your balance', read: true },
-  ];
+  NQ.notes = NQ.notes || [{ id: 1, kind: 'bill', t: '120 credits to start', d: 'Added to your balance. Enough to try most tools.', min: 0, href: '/billing', go: 'See your balance' }];
   const KI = { done: icon('sparkles'), bill: icon('credit-card'), news: icon('megaphone') }, KF = [['all', 'All'], ['new', 'Unread'], ['done', 'Results'], ['bill', 'Billing'], ['news', 'Updates']];
   const MAILS = [['done', 'A long job is finished'], ['low', 'Credits are running low'], ['bill', 'Receipts and plan changes'], ['news', 'News about new tools']];
-  let nf = 'all', nseq = 6, seen = NQ.seq;
+  let nf = 'all', nseq = NQ.notes.reduce((n, x) => Math.max(n, x.id), 0), seen = NQ.seq;
   const ago = (m) => (m < 1 ? 'Just now' : m < 60 ? `${n2(m, 'minute')} ago` : m < 1440 ? `${n2(Math.round(m / 60), 'hour')} ago` : m < 2880 ? 'Yesterday' : `${Math.round(m / 1440)} days ago`);
   const badge = () => { const n = NQ.user ? NQ.notes.filter((x) => !x.read).length : 0; $$('[data-nt-n]').forEach((e) => { e.textContent = n; e.hidden = !n; }); return n; };
   UI.note = (x) => { NQ.notes.unshift({ id: ++nseq, min: 0, ...x }); badge(); };
@@ -38,12 +31,11 @@
     drawNotes(!!d.ntF); if (d.ntF) { const f = $(`[data-nt-f="${nf}"]`); if (f) f.focus(); }
   });
   // a new result in the Library also leaves a notification
-  addEventListener('nq', () => { if (NQ.seq > seen) { const it = NQ.items[0]; seen = NQ.seq; if (it) UI.note({ kind: 'done', t: `Your ${UI.TAG[tool(it.tool).out].toLowerCase()} is ready`, d: it.p, href: '/result-' + it.id, go: 'Open the result' }); } badge(); });
+  addEventListener('nq', () => { if (NQ.seq > seen) { const it = NQ.items[0]; seen = NQ.seq; if (it) UI.note({ kind: 'done', t: `Your ${UI.TAG[tool(it.tool).out].toLowerCase()} is ready`, d: it.p, href: Nav.url('result-' + it.id), go: 'Open the result' }); } badge(); });
 
   // ---------- projects ----------
-  NQ.folders = [{ id: 1, n: 'Autumn campaign', ids: [8, 5, 4] }, { id: 2, n: 'Shop pictures', ids: [7, 3, 1] }]; NQ.fav = new Set([8, 3]); NQ.shared = new Set([8, 7]);
-  NQ.bin = [{ id: 101, tool: 'tts', p: 'First try of the intro line, too fast', days: 9, cost: 2, gone: 2 }];
-  let tab = 'folders', open = 0, adding = false, fseq = 2; const KEEP = 30;
+  NQ.folders = NQ.folders || []; NQ.bin = NQ.bin || []; NQ.fav = NQ.fav || new Set(); NQ.shared = NQ.shared || new Set();
+  let tab = 'folders', open = 0, adding = false, fseq = NQ.folders.reduce((n, x) => Math.max(n, x.id), 0); const KEEP = 30;
   const inside = (f) => f.ids.map(byId).filter(Boolean), nameErr = (v, skip) => (!v ? 'Give the folder a name.' : NQ.folders.some((f) => f !== skip && f.n.toLowerCase() === v.toLowerCase()) ? 'You already have a folder with that name.' : '');
   const tile = (it, extra = '') => `<li class="pv in"><button class="lb-c" type="button" data-it="${it.id}">${UI.pic(it)}<b>${esc(it.p)}</b><small>${tool(it.tool).n}, ${UI.when(it).toLowerCase()}</small></button>${extra}</li>`;
   const drawProjects = (run) => {
@@ -82,13 +74,13 @@
     if (d.pjOpen !== undefined) { open = +d.pjOpen; adding = false; drawProjects(true); const h = $('#pj-b h2'); if (h) h.focus(); return; }
     if ('pjAdd' in d) adding = !adding;
     else if ('pjRen' in d) return form('Rename the folder', 'Folder name', f.n, 'Save the name', (v) => { const msg = nameErr(v, f); if (!msg) { f.n = v; drawProjects(); UI.toast('Folder renamed.'); } return msg; });
-    else if ('pjDel' in d) return UI.ask({ title: `Delete "${esc(f.n)}"?`, yes: 'Delete the folder', danger: true, note: 'Preview only. Folders last until you reload the page.', lines: ['Only the folder goes. The results in it stay in your Library.'], run: () => { NQ.folders.splice(NQ.folders.indexOf(f), 1); open = 0; drawProjects(true); UI.toast('Folder deleted. Its results are still in your Library.'); } });
+    else if ('pjDel' in d) return UI.ask({ title: `Delete "${esc(f.n)}"?`, yes: 'Delete the folder', danger: true, lines: ['Only the folder goes. The results in it stay in your Library.'], run: () => { NQ.folders.splice(NQ.folders.indexOf(f), 1); open = 0; drawProjects(true); UI.toast('Folder deleted. Its results are still in your Library.'); } });
     else if (d.pjIn) f.ids.push(+d.pjIn);
     else if (d.pjOut) { const id = +d.pjOut, i = f.ids.indexOf(id); f.ids.splice(i, 1); UI.toast('Taken out of the folder.', 'Undo', () => { f.ids.splice(i, 0, id); drawProjects(); }); }
     else if (d.pjFav) { const id = +d.pjFav; NQ.fav.delete(id); UI.toast('Taken out of your favourites.', 'Undo', () => { NQ.fav.add(id); drawProjects(); }); }
     else if (d.pjBack) { const i = NQ.bin.findIndex((x) => x.id === +d.pjBack), it = NQ.bin.splice(i, 1)[0]; delete it.gone; NQ.items.push(it); NQ.items.sort((a, c) => a.days - c.days || c.id - a.id); NQ.emit(); UI.toast('Back in your Library.'); return; }
-    else if (d.pjKill) { const it = NQ.bin.find((x) => x.id === +d.pjKill); return UI.ask({ title: 'Delete this result for good?', yes: 'Delete for good', danger: true, note: 'Preview only. These are samples, so nothing real is deleted.', lines: [`"${esc(it.p)}" cannot be brought back after this.`], run: () => { NQ.bin.splice(NQ.bin.indexOf(it), 1); drawProjects(); UI.toast('Deleted for good.'); } }); }
-    else return UI.ask({ title: 'Empty the trash?', yes: 'Delete everything in it', danger: true, note: 'Preview only. These are samples, so nothing real is deleted.', lines: [`${n2(NQ.bin.length, 'result')} will be deleted for good. This cannot be undone.`], run: () => { NQ.bin.length = 0; drawProjects(); UI.toast('The trash is empty.'); } });
+    else if (d.pjKill) { const it = NQ.bin.find((x) => x.id === +d.pjKill); return UI.ask({ title: 'Delete this result for good?', yes: 'Delete for good', danger: true, lines: [`"${esc(it.p)}" cannot be brought back after this.`], run: () => { NQ.bin.splice(NQ.bin.indexOf(it), 1); drawProjects(); UI.toast('Deleted for good.'); } }); }
+    else return UI.ask({ title: 'Empty the trash?', yes: 'Delete everything in it', danger: true, lines: [`${n2(NQ.bin.length, 'result')} will be deleted for good. This cannot be undone.`], run: () => { NQ.bin.length = 0; drawProjects(); UI.toast('The trash is empty.'); } });
     drawProjects();
   });
   // the folder list a result page opens
@@ -126,9 +118,9 @@
     }
     else if ('shpLine' in d) UI.copy(it.p, 'Line copied.');
     else if ('shpCopy' in d) UI.copy(location.href, 'Link copied.');
-    else if ('shpStop' in d) UI.ask({ title: 'Stop sharing this result?', yes: 'Stop sharing', note: 'Preview only. The link only ever worked inside this page.', lines: ['The link stops working for everyone who has it. The result stays in your Library.', 'You can share it again later with Copy the link.'], run: () => { NQ.shared.delete(it.id); Nav.to('/result-' + it.id); UI.toast('This result is private again.'); } });
+    else if ('shpStop' in d) UI.ask({ title: 'Stop sharing this result?', yes: 'Stop sharing', lines: ['The link stops working for everyone who has it. The result stays in your Library.', 'You can share it again later with Copy the link.'], run: () => { NQ.shared.delete(it.id); Nav.to('/result-' + it.id); UI.toast('This result is private again.'); } });
     else if (UI.pop) UI.pop('report');
-    else UI.ask({ title: 'Report this result', yes: 'Send the report', note: 'Preview only. No report is sent anywhere.', lines: ['Use this if the result breaks the <a class="tx" href="/acceptable-use" data-close>acceptable use policy</a>, for example by showing a real person without their agreement.', 'The person who shared it is not told who reported it.'], run: () => UI.toast('Report written. Nothing is sent in this preview.') });
+    else UI.ask({ title: 'Report this result', yes: 'Send the report', lines: ['Use this if the result breaks the <a class="tx" href="/acceptable-use" data-close>acceptable use policy</a>, for example by showing a real person without their agreement.', 'The person who shared it is not told who reported it.'], run: () => UI.toast('Report written. Nothing is sent in this preview.') });
   });
 
   // ---------- confirm the email after sign up ----------
