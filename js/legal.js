@@ -6,20 +6,20 @@
       ['What you get', ['When you make a result, you may use, change, publish and sell it, anywhere, for as long as you like. You do not need to credit Ai Omni Suite.', 'On the free plan the same is true for personal use. To use a result in paid work, make it while you are on a paid plan.']],
       ['What we keep', ['Ai Omni Suite keeps the studio, the tools and the site itself. Having an account does not give you a right to copy them.', 'We do not claim your results, and we do not use them in adverts unless you share them to Made with Ai Omni Suite yourself.']],
       ['Things to check yourself', ['A result can look like something that already exists. You are responsible for checking that what you publish does not copy a brand, a person or another work.', 'Laws on machine-made work differ from place to place. If a result matters a lot to your business, ask someone who knows the law where you work.']],
-      ['Voices and faces', ['Only save a voice or use a face when that person has agreed. The <a class="tx" href="#rules">acceptable use policy</a> says more.']],
+      ['Voices and faces', ['Only save a voice or use a face when that person has agreed. The <a class="tx" href="/acceptable-use">acceptable use policy</a> says more.']],
       ['If your plan ends', ['Results you made while you were paying stay yours to use after you cancel.']] ] },
     accessibility: { t: 'Accessibility', d: 'How we try to make Ai Omni Suite usable by everyone, and where it falls short.', short: ['Every page works with a keyboard alone.', 'Text and controls are checked for contrast.', 'Tell us where something gets in your way.'], s: [
       ['What we aim for', ['We build to the Web Content Accessibility Guidelines 2.2, level AA. That is the goal we check against, not a claim that every page already meets it.']],
       ['What is in place', ['Pages have one main heading and a clear order of headings. Every control can be reached and used with a keyboard, and shows where the focus is.', 'Buttons that are only an icon have a name for screen readers. Forms say what went wrong next to the field.', 'If your device asks for less motion, the moving parts of the site stay still.']],
       ['Known gaps', ['Sample pictures have short descriptions, but results you make do not get one automatically yet.', 'Sound samples have no written version of what is said.', 'The studio is the hardest part to use with a screen reader, and it is where we are working next.']],
-      ['Tell us', ['If something on Ai Omni Suite is hard to use, <a class="tx" href="#contact">write to us</a> and say which page and what you were trying to do.']] ] },
+      ['Tell us', ['If something on Ai Omni Suite is hard to use, <a class="tx" href="/contact">write to us</a> and say which page and what you were trying to do.']] ] },
     dpa: { t: 'Data processing', d: 'For teams that need to know who handles their data, and how.', short: ['You stay in charge of the data you put in.', 'We only use it to give you the service.', 'A signed agreement is available on the Studio plan.'], s: [
       ['Who does what', ['When you use Ai Omni Suite for work, you decide what goes in and why. We handle it for you, to make your results and keep your account running.']],
       ['What we handle', ['Lines you write, files you upload, the results that come back, and the account details needed to log in and to bill you.']],
       ['Other companies involved', ['Results are made by AI providers, and payments go through Stripe or PayPal. This preview is not connected to any of them yet, so there is no list to publish. A real list, with what each one receives, will be on this page before anything goes live.']],
-      ['Keeping it safe', ['The <a class="tx" href="#security">security page</a> describes how data is protected and who inside Ai Omni Suite can reach it.']],
-      ['How long', ['Your work stays until you delete it or close the account. The <a class="tx" href="#privacy">privacy policy</a> gives the times for everything else.']],
-      ['Getting a signed copy', ['Teams on the Studio plan can ask for a signed data processing agreement through <a class="tx" href="#sales">bigger teams</a>.']] ] },
+      ['Keeping it safe', ['The <a class="tx" href="/security">security page</a> describes how data is protected and who inside Ai Omni Suite can reach it.']],
+      ['How long', ['Your work stays until you delete it or close the account. The <a class="tx" href="/privacy-policy">privacy policy</a> gives the times for everything else.']],
+      ['Getting a signed copy', ['Teams on the Studio plan can ask for a signed data processing agreement through <a class="tx" href="/contact-sales">bigger teams</a>.']] ] },
     ...POLICIES,   // terms, privacy, refunds, delivery and disclaimer live in policies.js
     rules: { t: 'Acceptable use policy', d: 'What Ai Omni Suite may and may not be used for.', short: ['Make what you have the right to make.', 'A real person\'s face or voice needs that person\'s yes.', 'Breaking these rules can pause or close an account.'],
       pairs: [['An advert with your own product photos', 'A fake advert that uses a brand you do not own'], ['Your own voice, saved and reused', 'Someone else\'s voice without their clear yes'], ['A made-up character in any style', 'A real person shown doing something they never did'], ['Edits of pictures you own or licensed', 'Removing a watermark from someone else\'s work']], s: [
@@ -31,7 +31,7 @@
       ['Deception', ['No fake news footage, forged documents, false endorsements or election material made to mislead people about who is speaking.', 'Satire and fiction are fine when a reasonable viewer can tell.']],
       ['Other people\'s work', ['Upload only what you own or have a licence for. Do not use the tools to strip watermarks or credits from someone else\'s work.']],
       ['The service itself', ['Do not share one account between many people outside a Studio team, resell access, run automated bulk sign ups or try to get around a limit or a filter.']],
-      ['What happens if a rule is broken', ['A result can be blocked before it is made. For repeat or serious cases we may remove results, pause the account or close it. Credits spent on blocked content are not refunded.', 'If you think we got it wrong, write to us from the <a class="tx" href="#contact">contact page</a>.']],
+      ['What happens if a rule is broken', ['A result can be blocked before it is made. For repeat or serious cases we may remove results, pause the account or close it. Credits spent on blocked content are not refunded.', 'If you think we got it wrong, write to us from the <a class="tx" href="/contact">contact page</a>.']],
       ['Reporting', ['Every shared result has a Report link. Reports are read before any action is taken on an account.']],
     ] },
     cookies: { t: 'Cookie policy', d: 'Which small files Ai Omni Suite keeps in your browser, and why.', short: ['Only the cookies needed to keep you logged in are always on.', 'Everything else is off until you switch it on.', 'No advertising cookies, and nothing is sold.'], prefs: true, s: [
@@ -49,7 +49,7 @@
   const spy = new IntersectionObserver((es) => { const on = es.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]; if (on && !spy.hold) mark(+on.target.dataset.n); }, { rootMargin: '-18% 0px -62% 0px' });
   const draw = (k) => {
     const d = DOCS[k]; doc = k; $('#lg-t').textContent = d.t; $('#lg-d').textContent = d.d;
-    tabs.forEach((a) => (a.getAttribute('href') === '#' + k ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+    tabs.forEach((a) => (a.getAttribute('href') === Nav.url(k) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
     toc.innerHTML = d.s.map(([h], i) => `<button type="button" data-lg="${i}"${i ? '' : ' aria-current="true"'}>${h}</button>`).join('');
     spy.disconnect();
     body.innerHTML = `<p class="fine" style="margin:0 0 16px;text-align:left">Last updated ${BIZ.updated}</p><aside class="lg-s pv in"><b>The short version</b><ul>${d.short.map((x) => `<li>${icon('check')}${x}</li>`).join('')}</ul></aside>`
@@ -67,7 +67,7 @@
     const k = e.detail.k;
     if (DOCS[k] && k !== doc) { draw(k); if (!e.detail.fresh) scrollTo({ top: 0, behavior: 'instant' }); }
     if (!DOCS[k]) doc = '';
-    if (k === 'lost') $('#lo-h').textContent = location.hash;
+    if (k === 'lost') $('#lo-h').textContent = location.pathname;
   });
   UI.show();
 }

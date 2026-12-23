@@ -63,7 +63,7 @@
   };
 
   const saveResult = async () => {
-    const it = NQ.items.find((x) => x.id === +location.hash.split('-')[1]), box = document.querySelector('#rt'); if (!it) return;
+    const it = NQ.items.find((x) => x.id === +Nav.key.split('-')[1]), box = document.querySelector('#rt'); if (!it) return;
     const out = tool(it.tool).out, media = box.querySelector('.rt-s video, #rt-im'), solid = box.querySelector('canvas[data-solid]');
     try {
       if (media) { const src = media.getAttribute('src'), r = await fetch(src); if (!r.ok) throw new Error(r.status); give(await r.blob(), `${slug(it.p)}.${src.split('.').pop()}`); }

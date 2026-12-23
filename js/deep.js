@@ -1,8 +1,8 @@
 // One guide, one use case, the compare page and the page for bigger teams
 {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const { esc, cr } = UI, slug = () => location.hash.split('-').slice(1).join('-'), title = (t) => { document.title = `${t} | Ai Omni Suite`; };
-  const go = (id, line, label, cls = 'lime') => `<a class="btn ${cls} arr" href="#app" data-tool="${id}" data-line="${esc(line)}">${label}<i>${icon('arrow-up-right')}</i></a>`;
+  const { esc, cr } = UI, slug = () => Nav.key.split('-').slice(1).join('-'), title = (t) => { document.title = `${t} | Ai Omni Suite`; };
+  const go = (id, line, label, cls = 'lime') => `<a class="btn ${cls} arr" href="/studio" data-tool="${id}" data-line="${esc(line)}">${label}<i>${icon('arrow-up-right')}</i></a>`;
 
   // ---------- one guide ----------
   const MORE = {
@@ -12,14 +12,14 @@
     voice: { why: 'A voice reads exactly what is on the page. Punctuation is the only direction it gets, so write for the ear.', full: 'Welcome back. Tonight, we follow the river to the sea. Ready? Let us begin.', check: ['Sentences are short enough to say in one breath', 'Numbers and dates are written as words', 'Every pause has a full stop or a comma', 'Hard names are spelled the way they sound'], slip: ['Abbreviations such as "approx." or "no." are read letter by letter or skipped.', 'Brackets and slashes. Rewrite them as a sentence the voice can say.'] },
   };
   const drawGuide = () => {
-    const all = UI.GUIDES, g = all.find((x) => x.k === slug()); if (!g) { location.replace('#guides'); return; }
+    const all = UI.GUIDES, g = all.find((x) => x.k === slug()); if (!g) { Nav.swap('/guides'); return; }
     const m = MORE[g.k], t = tool(g.tool), i = all.indexOf(g), next = all[(i + 1) % all.length]; title(g.n);
-    $('#gp-s').innerHTML = `<a class="ck-bk" href="#guides">${icon('arrow-left')}<span>All guides</span></a><nav aria-label="In this guide"><b>In this guide</b>${g.tips.map(([h], n) => `<button type="button" data-gp="${n}">${h}</button>`).join('')}<button type="button" data-gp="full">Put together</button><button type="button" data-gp="check">Before you press Create</button></nav>${go(g.tool, m.full, 'Try it in ' + t.n, 'dark')}`;
-    $('#gp-a').innerHTML = `<header><p class="gp-k pv in">A guide for <a class="tx" href="#tool-${t.id}">${t.n}</a></p><h1 class="pv in" tabindex="-1">${g.n}</h1><p class="gp-w pv in" style="--d:1">${m.why}</p></header>
-      <ol class="gp-t">${g.tips.map(([h, bad, good], n) => `<li class="pv in" id="gp-${n}" style="--d:${Math.min(n, 3)}"><h2 tabindex="-1">${h}</h2><div class="gp-2"><p class="no"><small>Vague</small><span>${bad}</span></p><p class="ok"><small>Better</small><span>${good}</span><a class="rnd" href="#app" data-tool="${g.tool}" data-line="${esc(good)}" aria-label="Try this line in the studio">${icon('arrow-up-right')}</a></p></div></li>`).join('')}</ol>
+    $('#gp-s').innerHTML = `<a class="ck-bk" href="/guides">${icon('arrow-left')}<span>All guides</span></a><nav aria-label="In this guide"><b>In this guide</b>${g.tips.map(([h], n) => `<button type="button" data-gp="${n}">${h}</button>`).join('')}<button type="button" data-gp="full">Put together</button><button type="button" data-gp="check">Before you press Create</button></nav>${go(g.tool, m.full, 'Try it in ' + t.n, 'dark')}`;
+    $('#gp-a').innerHTML = `<header><p class="gp-k pv in">A guide for <a class="tx" href="${Nav.url(`tool-${t.id}`)}">${t.n}</a></p><h1 class="pv in" tabindex="-1">${g.n}</h1><p class="gp-w pv in" style="--d:1">${m.why}</p></header>
+      <ol class="gp-t">${g.tips.map(([h, bad, good], n) => `<li class="pv in" id="gp-${n}" style="--d:${Math.min(n, 3)}"><h2 tabindex="-1">${h}</h2><div class="gp-2"><p class="no"><small>Vague</small><span>${bad}</span></p><p class="ok"><small>Better</small><span>${good}</span><a class="rnd" href="/studio" data-tool="${g.tool}" data-line="${esc(good)}" aria-label="Try this line in the studio">${icon('arrow-up-right')}</a></p></div></li>`).join('')}</ol>
       <section class="gp-f" id="gp-full"><h2 tabindex="-1">Put together</h2><blockquote>${m.full}</blockquote><div>${go(g.tool, m.full, 'Open this line in the studio')}<button class="btn glass" type="button" data-gp-copy>${icon('copy')}<span>Copy the line</span></button></div></section>
       <section class="gp-c" id="gp-check"><div><h2 tabindex="-1">Before you press Create</h2><ul>${m.check.map((c) => `<li>${icon('check')}${c}</li>`).join('')}</ul></div><div><h2>What usually goes wrong</h2>${m.slip.map((s) => `<p>${s}</p>`).join('')}</div></section>
-      <a class="gp-n" href="#guide-${next.k}"><small>Next guide</small><b>${next.n}</b><span>${next.d}</span>${icon('arrow-right')}</a>
+      <a class="gp-n" href="${Nav.url(`guide-${next.k}`)}"><small>Next guide</small><b>${next.n}</b><span>${next.d}</span>${icon('arrow-right')}</a>
       <p class="fine">Example lines. Results in this preview are samples.</p>`;
     $('#gp-a').dataset.line = m.full;
   };
@@ -38,15 +38,15 @@
     games: { img: 'isle', alt: 'A small floating island with a lighthouse, in a game art style', have: 'An idea for a prop, in one line', end: 'A 3D model, and matching props around it', tips: ['Ask for the prop on a plain background, seen from the front and slightly above.', 'Name the art style in every line so the props belong to the same world.', 'Turn the picture into a model before you make more props, so you can check the shape early.'] },
   };
   const drawUse = () => {
-    const all = UI.USES, u = all.find((x) => x.k === slug()); if (!u) { location.replace('#uses'); return; }
+    const all = UI.USES, u = all.find((x) => x.k === slug()); if (!u) { Nav.swap('/use-cases'); return; }
     const c = CASE[u.k], sum = u.steps.reduce((a, [id]) => a + tool(id).cost, 0), first = tool(u.steps[0][0]); title(u.t);
-    $('#up-b').innerHTML = `<section class="wrap up-h"><div class="up-ht"><a class="ck-bk pv in" href="#uses">${icon('arrow-left')}<span>All use cases</span></a><p class="up-k pv in">${u.n}</p><h1 class="pv in" tabindex="-1">${u.t}</h1><p class="up-d pv in" style="--d:1">${u.d}</p>
+    $('#up-b').innerHTML = `<section class="wrap up-h"><div class="up-ht"><a class="ck-bk pv in" href="/use-cases">${icon('arrow-left')}<span>All use cases</span></a><p class="up-k pv in">${u.n}</p><h1 class="pv in" tabindex="-1">${u.t}</h1><p class="up-d pv in" style="--d:1">${u.d}</p>
         <dl class="up-io pv in" style="--d:2"><div><dt>You start with</dt><dd>${c.have}</dd></div><div><dt>You end with</dt><dd>${c.end}</dd></div><div><dt>Once through</dt><dd>${cr(sum)}</dd></div></dl>
-        <div class="up-a pv in" style="--d:3">${go(first.id, u.line, 'Start with step one')}<a class="btn line" href="#calc">Work out a month</a></div></div>
-        <figure class="up-p pv in${c.img ? '' : ' snd'}" style="--d:1">${c.img ? `<img src="img/${c.img}.webp" alt="${c.alt}">` : UI.wave(44, 7)}<figcaption>Sample ${c.img ? 'picture' : 'track'}</figcaption></figure></section>
-      <section class="wrap up-c"><h2 class="pv in">The chain, step by step</h2><ol>${u.steps.map(([id, what], n) => { const t = tool(id); return `<li class="pv in" style="--d:${Math.min(n, 4)}"><i aria-hidden="true">${n + 1}</i><div><h3>${what}</h3><p><span>Goes in</span>${n ? `The result of step ${n}` : t.needs ? `Your ${t.needs}` : 'One line of text'}</p><p><span>Comes out</span>${UI.TAG[t.out]}</p></div><a href="#tool-${id}">${icon(t.i)}<b>${t.n}</b><em>${cr(t.cost)}</em>${icon('arrow-up-right')}</a></li>`; }).join('')}</ol></section>
+        <div class="up-a pv in" style="--d:3">${go(first.id, u.line, 'Start with step one')}<a class="btn line" href="/credit-calculator">Work out a month</a></div></div>
+        <figure class="up-p pv in${c.img ? '' : ' snd'}" style="--d:1">${c.img ? `<img src="/img/${c.img}.webp" alt="${c.alt}">` : UI.wave(44, 7)}<figcaption>Sample ${c.img ? 'picture' : 'track'}</figcaption></figure></section>
+      <section class="wrap up-c"><h2 class="pv in">The chain, step by step</h2><ol>${u.steps.map(([id, what], n) => { const t = tool(id); return `<li class="pv in" style="--d:${Math.min(n, 4)}"><i aria-hidden="true">${n + 1}</i><div><h3>${what}</h3><p><span>Goes in</span>${n ? `The result of step ${n}` : t.needs ? `Your ${t.needs}` : 'One line of text'}</p><p><span>Comes out</span>${UI.TAG[t.out]}</p></div><a href="${Nav.url(`tool-${id}`)}">${icon(t.i)}<b>${t.n}</b><em>${cr(t.cost)}</em>${icon('arrow-up-right')}</a></li>`; }).join('')}</ol></section>
       <section class="wrap up-w"><div class="up-l"><small>The line this example starts from</small><blockquote>${u.line}</blockquote>${go(first.id, u.line, 'Open it in ' + first.n, 'dark')}</div><div class="up-t"><h2>Worth knowing first</h2>${c.tips.map((t) => `<p>${t}</p>`).join('')}</div></section>
-      <section class="wrap up-o"><h2>Other things people make</h2><nav aria-label="Other use cases">${all.filter((x) => x !== u).map((x) => `<a href="#use-${x.k}"><small>${x.n}</small><b>${x.t}</b>${icon('arrow-up-right')}</a>`).join('')}</nav><p class="fine">Example chains. Credit costs are the sample prices shown on each tool.</p></section>`;
+      <section class="wrap up-o"><h2>Other things people make</h2><nav aria-label="Other use cases">${all.filter((x) => x !== u).map((x) => `<a href="${Nav.url(`use-${x.k}`)}"><small>${x.n}</small><b>${x.t}</b>${icon('arrow-up-right')}</a>`).join('')}</nav><p class="fine">Example chains. Credit costs are the sample prices shown on each tool.</p></section>`;
   };
 
   // ---------- compare ----------

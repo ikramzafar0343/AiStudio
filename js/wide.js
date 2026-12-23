@@ -2,7 +2,7 @@
 {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const { esc, cr } = UI, chips = (el, list, key, on) => { el.innerHTML = list.map(([k, n]) => `<button type="button" data-${key}="${k}" aria-pressed="${k === on}">${n}</button>`).join(''); };
-  const go = (id, line, label, cls = 'lime') => `<a class="btn ${cls} arr" href="#app" data-tool="${id}" data-line="${esc(line)}">${label}<i>${icon('arrow-up-right')}</i></a>`;
+  const go = (id, line, label, cls = 'lime') => `<a class="btn ${cls} arr" href="/studio" data-tool="${id}" data-line="${esc(line)}">${label}<i>${icon('arrow-up-right')}</i></a>`;
 
   // ---------- sample work ----------
   const WORKS = [['teapot', 'txt2img', 'Glass teapot with a blooming flower tea, window light'], ['jelly', 'txt2vid', 'Three glowing jellyfish rising through dark water'], ['cactus', 'txt2img', 'Round cactus against a yellow wall, hard sun'], [0, 'music', 'Slow warm synth, soft bass, late night drive'],
@@ -14,19 +14,19 @@
   const drawWork = () => {
     chips($('#gl-f'), [['all', 'All'], ['pic', 'Pictures'], ['vid', 'Video'], ['snd', 'Voice and music'], ['3d', '3D']], 'gf', gf);
     $('#gl-g').innerHTML = WORKS.filter(([, id]) => gf === 'all' || KIND[tool(id).out] === gf).map(([s, id, p], i) => { const t = tool(id);
-      return `<li class="pv in" style="--d:${i % 4}"><a href="#app" data-tool="${id}" data-line="${esc(p)}"${s ? '' : ` class="snd${t.out === 'music' ? ' mu' : ''}"`}>${s ? `<img src="img/${s}.webp" alt="${UI.alt[s] || esc(p)}" loading="lazy">` : UI.wave(26, i * 1.3)}<span><small>${icon(t.i)}${t.n}</small><b>${esc(p)}</b><em>Start from this line${icon('arrow-up-right')}</em></span></a></li>`; }).join('');
+      return `<li class="pv in" style="--d:${i % 4}"><a href="/studio" data-tool="${id}" data-line="${esc(p)}"${s ? '' : ` class="snd${t.out === 'music' ? ' mu' : ''}"`}>${s ? `<img src="/img/${s}.webp" alt="${UI.alt[s] || esc(p)}" loading="lazy">` : UI.wave(26, i * 1.3)}<span><small>${icon(t.i)}${t.n}</small><b>${esc(p)}</b><em>Start from this line${icon('arrow-up-right')}</em></span></a></li>`; }).join('');
   };
 
   // ---------- questions ----------
   const QA = [['Basics', [['What is a credit?', 'Credits are what each result costs. Four pictures take 4, a short video takes 20. You see the cost on the button before you press it.'], ['Do I need to install anything?', 'No. The studio opens in a browser on a computer, tablet or phone.'], ['Is this preview connected to real AI?', 'Not yet. This is a design preview, so every result is a prepared sample.'], ['Which tool should I start with?', 'Text to image. It is quick, it costs 4 credits, and its result can go straight into Image to video.'], ['Can I use it in my own language?', 'You can type lines in any language. Text to speech lists the languages it can read aloud.']]],
-    ['Credits and billing', [['What happens when my credits run out?', 'The tools pause until you top up or your plan renews. Nothing is charged on its own.'], ['Do unused credits carry over?', 'Monthly credits start fresh each month. Credits bought as a top-up stay until you use them.'], ['Can I change or cancel my plan?', 'Yes, at any time from Credits and billing. You keep what you already made in your Library.'], ['How do I pay?', 'By card through Stripe, or with PayPal, on their own secure pages. Ai Omni Suite never sees or stores your card number.'], ['Can I get my money back?', 'Yes. Ask within 14 days of your first plan payment. You get all of it if you used up to a tenth of the credits, and the used part is taken off if you used more. The <a class="tx" href="#refunds">refund policy</a> has the details.'], ['A result failed. Did I lose credits?', 'No. When a tool gives you nothing, the credits for that try come back on their own.']]],
+    ['Credits and billing', [['What happens when my credits run out?', 'The tools pause until you top up or your plan renews. Nothing is charged on its own.'], ['Do unused credits carry over?', 'Monthly credits start fresh each month. Credits bought as a top-up stay until you use them.'], ['Can I change or cancel my plan?', 'Yes, at any time from Credits and billing. You keep what you already made in your Library.'], ['How do I pay?', 'By card through Stripe, or with PayPal, on their own secure pages. Ai Omni Suite never sees or stores your card number.'], ['Can I get my money back?', 'Yes. Ask within 14 days of your first plan payment. You get all of it if you used up to a tenth of the credits, and the used part is taken off if you used more. The <a class="tx" href="/refund-policy">refund policy</a> has the details.'], ['A result failed. Did I lose credits?', 'No. When a tool gives you nothing, the credits for that try come back on their own.']]],
     ['Your results', [['Who owns what I make?', 'You do. Paid plans are planned to cover client and commercial work as well.'], ['Can I clone any voice?', 'Only your own, or one whose owner agrees. The app asks you to confirm this each time.'], ['Where are my results kept?', 'In your Library, until you remove them. Each one has its own page with the line that made it.'], ['Why do I get four pictures?', 'One line can be read in many ways. Four versions let you pick the closest and carry on from there.']]],
     ['Account', [['I forgot my password.', 'Use "Forgot your password?" on the log in page. We email a link that works for 30 minutes.'], ['How do I delete my account?', 'From Account, at the bottom of the page. Your profile, Library and remaining credits are removed.'], ['Can a team share one balance?', 'Yes, on the Studio plan. Five seats share one Library and one credit balance.']]]];
   let topic = 0, find = '';
   const drawHelp = () => {
     const q = find.toLowerCase(), hit = (x) => !q || (x[0] + ' ' + x[1]).toLowerCase().includes(q), list = q ? QA.flatMap(([, qs]) => qs).filter(hit) : QA[topic][1];
     $('#hp-t').innerHTML = QA.map(([n, qs], i) => `<button type="button" data-ht="${i}" aria-pressed="${!q && i === topic}"><span>${n}</span><i>${qs.filter(hit).length}</i></button>`).join('');
-    $('#hp-q').innerHTML = list.length ? list.map(([a, b], i) => `<details${i ? '' : ' open'}><summary>${a}${icon('plus')}</summary><p>${b}</p></details>`).join('') : `<div class="none"><b>No answer matches "${esc(find)}"</b><p>Try another word, or send us the question.</p><a class="btn dark" href="#contact">Contact us</a></div>`;
+    $('#hp-q').innerHTML = list.length ? list.map(([a, b], i) => `<details${i ? '' : ' open'}><summary>${a}${icon('plus')}</summary><p>${b}</p></details>`).join('') : `<div class="none"><b>No answer matches "${esc(find)}"</b><p>Try another word, or send us the question.</p><a class="btn dark" href="/contact">Contact us</a></div>`;
     $('#hp-n').textContent = q ? `${list.length} answer${list.length === 1 ? '' : 's'} for "${find}"` : QA[topic][0];
   };
   $('#hp-s').addEventListener('input', (e) => { find = e.target.value.trim(); drawHelp(); });
@@ -36,7 +36,7 @@
   const NEED = { picture: 'A picture', video: 'A video', recording: 'A recording' };
   const drawTools = () => {
     chips($('#tl-f'), GROUPS, 'tg', tg);
-    $('#tl-g').innerHTML = TOOLS.filter((t) => tg === 'all' || t.g === tg).map((t, i) => `<li class="pv in" style="--d:${i % 6}"><a href="#tool-${t.id}"><i>${icon(t.i)}</i><b>${t.n}</b><p>${t.d}</p><span>${t.needs ? NEED[t.needs] + ' and a line' : 'A line of text'}</span><em>${cr(t.cost)}</em>${icon('arrow-up-right')}</a></li>`).join('');
+    $('#tl-g').innerHTML = TOOLS.filter((t) => tg === 'all' || t.g === tg).map((t, i) => `<li class="pv in" style="--d:${i % 6}"><a href="${Nav.url(`tool-${t.id}`)}"><i>${icon(t.i)}</i><b>${t.n}</b><p>${t.d}</p><span>${t.needs ? NEED[t.needs] + ' and a line' : 'A line of text'}</span><em>${cr(t.cost)}</em>${icon('arrow-up-right')}</a></li>`).join('');
   };
 
   // ---------- use cases ----------
@@ -48,9 +48,9 @@
   let use = 'ads';
   const drawUses = () => {
     chips($('#us-f'), USES.map((u) => [u.k, u.n]), 'us', use); const u = USES.find((x) => x.k === use), sum = u.steps.reduce((a, [id]) => a + tool(id).cost, 0);
-    $('#us-b').innerHTML = `<div class="us-p${u.img ? '' : ' snd'}">${u.img ? `<img src="img/${u.img}.webp" alt="${UI.alt[u.img] || ''}">` : UI.wave(40, 4)}<span>Sample ${u.img ? 'picture' : 'track'}</span></div>
-      <div class="us-t"><h2>${u.t}</h2><p>${u.d}</p><ol>${u.steps.map(([id, what]) => { const t = tool(id); return `<li><a href="#tool-${id}"><i>${icon(t.i)}</i><span><b>${t.n}</b>${what}</span><em>${cr(t.cost)}</em></a></li>`; }).join('')}</ol>
-      <div class="us-a"><p><b>${cr(sum)}</b> for the whole chain, once through</p><div class="us-x"><a class="btn line" href="#use-${u.k}">See it step by step</a>${go(u.steps[0][0], u.line, 'Start with step one', 'dark')}</div></div></div>`;
+    $('#us-b').innerHTML = `<div class="us-p${u.img ? '' : ' snd'}">${u.img ? `<img src="/img/${u.img}.webp" alt="${UI.alt[u.img] || ''}">` : UI.wave(40, 4)}<span>Sample ${u.img ? 'picture' : 'track'}</span></div>
+      <div class="us-t"><h2>${u.t}</h2><p>${u.d}</p><ol>${u.steps.map(([id, what]) => { const t = tool(id); return `<li><a href="${Nav.url(`tool-${id}`)}"><i>${icon(t.i)}</i><span><b>${t.n}</b>${what}</span><em>${cr(t.cost)}</em></a></li>`; }).join('')}</ol>
+      <div class="us-a"><p><b>${cr(sum)}</b> for the whole chain, once through</p><div class="us-x"><a class="btn line" href="${Nav.url(`use-${u.k}`)}">See it step by step</a>${go(u.steps[0][0], u.line, 'Start with step one', 'dark')}</div></div></div>`;
   };
 
   // ---------- guides ----------
@@ -62,7 +62,7 @@
   const drawGuides = () => {
     $('#gd-f').innerHTML = GUIDES.map((g, i) => `<button type="button" data-gd="${i}" aria-pressed="${i === guide}"><small>${tool(g.tool).n}</small><b>${g.n}</b><span>${g.d}</span>${icon('arrow-down')}</button>`).join('');
     const g = GUIDES[guide], t = tool(g.tool);
-    $('#gd-b').innerHTML = `<header><h2 tabindex="-1">${g.n}</h2><div class="gd-x"><a class="btn line" href="#guide-${g.k}">Read the full guide</a>${go(g.tool, g.tips[0][2], 'Try it in ' + t.n, 'dark')}</div></header><ol>${g.tips.map(([h, bad, good]) => `<li><h3>${h}</h3><div><p class="no"><small>Vague</small>${bad}</p><p class="ok"><small>Better</small>${good}<a href="#app" data-tool="${g.tool}" data-line="${esc(good)}" aria-label="Try this line">${icon('arrow-up-right')}</a></p></div></li>`).join('')}</ol>`;
+    $('#gd-b').innerHTML = `<header><h2 tabindex="-1">${g.n}</h2><div class="gd-x"><a class="btn line" href="${Nav.url(`guide-${g.k}`)}">Read the full guide</a>${go(g.tool, g.tips[0][2], 'Try it in ' + t.n, 'dark')}</div></header><ol>${g.tips.map(([h, bad, good]) => `<li><h3>${h}</h3><div><p class="no"><small>Vague</small>${bad}</p><p class="ok"><small>Better</small>${good}<a href="/studio" data-tool="${g.tool}" data-line="${esc(good)}" aria-label="Try this line">${icon('arrow-up-right')}</a></p></div></li>`).join('')}</ol>`;
   };
 
   // ---------- what's new ----------
@@ -72,7 +72,7 @@
   const TAGS = [['all', 'Everything'], ['new', 'New'], ['better', 'Improved'], ['fixed', 'Fixed']]; let nf = 'all';
   const drawNews = () => {
     chips($('#nw-f'), TAGS, 'nf', nf); let last = '';
-    $('#nw-g').innerHTML = NEWS.filter((n) => nf === 'all' || n[0] === nf).map((n, i) => { const [tag, ver, h, d] = n, head = ver !== last; last = ver; return `<li class="pv in${head ? ' hd' : ''}" style="--d:${i % 5}"><time>${head ? ver : ''}</time><div><span class="tg ${tag}">${TAGS.find((t) => t[0] === tag)[1]}</span><h2><a href="#post-${NEWS.indexOf(n) + 1}">${h}</a></h2><p>${d}</p></div></li>`; }).join('');
+    $('#nw-g').innerHTML = NEWS.filter((n) => nf === 'all' || n[0] === nf).map((n, i) => { const [tag, ver, h, d] = n, head = ver !== last; last = ver; return `<li class="pv in${head ? ' hd' : ''}" style="--d:${i % 5}"><time>${head ? ver : ''}</time><div><span class="tg ${tag}">${TAGS.find((t) => t[0] === tag)[1]}</span><h2><a href="${Nav.url(`post-${NEWS.indexOf(n) + 1}`)}">${h}</a></h2><p>${d}</p></div></li>`; }).join('');
   };
 
   // ---------- contact ----------

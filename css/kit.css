@@ -50,7 +50,7 @@ mark.kb-n { background: var(--k); color: #fff; } .kb-set { display: flex; flex-w
 /* the page */
 .kx { padding: clamp(104px, 10vw, 140px) 0 clamp(60px, 8vw, 110px); } .kx-h { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: end; gap: 24px 48px; }
 .kx-h h1 { font-size: clamp(40px, 6vw, 84px); font-weight: 400; line-height: .98; letter-spacing: -.045em; } .kx-h p { max-width: 30em; color: var(--mute); font-size: 17px; } .kx-h nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
-.kx-h nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 99px; background: #fff; font-weight: 600; font-size: 15px; transition: background .25s, color .25s; } .kx-h nav a:hover { background: var(--k); color: #fff; }
+.kx-h nav button { border: 0; font-family: inherit; color: inherit; cursor: pointer; } .kx-h nav button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 99px; background: #fff; font-weight: 600; font-size: 15px; transition: background .25s, color .25s; } .kx-h nav button:hover { background: var(--k); color: #fff; }
 .kx section[id] { scroll-margin-top: 110px; } .kx h2 { font-size: clamp(26px, 3vw, 38px); font-weight: 400; letter-spacing: -.035em; } .kx h2 + p { max-width: 36em; margin-top: 8px; color: var(--mute); }
 .kx-pop { margin-top: clamp(40px, 6vw, 80px); padding: clamp(22px, 3vw, 40px); border-radius: 32px; background: var(--k); color: #fff; } .kx-pop h2 + p { color: rgba(255, 255, 255, .68); }
 .kx-pop-g { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 26px; } .kx-pop-g button { display: grid; grid-template-columns: 20px minmax(0, 1fr) 18px; align-items: center; gap: 12px; min-height: 64px; padding: 0 18px; border: 0; border-radius: 18px; background: rgba(255, 255, 255, .09); color: #fff; text-align: left; transition: background .25s, color .25s; }
@@ -108,3 +108,11 @@ body:has(#appwrap:not([hidden])) .kn { display: none; } .lb-c .kb-set { margin-t
 }
 @media (max-width: 375px) { .nav .brand { font-size: 15.5px; } .nav-r .btn { padding-inline: 11px; font-size: 14px; } }
 @media (max-width: 345px) { .nav .nv-s { display: none; } }
+
+/* the credits page and the calculator page */
+.skip, .ft-up { border: 0; font: inherit; cursor: pointer; } .ft-up { color: var(--k); }
+.cre .slot > .sx { margin-top: 0; padding-top: 0; } .cre .slot > .calc .sh { display: none; } .cre .slot { margin-bottom: clamp(8px, 1vw, 16px); }
+.cre .cm-tb td, .cre .cm-tb thead th { font-variant-numeric: tabular-nums; } .cre .cm-tb tbody th { width: auto; } .cre-s { max-width: 40em; margin-top: 12px; color: var(--mute); font-size: 16.5px; }
+.cre-p { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 24px; } .cre-p article { display: flex; flex-direction: column; padding: clamp(22px, 2.6vw, 34px); border-radius: 28px; background: #fff; }
+.cre-p .num { font-size: clamp(36px, 4.2vw, 58px); font-weight: 400; line-height: 1; letter-spacing: -.05em; } .cre-p p { margin-top: 8px; color: var(--mute); } .cre-p .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 34px; font-size: 22px; } .cre .cm-n { margin-top: 8px; } .cre .cm-t + .cm-n { margin-top: clamp(28px, 4vw, 56px); }
+@media (max-width: 760px) { .cre-p { grid-template-columns: 1fr; } .cre-p .row { margin-top: 18px; } }

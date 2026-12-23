@@ -6,12 +6,12 @@
 
   // ---------- notifications ----------
   NQ.notes = [
-    { id: 6, kind: 'done', t: 'Your video is ready', d: 'Dancer turning in blue and red light', min: 12, href: '#result-8', go: 'Open the result' },
-    { id: 5, kind: 'news', t: 'Your invite link is ready', d: 'Give 200 credits, get 200 credits, for your first five friends.', min: 190, href: '#invite', go: 'See the link' },
-    { id: 4, kind: 'done', t: 'Your picture set is ready', d: 'Same street, rainy night', min: 2 * 1440, href: '#result-5', go: 'Open the result', read: true },
-    { id: 3, kind: 'bill', t: 'A failed result gave 4 credits back', d: 'Text to image could not finish, so nothing was charged.', min: 3 * 1440, href: '#usage', go: 'See usage', read: true },
-    { id: 2, kind: 'news', t: 'Saved voices can now be renamed', d: 'Give each voice a name you will recognise later.', min: 5 * 1440, href: '#news', go: 'Read what is new', read: true },
-    { id: 1, kind: 'bill', t: '120 credits to start', d: 'Added to your balance when you joined.', min: 8 * 1440, href: '#billing', go: 'See your balance', read: true },
+    { id: 6, kind: 'done', t: 'Your video is ready', d: 'Dancer turning in blue and red light', min: 12, href: '/library/8', go: 'Open the result' },
+    { id: 5, kind: 'news', t: 'Your invite link is ready', d: 'Give 200 credits, get 200 credits, for your first five friends.', min: 190, href: '/invite', go: 'See the link' },
+    { id: 4, kind: 'done', t: 'Your picture set is ready', d: 'Same street, rainy night', min: 2 * 1440, href: '/library/5', go: 'Open the result', read: true },
+    { id: 3, kind: 'bill', t: 'A failed result gave 4 credits back', d: 'Text to image could not finish, so nothing was charged.', min: 3 * 1440, href: '/usage', go: 'See usage', read: true },
+    { id: 2, kind: 'news', t: 'Saved voices can now be renamed', d: 'Give each voice a name you will recognise later.', min: 5 * 1440, href: '/news', go: 'Read what is new', read: true },
+    { id: 1, kind: 'bill', t: '120 credits to start', d: 'Added to your balance when you joined.', min: 8 * 1440, href: '/billing', go: 'See your balance', read: true },
   ];
   const KI = { done: icon('sparkles'), bill: icon('credit-card'), news: icon('megaphone') }, KF = [['all', 'All'], ['new', 'Unread'], ['done', 'Results'], ['bill', 'Billing'], ['news', 'Updates']];
   const MAILS = [['done', 'A long job is finished'], ['low', 'Credits are running low'], ['bill', 'Receipts and plan changes'], ['news', 'News about new tools']];
@@ -25,7 +25,7 @@
     $('[data-nt-all]').disabled = !un;
     const list = NQ.notes.filter((x) => nf === 'all' || (nf === 'new' ? !x.read : x.kind === nf)), parts = [['Today', (x) => x.min < 1440], ['This week', (x) => x.min >= 1440 && x.min < 7 * 1440], ['Earlier', (x) => x.min >= 7 * 1440]];
     $('#nt-l').innerHTML = list.length ? parts.map(([name, test]) => { const rows = list.filter(test); return rows.length ? `<h2>${name}</h2><ul class="nt-l">${rows.map((x, i) => `<li class="pv in${x.read ? '' : ' new'}" style="--d:${Math.min(i, 5)}"><a href="${x.href}" data-nt="${x.id}"><i class="nt-k nt-${x.kind}">${KI[x.kind]}</i><div><b>${x.read ? '' : '<span class="vh">Unread. </span>'}${esc(x.t)}</b><span>${esc(x.d)}</span></div><time>${ago(x.min)}</time><em>${x.go}${icon('arrow-right')}</em></a><button class="rnd" type="button" data-nt-x="${x.id}" aria-label="Remove: ${esc(x.t)}">${shut}</button></li>`).join('')}</ul>` : ''; }).join('')
-      : `<div class="none"><b>${nf === 'new' ? 'You are all caught up' : 'Nothing here yet'}</b><p>${nf === 'new' ? 'Every notification has been read.' : 'Notifications of this kind will show up here.'}</p>${nf === 'all' ? '<a class="btn lime" href="#app">Open the studio</a>' : '<button class="btn dark" type="button" data-nt-f="all">Show all</button>'}</div>`;
+      : `<div class="none"><b>${nf === 'new' ? 'You are all caught up' : 'Nothing here yet'}</b><p>${nf === 'new' ? 'Every notification has been read.' : 'Notifications of this kind will show up here.'}</p>${nf === 'all' ? '<a class="btn lime" href="/studio">Open the studio</a>' : '<button class="btn dark" type="button" data-nt-f="all">Show all</button>'}</div>`;
     $('#nt-sw').innerHTML = MAILS.map(([k, n]) => `<li><div><b id="nt-m-${k}">${n}</b></div><button class="sw" type="button" role="switch" aria-checked="${!!NQ.mail[k]}" aria-labelledby="nt-m-${k}" data-mail="${k}"><i></i></button></li>`).join('');
     if (run) UI.arrive($('#nt-l'));
   };
@@ -38,7 +38,7 @@
     drawNotes(!!d.ntF); if (d.ntF) { const f = $(`[data-nt-f="${nf}"]`); if (f) f.focus(); }
   });
   // a new result in the Library also leaves a notification
-  addEventListener('nq', () => { if (NQ.seq > seen) { const it = NQ.items[0]; seen = NQ.seq; if (it) UI.note({ kind: 'done', t: `Your ${UI.TAG[tool(it.tool).out].toLowerCase()} is ready`, d: it.p, href: '#result-' + it.id, go: 'Open the result' }); } badge(); });
+  addEventListener('nq', () => { if (NQ.seq > seen) { const it = NQ.items[0]; seen = NQ.seq; if (it) UI.note({ kind: 'done', t: `Your ${UI.TAG[tool(it.tool).out].toLowerCase()} is ready`, d: it.p, href: '/result-' + it.id, go: 'Open the result' }); } badge(); });
 
   // ---------- projects ----------
   NQ.folders = [{ id: 1, n: 'Autumn campaign', ids: [8, 5, 4] }, { id: 2, n: 'Shop pictures', ids: [7, 3, 1] }]; NQ.fav = new Set([8, 3]); NQ.shared = new Set([8, 7]);
@@ -59,7 +59,7 @@
         <li class="pv in" style="--d:${NQ.folders.length}"><form class="pj-new" id="f-pj" novalidate>${icon('folder-plus')}<label for="pj-name">New folder</label><input id="pj-name" name="folder" type="text" maxlength="30" autocomplete="off" placeholder="Name it" aria-describedby="pj-name-e"><p class="fd-e" id="pj-name-e" hidden></p><button class="btn dark" type="submit">Make the folder</button></form></li></ul>`;
     } else if (tab === 'fav') {
       const list = NQ.items.filter((it) => NQ.fav.has(it.id));
-      box.innerHTML = list.length ? `<ul class="lb-g pj-in">${list.map((it) => tile(it, `<button class="rnd pj-x on" type="button" data-pj-fav="${it.id}" aria-label="Take out of favourites: ${esc(it.p)}">${icon('star')}</button>`)).join('')}</ul>` : '<div class="none"><b>No favourites yet</b><p>Open a result and press Add to favourites. It shows up here.</p><a class="btn dark" href="#library">Open the Library</a></div>';
+      box.innerHTML = list.length ? `<ul class="lb-g pj-in">${list.map((it) => tile(it, `<button class="rnd pj-x on" type="button" data-pj-fav="${it.id}" aria-label="Take out of favourites: ${esc(it.p)}">${icon('star')}</button>`)).join('')}</ul>` : '<div class="none"><b>No favourites yet</b><p>Open a result and press Add to favourites. It shows up here.</p><a class="btn dark" href="/library">Open the Library</a></div>';
     } else {
       box.innerHTML = NQ.bin.length ? `<div class="pj-bh"><p>Removed results wait here for ${KEEP} days, then they are deleted for good. Their credits do not come back.</p><button class="btn red sm" type="button" data-pj-empty>${icon('trash')}Empty the trash</button></div><ul class="pj-bin">${NQ.bin.map((it, i) => `<li class="pv in" style="--d:${Math.min(i, 5)}">${UI.pic(it)}<div><b>${esc(it.p)}</b><span>${tool(it.tool).n}. ${it.gone ? `Removed ${n2(it.gone, 'day')} ago` : 'Removed today'}, deleted for good in ${n2(KEEP - it.gone, 'day')}.</span></div><button class="btn dark sm" type="button" data-pj-back="${it.id}">${icon('undo-2')}Put back</button><button class="rnd" type="button" data-pj-kill="${it.id}" aria-label="Delete for good: ${esc(it.p)}">${icon('trash')}</button></li>`).join('')}</ul>`
         : '<div class="none"><b>The trash is empty</b><p>When you remove a result it waits here for 30 days, in case you change your mind.</p></div>';
@@ -95,25 +95,25 @@
   UI.pickFolder = (it) => {
     const row = (f) => `<li><button type="button" data-dir="${f.id}" aria-pressed="${f.ids.includes(it.id)}">${icon('folder')}<span>${esc(f.n)}</span><em>${f.ids.includes(it.id) ? 'In this folder' : 'Add'}</em></button></li>`;
     const paint = () => { $('#dg-dir').innerHTML = NQ.folders.length ? NQ.folders.map(row).join('') : '<li><p>You have no folders yet.</p></li>'; };
-    dg.innerHTML = `<div class="dg-b"><button class="rnd dg-x" type="button" data-close aria-label="Close">${shut}</button><h2 id="dg-ok-h">Add to a folder</h2><p>A result can sit in more than one folder.</p><ul class="dg-dir" id="dg-dir"></ul><div class="dg-a"><a class="btn line" href="#projects" data-close>Manage folders</a><button class="btn dark" type="button" data-close>Done</button></div></div>`;
+    dg.innerHTML = `<div class="dg-b"><button class="rnd dg-x" type="button" data-close aria-label="Close">${shut}</button><h2 id="dg-ok-h">Add to a folder</h2><p>A result can sit in more than one folder.</p><ul class="dg-dir" id="dg-dir"></ul><div class="dg-a"><a class="btn line" href="/projects" data-close>Manage folders</a><button class="btn dark" type="button" data-close>Done</button></div></div>`;
     paint(); $('#dg-dir').addEventListener('click', (e) => { const b = e.target.closest('[data-dir]'); if (!b) return; const f = NQ.folders.find((x) => x.id === +b.dataset.dir), i = f.ids.indexOf(it.id); i < 0 ? f.ids.push(it.id) : f.ids.splice(i, 1); paint(); $(`[data-dir="${f.id}"]`).focus(); });
     dg.showModal();
   };
-  UI.sharedLink = (id) => `<a class="rt-sh" href="#shared-${id}">${icon('eye')}<span>See the shared page</span></a>`;
+  UI.sharedLink = (id) => `<a class="rt-sh" href="${Nav.url(`shared-${id}`)}">${icon('eye')}<span>See the shared page</span></a>`;
 
   // ---------- the page a shared link opens ----------
   const sb = $('#shp-b'), s0 = $('#shp-0'), own = $('#shp-own'); let sid = 0, loud = false;
   const hush = () => { if (loud) Sound.stop(); loud = false; };
   const drawShared = () => {
-    const id = +location.hash.split('-')[1], it = NQ.shared.has(id) ? byId(id) : null, mine = !!(it && NQ.user);
+    const id = +Nav.key.split('-')[1], it = NQ.shared.has(id) ? byId(id) : null, mine = !!(it && NQ.user);
     hush(); sid = it ? id : 0; sb.hidden = !it; s0.hidden = !!it; own.hidden = !mine; if (!it) { sb.innerHTML = ''; return; }
     const t = tool(it.tool), who = NQ.user ? esc(NQ.user.name.trim().split(/\s+/).map((w, i) => (i ? w[0].toUpperCase() : w)).slice(0, 2).join(' ')) : 'an Ai Omni Suite user';
-    $('#shp-bk').href = '#result-' + id;
+    $('#shp-bk').href = '/result-' + id;
     sb.innerHTML = `<section class="shp-st pv in">${UI.stage(it)}</section>
       <section class="shp-i"><div class="pv in" style="--d:1"><small>Shared by ${who}. Made with ${t.n}, ${UI.when(it).toLowerCase()}.</small><h1 tabindex="-1">${esc(it.p)}</h1></div>
-        <div class="shp-a pv in" style="--d:2"><a class="btn lime arr" href="#app" data-tool="${t.id}" data-line="${esc(it.p)}">Make your own from this line<i>${icon('arrow-up-right')}</i></a><button class="btn glass" type="button" data-shp-line>${icon('copy')}<span>Copy the line</span></button></div>
+        <div class="shp-a pv in" style="--d:2"><a class="btn lime arr" href="/studio" data-tool="${t.id}" data-line="${esc(it.p)}">Make your own from this line<i>${icon('arrow-up-right')}</i></a><button class="btn glass" type="button" data-shp-line>${icon('copy')}<span>Copy the line</span></button></div>
         <ul class="shp-f pv in" style="--d:3"><li><span>Tool</span><b>${t.n}</b></li><li><span>Kind</span><b>${UI.TAG[t.out]}</b></li><li><span>Cost to make</span><b>${cr(it.cost)}</b></li><li><span>Free credits to start</span><b>120</b></li></ul>
-        <p class="shp-r"><a class="tx" href="#tool-${t.id}">About ${t.n}</a><button type="button" data-shp-report>${icon('flag')}Report this result</button></p></section>`;
+        <p class="shp-r"><a class="tx" href="${Nav.url(`tool-${t.id}`)}">About ${t.n}</a><button type="button" data-shp-report>${icon('flag')}Report this result</button></p></section>`;
     const cv = $('[data-solid]', sb); if (cv) makeSolid(cv, 'Copper');
   };
   $('#pg-shared').addEventListener('click', async (e) => {
@@ -126,9 +126,9 @@
     }
     else if ('shpLine' in d) UI.copy(it.p, 'Line copied.');
     else if ('shpCopy' in d) UI.copy(location.href, 'Link copied.');
-    else if ('shpStop' in d) UI.ask({ title: 'Stop sharing this result?', yes: 'Stop sharing', note: 'Preview only. The link only ever worked inside this page.', lines: ['The link stops working for everyone who has it. The result stays in your Library.', 'You can share it again later with Copy the link.'], run: () => { NQ.shared.delete(it.id); location.hash = '#result-' + it.id; UI.toast('This result is private again.'); } });
+    else if ('shpStop' in d) UI.ask({ title: 'Stop sharing this result?', yes: 'Stop sharing', note: 'Preview only. The link only ever worked inside this page.', lines: ['The link stops working for everyone who has it. The result stays in your Library.', 'You can share it again later with Copy the link.'], run: () => { NQ.shared.delete(it.id); Nav.to('/result-' + it.id); UI.toast('This result is private again.'); } });
     else if (UI.pop) UI.pop('report');
-    else UI.ask({ title: 'Report this result', yes: 'Send the report', note: 'Preview only. No report is sent anywhere.', lines: ['Use this if the result breaks the <a class="tx" href="#rules" data-close>acceptable use policy</a>, for example by showing a real person without their agreement.', 'The person who shared it is not told who reported it.'], run: () => UI.toast('Report written. Nothing is sent in this preview.') });
+    else UI.ask({ title: 'Report this result', yes: 'Send the report', note: 'Preview only. No report is sent anywhere.', lines: ['Use this if the result breaks the <a class="tx" href="/acceptable-use" data-close>acceptable use policy</a>, for example by showing a real person without their agreement.', 'The person who shared it is not told who reported it.'], run: () => UI.toast('Report written. Nothing is sent in this preview.') });
   });
 
   // ---------- confirm the email after sign up ----------
@@ -138,8 +138,8 @@
   const count = () => { wait = 30; stop(); again(); tick = setInterval(() => { wait -= 1; again(); if (wait <= 0) stop(); }, 1000); };
   const drawVerify = () => {
     const u = NQ.user; stop();
-    if (!u) vb.innerHTML = `<h1 tabindex="-1">Nothing to confirm yet</h1><p>Make an account first. We then send a six-digit code to your email.</p><div class="vf-a"><a class="btn dark" href="#signup">Create an account</a><a class="btn line" href="#login">Log in</a></div>`;
-    else if (NQ.checked) vb.innerHTML = `<i class="vf-ok" aria-hidden="true">${icon('check')}</i><h1 tabindex="-1">Email confirmed</h1><p>${esc(u.email)} is now the address for your receipts and for getting back into your account.</p><div class="vf-a"><a class="btn lime arr" href="${NQ.want ? '#checkout' : '#welcome'}">${NQ.want ? 'Continue to checkout' : 'Set up your studio'}<i>${icon('arrow-up-right')}</i></a></div>`;
+    if (!u) vb.innerHTML = `<h1 tabindex="-1">Nothing to confirm yet</h1><p>Make an account first. We then send a six-digit code to your email.</p><div class="vf-a"><a class="btn dark" href="/signup">Create an account</a><a class="btn line" href="/login">Log in</a></div>`;
+    else if (NQ.checked) vb.innerHTML = `<i class="vf-ok" aria-hidden="true">${icon('check')}</i><h1 tabindex="-1">Email confirmed</h1><p>${esc(u.email)} is now the address for your receipts and for getting back into your account.</p><div class="vf-a"><a class="btn lime arr" href="${NQ.want ? '/checkout' : '/welcome'}">${NQ.want ? 'Continue to checkout' : 'Set up your studio'}<i>${icon('arrow-up-right')}</i></a></div>`;
     else {
       vb.innerHTML = `<h1 tabindex="-1">Check your inbox</h1><p>We sent a six-digit code to <b>${esc(u.email)}</b>. It works for 15 minutes.</p>
         <form id="f-vf" novalidate><fieldset class="vf-d"><legend class="vh">Six-digit code</legend>${Array.from({ length: 6 }, (_, i) => `<input type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" autocomplete="${i ? 'off' : 'one-time-code'}" aria-label="Digit ${i + 1} of 6">`).join('')}</fieldset><p class="fd-e" id="vf-e" role="alert" hidden></p><button class="btn dark" type="submit">Confirm email</button></form>
@@ -158,7 +158,7 @@
   vb.addEventListener('click', (e) => {
     const b = e.target.closest('[data-vf-again], [data-vf-other]'); if (!b) return;
     if ('vfAgain' in b.dataset) { count(); cells().forEach((i) => { i.value = ''; }); cells()[0].focus(); UI.toast('A new code is on its way. Nothing is sent in this preview.'); }
-    else { NQ.user = null; NQ.checked = false; NQ.emit(); location.hash = '#signup'; UI.toast('Sign up again with the other address.'); }
+    else { NQ.user = null; NQ.checked = false; NQ.emit(); Nav.to('/signup'); UI.toast('Sign up again with the other address.'); }
   });
 
   addEventListener('nq:view', (e) => {

@@ -136,4 +136,4 @@ const compareHTML = (a, b, la, lb, label, start = 50) => `<div class="cmp" style
 // Videos play only while they are on screen
 const eyes = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting && !calm && !v.dataset.hold && !lite && !v.closest('#demo')) v.play().catch(() => {}); else v.pause(); }), { threshold: 0.2 });
 const watchVideos = (root) => root.querySelectorAll('video').forEach((v) => { v.muted = true; eyes.observe(v); });
-const videoHTML = (s, cls = '') => `<video class="${cls}" src="vid/${s}.mp4" poster="img/${s}-v.webp" muted loop playsinline preload="none" aria-label="Sample clip"></video>`;
+const videoHTML = (s, cls = '') => `<video class="${cls}" src="/vid/${s}.mp4" poster="/img/${s}-v.webp" muted loop playsinline preload="none" aria-label="Sample clip"></video>`;

@@ -50,7 +50,7 @@
     if (NQ.want) { cart = { t: 'plan', id: NQ.want }; NQ.want = ''; }
     if (cart.t === 'plan' && cart.id === NQ.plan) cart = { t: 'plan', id: NQ.plan === 'creator' ? 'studio' : 'creator' };
     const u = NQ.user || {}; $('#ck-name').value = u.name || ''; $('#ck-mail').value = u.email || '';
-    const bk = $('#ck-bk'); bk.setAttribute('href', NQ.user ? '#billing' : '#plans'); $('span', bk).textContent = NQ.user ? 'Back to billing' : 'Back to pricing';
+    const bk = $('#ck-bk'); bk.setAttribute('href', NQ.user ? '/billing' : '/pricing'); $('span', bk).textContent = NQ.user ? 'Back to billing' : 'Back to pricing';
     drawPick();
   };
   const finish = (v) => {
@@ -60,7 +60,7 @@
     const ok = $('#ck-ok'); $('#f-ck').hidden = true; ok.hidden = false;
     ok.innerHTML = `<i aria-hidden="true">${icon('check')}</i><h1 tabindex="-1">${s.done}</h1><p>In the real app a receipt goes to ${esc(v.email)}. In this preview nothing was charged and nothing was sent.</p>
       <ul class="f-list"><li><span>Order</span><span>${s.inv}</span></li><li><span>Date</span><span>${UI.today()}</span></li><li><span>Amount</span><span>${money(s.total)}</span></li><li><span>Status</span><span>Preview, not charged</span></li><li><span>Balance</span><span>${fmt(was)} to ${cr(NQ.credits)}</span></li></ul>
-      <div class="ck-oa"><a class="btn lime arr" href="#app">Open the studio<i>${icon('arrow-up-right')}</i></a><a class="btn line" href="#invoices">See the invoice</a></div>`;
+      <div class="ck-oa"><a class="btn lime arr" href="/studio">Open the studio<i>${icon('arrow-up-right')}</i></a><a class="btn line" href="/invoices">See the invoice</a></div>`;
     scrollTo({ top: 0, behavior: 'instant' }); $('h1', ok).focus({ preventScroll: true });
   };
   UI.wire($('#f-ck'), 'Opening the payment page', (v) => UI.ask({

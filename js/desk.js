@@ -53,18 +53,18 @@
   const SLOTS = { free: 1, creator: 3, studio: 6 }, STEP = { image: 9, cutout: 14, video: 3, upscale: 4, voice: 12, text: 12, music: 6, solid: 4 };
   let tick = 0, jseq = 17;
   const jobs = (st) => NQ.jobs.filter((j) => j.st === st), job = (id) => NQ.jobs.find((j) => j.id === +id);
-  const done = () => [...jobs('done').map((j) => ({ ...j, href: '#library' })), ...NQ.items.slice(0, 3).map((it) => ({ id: 'r' + it.id, tool: it.tool, p: it.p, href: '#result-' + it.id }))];
+  const done = () => [...jobs('done').map((j) => ({ ...j, href: '/library' })), ...NQ.items.slice(0, 3).map((it) => ({ id: 'r' + it.id, tool: it.tool, p: it.p, href: '/result-' + it.id }))];
   const left = (j) => { const s = Math.ceil((100 - j.pct) / (STEP[tool(j.tool).out] || 5)); return s < 60 ? `About ${n2(s, 'second')} left` : `About ${n2(Math.ceil(s / 60), 'minute')} left`; };
   const drawJobs = (run) => {
     if (!gate('jb')) return;
     const r = jobs('run'), w = jobs('wait'), f = jobs('fail'), d = done(), pl = PLANS.find((x) => x.id === NQ.plan) || PLANS[0];
     $('#jb-n').innerHTML = [['Being made', r.length, 'on'], ['Waiting', w.length], ['Finished today', d.length], [`At once on ${pl.n}`, SLOTS[pl.id] || 1]].map(([k, v, c]) => `<li${c && v ? ' class="on"' : ''}><b>${v}</b><span>${k}</span></li>`).join('');
     const row = (j, body) => { const t = tool(j.tool); return `<i class="jb-i">${icon(t.i)}</i><div class="jb-t"><b>${esc(j.p)}</b><span>${t.n}, ${cr(t.cost)}</span></div>${body}`; };
-    $('#jb-l').innerHTML = (r.length || w.length ? '' : `<div class="none"><b>Nothing is being made</b><p>Start something in the studio and it shows up here while it is made.</p><a class="btn lime" href="#app">Open the studio</a></div>`)
+    $('#jb-l').innerHTML = (r.length || w.length ? '' : `<div class="none"><b>Nothing is being made</b><p>Start something in the studio and it shows up here while it is made.</p><a class="btn lime" href="/studio">Open the studio</a></div>`)
       + r.map((j) => `<article class="jb-r pv in" data-jb-run="${j.id}"><div class="jb-rt">${row(j, `<button class="btn glass sm" type="button" data-jb-x="${j.id}">${icon('x')}Cancel</button>`)}</div><div class="jb-p"><b><span data-jb-pct>${j.pct}</span>%</b><p data-jb-eta>${left(j)}</p></div><div class="jb-bar" role="progressbar" aria-label="Progress of ${esc(j.p)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${j.pct}"><u style="width:${j.pct}%"></u></div></article>`).join('')
       + (w.length ? `<h2>Waiting</h2><ol class="jb-w">${w.map((j, i) => `<li class="pv in" style="--d:${Math.min(i, 4)}">${row(j, `<div class="jb-a">${i ? `<button class="btn line sm" type="button" data-jb-up="${j.id}">${icon('arrow-up-to-line')}Move to front</button>` : '<em>Next</em>'}<button class="rnd" type="button" data-jb-x="${j.id}" aria-label="Cancel ${esc(j.p)}">${icon('x')}</button></div>`)}</li>`).join('')}</ol>` : '')
       + (f.length ? `<h2>Did not finish</h2><ul class="jb-d">${f.map((j) => `<li class="bad pv in">${row(j, `<div class="jb-a"><em>${cr(tool(j.tool).cost)} came back</em><button class="btn line sm" type="button" data-jb-re="${j.id}">${icon('refresh-cw')}Try again</button></div>`)}</li>`).join('')}</ul>` : '')
-      + (d.length ? `<h2>Finished today</h2><ul class="jb-d">${d.map((j, i) => `<li class="pv in" style="--d:${Math.min(i, 4)}">${row(j, `<div class="jb-a"><a class="btn line sm" href="${j.href}">${j.href === '#library' ? 'Open the Library' : 'Open the result'}${icon('arrow-up-right')}</a></div>`)}</li>`).join('')}</ul>` : '');
+      + (d.length ? `<h2>Finished today</h2><ul class="jb-d">${d.map((j, i) => `<li class="pv in" style="--d:${Math.min(i, 4)}">${row(j, `<div class="jb-a"><a class="btn line sm" href="${j.href}">${j.href === '/library' ? 'Open the Library' : 'Open the result'}${icon('arrow-up-right')}</a></div>`)}</li>`).join('')}</ul>` : '');
     if (run) UI.arrive($('#jb-l'));
   };
   const next = () => { const s = SLOTS[NQ.plan] || 1; while (jobs('run').length < s && jobs('wait').length) { const j = jobs('wait')[0]; j.st = 'run'; j.pct = 0; } };
@@ -72,7 +72,7 @@
     if (window.NQview !== 'activity' || !NQ.user) { clearInterval(tick); tick = 0; return; }
     let turn = false;
     jobs('run').forEach((j) => { j.pct = Math.min(100, j.pct + (STEP[tool(j.tool).out] || 5));
-      if (j.pct >= 100) { j.st = 'done'; turn = true; UI.note({ kind: 'done', t: `Your ${UI.TAG[tool(j.tool).out].toLowerCase()} is ready`, d: j.p, href: '#library', go: 'Open the Library' }); UI.toast(`${tool(j.tool).n} finished.`); return; }
+      if (j.pct >= 100) { j.st = 'done'; turn = true; UI.note({ kind: 'done', t: `Your ${UI.TAG[tool(j.tool).out].toLowerCase()} is ready`, d: j.p, href: '/library', go: 'Open the Library' }); UI.toast(`${tool(j.tool).n} finished.`); return; }
       const el = $(`[data-jb-run="${j.id}"]`); if (!el) return; $('[data-jb-pct]', el).textContent = j.pct; $('[data-jb-eta]', el).textContent = left(j); $('u', el).style.width = j.pct + '%'; $('.jb-bar', el).setAttribute('aria-valuenow', j.pct); });
     if (turn) { next(); drawJobs(); }
   };

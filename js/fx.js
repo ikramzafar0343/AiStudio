@@ -13,11 +13,13 @@
   gsap.registerPlugin(ScrollTrigger);
 
   // ---------- headings arrive word by word ----------
+  // each space gets its own span: the animation library re-inserts hidden words before the next element, and a loose space would be left behind
+  const gap = () => { const s = document.createElement('span'); s.textContent = ' '; return s; };
   const split = (el) => {
     const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
     nodes.forEach((n) => {
-      if (!n.nodeValue.trim() || n.parentElement.closest('svg')) return; const f = document.createDocumentFragment();
-      n.nodeValue.split(/(\s+)/).forEach((p) => { if (!p) return; if (/^\s+$/.test(p)) return f.append(' '); const s = document.createElement('span'); s.className = 'wd'; s.textContent = p; f.append(s); });
+      if (n.parentElement.closest('svg')) return; if (!n.nodeValue.trim()) return n.replaceWith(gap()); const f = document.createDocumentFragment();
+      n.nodeValue.split(/(\s+)/).forEach((p) => { if (!p) return; if (/^\s+$/.test(p)) return f.append(gap()); const s = document.createElement('span'); s.className = 'wd'; s.textContent = p; f.append(s); });
       n.replaceWith(f);
     });
     return $$('.wd, .dot', el);

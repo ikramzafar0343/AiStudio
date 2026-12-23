@@ -46,12 +46,12 @@
     });
   };
   const eye = (b, on) => { b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Hide password' : 'Show password'); $('use', b).setAttribute('href', on ? '#i-eye-off' : '#i-eye'); };
-  wire($('#f-up'), 'Creating your account', (v) => { NQ.user = v; NQ.fresh = true; NQ.emit(); location.hash = '#verify'; toast(`Almost there, ${v.name.split(' ')[0]}. Confirm your email to finish.`); });
+  wire($('#f-up'), 'Creating your account', (v) => { NQ.user = v; NQ.fresh = true; NQ.emit(); Nav.to('/verify-email'); toast(`Almost there, ${v.name.split(' ')[0]}. Confirm your email to finish.`); });
   wire($('#f-in'), 'Logging in', (v) => { const n = v.email.split('@')[0].split(/[._-]/)[0]; NQ.user = { name: n.charAt(0).toUpperCase() + n.slice(1), email: v.email }; NQ.emit(); toast('You are logged in.');
     const n2 = NQ.next || {}; NQ.next = null;
-    if (NQ.want) location.hash = '#checkout';
-    else if (n2.page) location.hash = n2.page;
-    else { history.replaceState(null, '', '#dashboard'); UI.show(); NQ.studio(n2.tool, n2.line); }   // the dashboard waits behind the studio
+    if (NQ.want) Nav.to('/checkout');
+    else if (n2.page) Nav.to(n2.page);
+    else { Nav.set('/dashboard'); UI.show(); NQ.studio(n2.tool, n2.line); }   // the dashboard waits behind the studio
   });
 
   // ---------- one result, drawn the same way everywhere ----------
@@ -63,7 +63,7 @@
     if (o === 'voice' || o === 'music') return `<div class="lb-p snd${o === 'music' ? ' mu' : ''}">${UI.wave(big ? 40 : 24, it.id * 1.7)}${tag}</div>`;
     if (o === 'text') return `<div class="lb-p wr"><b>Speaker 1, 0:00</b>Thanks for joining. Shall we start with the launch date?<b>Speaker 2, 0:06</b>Yes. The first week of the month still works for us.${tag}</div>`;
     if (o === 'solid') return `<div class="lb-p so">${icon('rotate-3d')}${tag}</div>`;
-    return `<div class="lb-p"><img src="img/${it.img || it.s + (big || it.s === 'man' ? '' : '-s')}.webp" alt="${UI.alt[it.s] || 'Sample result'}" loading="lazy" style="object-position:${(SCENES[it.s] || {}).at || '50% 40%'}">${tag}</div>`;
+    return `<div class="lb-p"><img src="/img/${it.img || it.s + (big || it.s === 'man' ? '' : '-s')}.webp" alt="${UI.alt[it.s] || 'Sample result'}" loading="lazy" style="object-position:${(SCENES[it.s] || {}).at || '50% 40%'}">${tag}</div>`;
   };
   const card = (it, i) => `<li class="pv in" style="--d:${i % 8}"><button class="lb-c" type="button" data-it="${it.id}">${pic(it)}<b>${esc(it.p)}</b><small>${tool(it.tool).n}, ${when(it).toLowerCase()}</small>${UI.marks ? UI.marks(it) : ''}</button></li>`;
 
@@ -85,7 +85,7 @@
 
   // ---------- dashboard ----------
   const START = ['txt2img', 'txt2vid', 'img2vid', 'tts', 'music', 'upscale'];
-  $('#db-tiles').innerHTML = START.map((id, i) => { const t = tool(id); return `<a class="pv" href="#app" data-tool="${id}" style="--d:${i % 3}">${icon(t.i)}<b>${t.n}</b><span>${cr(t.cost)}</span><i>${icon('arrow-up-right')}</i></a>`; }).join('');
+  $('#db-tiles').innerHTML = START.map((id, i) => { const t = tool(id); return `<a class="pv" href="/studio" data-tool="${id}" style="--d:${i % 3}">${icon(t.i)}<b>${t.n}</b><span>${cr(t.cost)}</span><i>${icon('arrow-up-right')}</i></a>`; }).join('');
   // the week as one line: a point for each day
   const line = (el, n) => {
     const days = Array.from({ length: n }, (_, i) => n - 1 - i), sum = days.map((d) => NQ.log.filter((l) => l.days === d).reduce((x, l) => x + l.cost, 0)), max = Math.max(...sum, 1);
@@ -96,11 +96,11 @@
   };
   const row = (it) => {
     const t = tool(it.tool), im = !['voice', 'music', 'text', 'solid'].includes(t.out);
-    return `<li><button class="rw" type="button" data-it="${it.id}">${im ? `<img src="img/${it.img || it.s + (it.s === 'man' ? '' : '-s')}.webp" alt="" loading="lazy">` : `<i>${icon(t.i)}</i>`}<b>${esc(it.p)}</b><span>${t.n}</span><span>${when(it)}</span><em>${cr(it.cost)}</em></button></li>`;
+    return `<li><button class="rw" type="button" data-it="${it.id}">${im ? `<img src="/img/${it.img || it.s + (it.s === 'man' ? '' : '-s')}.webp" alt="" loading="lazy">` : `<i>${icon(t.i)}</i>`}<b>${esc(it.p)}</b><span>${t.n}</span><span>${when(it)}</span><em>${cr(it.cost)}</em></button></li>`;
   };
   const drawDash = () => {
     const it = NQ.items[0], box = $('#db-last');
-    if (it) { const t = tool(it.tool); box.dataset.tool = t.id; box.dataset.line = it.p; box.setAttribute('href', '#app'); box.innerHTML = `<div class="fr-m">${pic(it, true)}</div><span class="nc tr solo">Carry on in the studio</span><div><small>${t.n}, ${when(it).toLowerCase()}</small><b>${esc(it.p)}</b></div>`; }
+    if (it) { const t = tool(it.tool); box.dataset.tool = t.id; box.dataset.line = it.p; box.setAttribute('href', '/studio'); box.innerHTML = `<div class="fr-m">${pic(it, true)}</div><span class="nc tr solo">Carry on in the studio</span><div><small>${t.n}, ${when(it).toLowerCase()}</small><b>${esc(it.p)}</b></div>`; }
     else { delete box.dataset.tool; delete box.dataset.line; box.innerHTML = `<div class="fr-m" style="background:var(--k)"></div><span class="nc tr solo">Open the studio</span><div><small>Nothing here yet</small><b>Your first result will show up in this frame</b></div>`; }
     if (window.NQframes) NQframes(box.parentNode);
     $('[data-wk]', app).textContent = cr(line($('#db-ch'), 7));
@@ -114,7 +114,7 @@
       .sort((a, b) => (order === 'cost' ? b.cost - a.cost || a.days - b.days : order === 'old' ? b.days - a.days || a.id - b.id : a.days - b.days || b.id - a.id));
     $('[data-lbn]', app).textContent = `${all.length} result${all.length === 1 ? '' : 's'}.`;
     grid.innerHTML = list.map(card).join(''); grid.hidden = !list.length; zero.hidden = !!list.length;
-    if (!list.length) zero.innerHTML = all.length ? '<b>Nothing matches</b><p>Try another word, or show every kind of result.</p><button class="btn dark" type="button" data-clear>Clear the filters</button>' : '<b>Your Library is empty</b><p>Results appear here as soon as you create something.</p><a class="btn lime" href="#app">Open the studio</a>';
+    if (!list.length) zero.innerHTML = all.length ? '<b>Nothing matches</b><p>Try another word, or show every kind of result.</p><button class="btn dark" type="button" data-clear>Clear the filters</button>' : '<b>Your Library is empty</b><p>Results appear here as soon as you create something.</p><a class="btn lime" href="/studio">Open the studio</a>';
     $$('[data-f]', app).forEach((b) => b.setAttribute('aria-pressed', b.dataset.f === f));
     if (run) UI.arrive(grid);
   };
@@ -126,9 +126,9 @@
   const drawBill = () => {
     $('#bl-pl').innerHTML = PLANS.map((p) => {
       const mine = NQ.plan === p.id;
-      return `<div class="bl-row${mine ? ' cur' : ''}"><div><h3>${p.n}</h3><p>${p.d}</p></div><b>$${NQ.per === 'y' ? p.y : p.m}${p.m ? '<small>a month</small>' : ''}</b><p>${cr(p.cr)} ${p.unit}</p>${mine ? `<span class="is">${icon('check')}Your plan</span>` : p.m ? `<a class="btn ${p.id === 'creator' ? 'lime' : 'dark'}" href="#checkout" data-cart="plan:${p.id}">Switch to ${p.n}</a>` : `<button class="btn dark" type="button" data-to="${p.id}">Switch to ${p.n}</button>`}</div>`;
+      return `<div class="bl-row${mine ? ' cur' : ''}"><div><h3>${p.n}</h3><p>${p.d}</p></div><b>$${NQ.per === 'y' ? p.y : p.m}${p.m ? '<small>a month</small>' : ''}</b><p>${cr(p.cr)} ${p.unit}</p>${mine ? `<span class="is">${icon('check')}Your plan</span>` : p.m ? `<a class="btn ${p.id === 'creator' ? 'lime' : 'dark'}" href="/checkout" data-cart="plan:${p.id}">Switch to ${p.n}</a>` : `<button class="btn dark" type="button" data-to="${p.id}">Switch to ${p.n}</button>`}</div>`;
     }).join('');
-    $('#bl-pk').innerHTML = PACKS.map((k, i) => UI.pack(k, i, `<a class="btn dark sm" href="#checkout" data-cart="pack:${i}">Add credits</a>`)).join('');
+    $('#bl-pk').innerHTML = PACKS.map((k, i) => UI.pack(k, i, `<a class="btn dark sm" href="/checkout" data-cart="pack:${i}">Add credits</a>`)).join('');
     $('[data-two]', app).textContent = cr(chart($('#bl-ch'), 14, (d, name) => name(d, { day: 'numeric' }))) + ' used';
     const by = {}; NQ.log.filter((l) => l.days < 14).forEach((l) => { by[l.tool] = (by[l.tool] || 0) + l.cost; });
     const rows = Object.entries(by).sort((a, b) => b[1] - a[1]), top = rows.length ? rows[0][1] : 1;
@@ -144,14 +144,14 @@
 
   // ---------- clicks ----------
   document.addEventListener('click', (e) => {
-    const link = e.target.closest('dialog a[href="#app"]'); if (link) link.closest('dialog').close();
+    const link = e.target.closest('dialog a[href="/studio"]'); if (link) link.closest('dialog').close();
     const b = e.target.closest('[data-it], [data-f], [data-clear], [data-to], [data-addcard], [data-out], [data-eye]'); if (!b) return; const d = b.dataset;
-    if (d.it) location.hash = '#result-' + d.it;
+    if (d.it) Nav.to('/result-' + d.it);
     else if (d.f) { f = d.f; drawLib(true); }
     else if ('clear' in d) { f = 'all'; q = ''; $('#lb-q').value = ''; drawLib(true); }
     else if (d.to) toPlan(d.to);
     else if ('addcard' in d) ask({ title: 'Add a card', lines: ['In the real app this opens the payment provider\'s own secure page. Card details are typed there and never on Ai Omni Suite.', 'That page is not connected in this preview.'] });
-    else if ('out' in d) { NQ.user = null; NQ.want = ''; NQ.emit(); location.hash = '#top'; toast('You are logged out.'); }
+    else if ('out' in d) { NQ.user = null; NQ.want = ''; NQ.emit(); Nav.to('/'); toast('You are logged out.'); }
     else if (d.eye) { const i = $('#' + d.eye), on = i.type === 'password'; i.type = on ? 'text' : 'password'; eye(b, on); }
   });
 

@@ -45,7 +45,7 @@
   // ---------- 8 the carousel: loops, drifts, drags, snaps ----------
   const WORK = [['a11', 'Singer at a studio microphone, orange light', 'Text to image'], ['robot', 'Ceramic robot head with an orange glass visor', 'Text to 3D'], ['shades', 'Freckled face in orange sunglasses, sky in the lenses', 'Text to image'], ['astro', 'Astronaut in a field of orange poppies', 'Image to image'], ['surf', 'Surfer inside a turquoise wave at golden hour', 'Text to video'], ['car', 'Red vintage car on an empty desert road', 'Text to video'], ['phones', 'Orange headphones on a cream background', 'Text to image'], ['run', 'Sprinter in blue and orange light', 'Text to image']];
   const reel = $('#reel'), car = $('#car'), N = WORK.length, cs = { pos: 0 }; let CW = 316, hold = false, tw = null, shown = true;
-  reel.innerHTML = [0, 1, 2].map((r) => WORK.map(([s, p, t]) => `<figure class="fr" data-cut="tr" data-a="0.42" data-b="44"${r === 1 ? '' : ' aria-hidden="true"'}><div class="fr-m"><img src="img/${s}.webp" alt="${r === 1 ? p : ''}" loading="lazy" draggable="false"></div><figcaption><b>${p}</b>${t}, sample</figcaption></figure>`).join('')).join('');
+  reel.innerHTML = [0, 1, 2].map((r) => WORK.map(([s, p, t]) => `<figure class="fr" data-cut="tr" data-a="0.42" data-b="44"${r === 1 ? '' : ' aria-hidden="true"'}><div class="fr-m"><img src="/img/${s}.webp" alt="${r === 1 ? p : ''}" loading="lazy" draggable="false"></div><figcaption><b>${p}</b>${t}, sample</figcaption></figure>`).join('')).join('');
   $('#dots').innerHTML = WORK.map((w, i) => `<button type="button" aria-label="Sample ${i + 1}: ${w[1]}"></button>`).join('');
   const cards = $$('.fr', reel), dots = $$('#dots button');
   const draw = () => {
@@ -70,8 +70,8 @@
 
   // ---------- 1 hero arc: cards on the inside of a wide curve ----------
   const bars = (n, cls, seed) => `<div class="${cls}">${Array.from({ length: n }, (_, i) => `<i style="--i:${i};height:${Math.round(22 + 70 * Math.abs(Math.sin(i * seed + 1)))}%"></i>`).join('')}</div>`;
-  const CARDS = ['<img src="img/p-hood-s.webp" alt="">', `<b>Text to image</b><div class="ac-l">White sneaker on a lime background</div><div class="ac-go">Create<em>4</em></div>`, '<img src="img/p-shoe-s.webp" alt="">',
-    `<b>Credits per result</b>${bars(8, 'ac-b', 1.7)}<span class="big-n">1 to 20</span>`, 'K<p>Pictures, video, voice, <span>music and 3D</span></p>', `B<i>${ic('plus')}</i>Start from one line`, '<img src="img/p-orange-s.webp" alt="">',
+  const CARDS = ['<img src="/img/p-hood-s.webp" alt="">', `<b>Text to image</b><div class="ac-l">White sneaker on a lime background</div><div class="ac-go">Create<em>4</em></div>`, '<img src="/img/p-shoe-s.webp" alt="">',
+    `<b>Credits per result</b>${bars(8, 'ac-b', 1.7)}<span class="big-n">1 to 20</span>`, 'K<p>Pictures, video, voice, <span>music and 3D</span></p>', `B<i>${ic('plus')}</i>Start from one line`, '<img src="/img/p-orange-s.webp" alt="">',
     `<b>Text to speech</b>${bars(22, 'ac-w', 2.3)}<span>Warm voice, English</span>`, 'L<b>120</b><p>free credits to start</p>'];
   const arc = $('#arc'); arc.innerHTML = [...CARDS, ...CARDS].map((c) => (c[0] === 'K' ? `<div class="ac ui k">${c.slice(1)}</div>` : c[0] === 'B' ? `<div class="ac ui b">${c.slice(1)}</div>` : c[0] === 'L' ? `<div class="ac ui l">${c.slice(1)}</div>` : `<div class="ac${c.startsWith('<img') ? '' : ' ui'}">${c}</div>`)).join('');
   const acs = $$('.ac', arc), STEP = 11.2, FULL = STEP * acs.length; let ph = 0, seen = true, last = 0;
@@ -89,10 +89,10 @@
   const SL = [['txt2img', 'Write', 'a line,', 'get', 'a picture', 'p-house', 'credits for four pictures'], ['txt2vid', 'Write', 'a line,', 'get', 'a clip', 'p-ride', 'credits for a short video'], ['tts', 'Type', 'the words,', 'hear', 'a voice', 'p-mic', 'credits for a voice line'], ['music', 'Name', 'a mood,', 'get', 'a track', 'p-vinyl', 'credits for a music track'], ['txt23d', 'Describe', 'a shape,', 'turn', 'it around', 'p-chair', 'credits for a 3D object']];
   let si = 0, stl = null; const pic = $('.st-pic'), setS = (k, dir) => {
     si = (k + SL.length) % SL.length; const [id, a, b, d, e, img, u] = SL[si], t = tool(id);
-    const put = () => { $('#st-a').textContent = a; $('#st-b').textContent = b; $('#st-d').textContent = d; $('#st-e').textContent = e; $('#st-i').src = `img/${img}.webp`; $('#st-i').alt = t.n + ' sample'; $('#st-n').textContent = '#0' + (si + 1); $('#st-t').textContent = t.n; $('#st-p').textContent = t.d; $('#st-c').textContent = t.cost; $('#st-u').textContent = u; $('#st-k').textContent = t.n + ', sample'; };
+    const put = () => { $('#st-a').textContent = a; $('#st-b').textContent = b; $('#st-d').textContent = d; $('#st-e').textContent = e; $('#st-i').src = `/img/${img}.webp`; $('#st-i').alt = t.n + ' sample'; $('#st-n').textContent = '#0' + (si + 1); $('#st-t').textContent = t.n; $('#st-p').textContent = t.d; $('#st-c').textContent = t.cost; $('#st-u').textContent = u; $('#st-k').textContent = t.n + ', sample'; };
     if (!window.gsap || calm || !dir) return put();
     // one switch at a time: words and picture leave together, the next picture is decoded before it comes in
-    if (stl) stl.progress(1); const words = '.huge > span', next = new Image(); next.src = `img/${img}.webp`;
+    if (stl) stl.progress(1); const words = '.huge > span', next = new Image(); next.src = `/img/${img}.webp`;
     stl = gsap.timeline({ onComplete: () => { stl = null; } })
       .to(words, { yPercent: -14, opacity: 0, duration: 0.26, stagger: 0.03, ease: 'power2.in' })
       .to(pic, { rotate: -9 + dir * 10, xPercent: -50 + dir * 26, opacity: 0, duration: 0.3, ease: 'power2.in' }, 0)
@@ -100,7 +100,7 @@
       .fromTo(pic, { rotate: -9 - dir * 10, xPercent: -50 - dir * 26 }, { rotate: -9, xPercent: -50, opacity: 1, duration: 0.55, ease: 'power3.out', immediateRender: false })
       .fromTo(words, { yPercent: 14 }, { yPercent: 0, opacity: 1, duration: 0.5, stagger: 0.05, ease: 'power3.out', immediateRender: false }, '<');
   };
-  SL.forEach((x) => { new Image().src = `img/${x[5]}.webp`; });
+  SL.forEach((x) => { new Image().src = `/img/${x[5]}.webp`; });
   if (window.gsap) gsap.set(pic, { xPercent: -50, yPercent: -50, rotate: -9, x: 0, y: 0 });
   $('#st-prev').onclick = () => setS(si - 1, -1); $('#st-next').onclick = () => setS(si + 1, 1);
 
@@ -113,32 +113,29 @@
   // ---------- the header: full width at the top, a pill once you scroll ----------
   const nav = $('#nav'), burger = $('.burger'), menu = (o) => { nav.classList.toggle('open', o); burger.setAttribute('aria-expanded', o); };
   const pin = () => nav.classList.toggle('pin', scrollY > 60); pin(); addEventListener('scroll', pin, { passive: true });
-  const links = [...document.querySelectorAll('#menu a')], mark = (a) => links.forEach((l) => { l.classList.toggle('on', l === a); l === a ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'); });
-  const spy = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) mark(links.find((l) => l.getAttribute('href') === (e.target.id ? '#' + e.target.id : '#top'))); }), { rootMargin: '-40% 0px -55% 0px' });
-  [document.querySelector('.hero'), ...links.slice(1).map((l) => document.querySelector(l.getAttribute('href')))].forEach((s) => s && spy.observe(s));
-  burger.onclick = () => menu(!nav.classList.contains('open')); $('#menu').addEventListener('click', (e) => { if (e.target.closest('a')) menu(false); });
+    burger.onclick = () => menu(!nav.classList.contains('open')); $('#menu').addEventListener('click', (e) => { if (e.target.closest('a')) menu(false); });
 
-  // ---------- the app opens at #app ----------
+  // ---------- the app opens at /studio ----------
   const wrap = $('#appwrap'), site = $('#site'); let app, back;
   const openApp = () => {
     if (!wrap.hidden) return;
     back = document.activeElement; wrap.hidden = false; site.inert = true; document.body.classList.add('locked');
-    if (!app) { app = new Studio($('#app-root')); app.pay(); $('[data-exit]', wrap).addEventListener('click', () => { history.replaceState(null, '', location.pathname + location.search + (window.NQview ? '#' + window.NQview : '')); shut(); }); }
+    if (!app) { app = new Studio($('#app-root')); app.pay(); $('[data-exit]', wrap).addEventListener('click', () => { Nav.set(Nav.page); shut(); }); }
     if (window.gsap && !calm) gsap.fromTo(wrap, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out', clearProps: 'transform,opacity' });
     app.$('line').focus({ preventScroll: true });
   };
   const shut = () => { if (wrap.hidden) return; Sound.stop(); wrap.hidden = true; site.inert = false; document.body.classList.remove('locked'); if (back && back.focus) back.focus({ preventScroll: true }); };
   // the studio needs a login: remember what was asked for, and carry on with it after logging in
   const route = () => {
-    if (location.hash !== '#app') return shut();
+    if (Nav.key !== 'app') return shut();
     if (NQ.user) return openApp();
-    NQ.next = {}; history.replaceState(null, '', '#login'); shut();
+    NQ.next = {}; Nav.set('/login'); shut();
   };
-  const go = (toolId, line) => { if (!NQ.user) { NQ.next = { tool: toolId, line }; location.hash = '#login'; return; } history.pushState(null, '', '#app'); openApp(); if (toolId) { app.src = null; app.pick(toolId); } if (line) { app.$('line').value = line; app.grow(); } };
+  const go = (toolId, line) => { if (!NQ.user) { NQ.next = { tool: toolId, line }; Nav.to('/login'); return; } Nav.push('/studio'); openApp(); if (toolId) { app.src = null; app.pick(toolId); } if (line) { app.$('line').value = line; app.grow(); } };
   NQ.studio = go;
-  addEventListener('hashchange', route); addEventListener('popstate', route);
-  document.addEventListener('click', (e) => { const a = e.target.closest('a[href="#app"]'); if (a) { e.preventDefault(); go(a.dataset.tool, a.dataset.line); } });
-  addEventListener('keydown', (e) => { if (e.key === 'Escape') menu(false); if (e.key === 'Escape' && !wrap.hidden) { history.replaceState(null, '', location.pathname + location.search + (window.NQview ? '#' + window.NQview : '')); shut(); } });
+  addEventListener('route', route);
+  document.addEventListener('click', (e) => { const a = e.target.closest('a[href="/studio"]'); if (a) { e.preventDefault(); go(a.dataset.tool, a.dataset.line); } });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') menu(false); if (e.key === 'Escape' && !wrap.hidden) { Nav.set(Nav.page); shut(); } });
   $('#ask').addEventListener('submit', (e) => { e.preventDefault(); go('txt2img', $('#ask-i').value.trim() || $('#ask-i').placeholder); });
 
   // ---------- the small live studio ----------

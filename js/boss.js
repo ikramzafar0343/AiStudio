@@ -18,12 +18,12 @@
   let cur = 'overview';
 
   // ---------- log in ----------
-  UI.wire($('#f-al'), 'Checking', (v) => { const n = v.email.split('@')[0].split(/[._-]/).filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join(' ') || 'Staff'; NQ.staff = { name: n, mail: v.email, role: 'Owner' }; AD.log('System', 'Logged in to admin'); location.hash = '#admin'; });
+  UI.wire($('#f-al'), 'Checking', (v) => { const n = v.email.split('@')[0].split(/[._-]/).filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join(' ') || 'Staff'; NQ.staff = { name: n, mail: v.email, role: 'Owner' }; AD.log('System', 'Logged in to admin'); Nav.to('/admin'); });
 
   // ---------- shell ----------
   AD.draw = (run) => {
     const s = AD.sec[cur]; if (!s || !NQ.staff) return;
-    $('#ad-t').innerHTML = ORDER.map(([g, keys]) => `${g ? `<b>${g}</b>` : ''}${keys.filter((k) => AD.sec[k]).map((k) => { const x = AD.sec[k], c = x.count ? x.count() : 0; return `<a href="#admin${k === 'overview' ? '' : '-' + k}"${k === cur ? ' aria-current="page"' : ''}>${icon(x.i)}<span>${x.n}</span>${c ? `<em>${c}</em>` : ''}</a>`; }).join('')}`).join('');
+    $('#ad-t').innerHTML = ORDER.map(([g, keys]) => `${g ? `<b>${g}</b>` : ''}${keys.filter((k) => AD.sec[k]).map((k) => { const x = AD.sec[k], c = x.count ? x.count() : 0; return `<a href="${Nav.url(`admin${k === 'overview' ? '' : '-' + k}`)}"${k === cur ? ' aria-current="page"' : ''}>${icon(x.i)}<span>${x.n}</span>${c ? `<em>${c}</em>` : ''}</a>`; }).join('')}`).join('');
     $('#ad-me-n').textContent = NQ.staff.name; $('#ad-me-r').textContent = NQ.staff.role; $('#ad-me-i').textContent = NQ.staff.name.split(' ').map((w) => w[0]).slice(0, 2).join('');
     $('#ad-h').textContent = s.h || s.n; $('#ad-d').textContent = s.d; $('#ad-a').innerHTML = s.act ? s.act() : ''; $('#ad-v').innerHTML = s.draw(); $('#ad-v').className = 'ad-' + cur;
     document.title = `${s.n} | Admin | Ai Omni Suite`;
@@ -37,16 +37,16 @@
   new MutationObserver(label).observe($('#ad-v'), { childList: true, subtree: true });
   const ad = $('#pg-admin');
   ad.addEventListener('click', (e) => { const b = e.target.closest('[data-ad]'); if (!b) return;
-    if (b.dataset.ad === 'out') { NQ.staff = null; location.hash = '#admin-login'; UI.toast('Logged out of admin.'); return; }
+    if (b.dataset.ad === 'out') { NQ.staff = null; Nav.to('/admin/login'); UI.toast('Logged out of admin.'); return; }
     const s = AD.sec[cur]; if (s.on) s.on(b.dataset.ad, b.dataset.id, b); });
   ad.addEventListener('input', (e) => { const s = AD.sec[cur]; if (s.input) s.input(e.target); });
   ad.addEventListener('change', (e) => { const s = AD.sec[cur]; if (s.change) s.change(e.target); });
   ad.addEventListener('submit', (e) => { e.preventDefault(); const s = AD.sec[cur]; if (s.submit) s.submit(e.target); });
   addEventListener('nq:view', (e) => {
-    if (e.detail.k === 'admin-login') { if (NQ.staff) location.replace('#admin'); return; }
+    if (e.detail.k === 'admin-login') { if (NQ.staff) Nav.swap('/admin'); return; }
     if (e.detail.k !== 'admin') return;
-    if (!NQ.staff) { location.replace('#admin-login'); return; }
-    const k = location.hash.slice(7) || 'overview'; if (!AD.sec[k]) { location.replace('#admin'); return; }
+    if (!NQ.staff) { Nav.swap('/admin/login'); return; }
+    const k = Nav.key.slice(6) || 'overview'; if (!AD.sec[k]) { Nav.swap('/admin'); return; }
     const moved = k !== cur || e.detail.fresh; cur = k; AD.sub = ''; AD.draw(moved); if (moved) { scrollTo(0, 0); $('#ad-h').focus({ preventScroll: true }); }
   });
 
@@ -57,8 +57,8 @@
     return `<ul class="ad-n">${[['New accounts today', 38], ['Results made today', sum], ['Credits used today', 9860], ['Jobs that did not finish', 7]].map(([k, v], i) => `<li class="pv in" style="--d:${i}"><span>${k}</span><b>${num(v)}</b></li>`).join('')}</ul>
       <div class="ad-2"><section class="ad-card pv in"><h2>Results today, by kind</h2><ul class="ad-bars">${TODAY.map(([n, v], i) => `<li><span>${n}</span><i><u style="--w:${(v / max) * 100}%;--d:${i}"></u></i><b>${num(v)}</b></li>`).join('')}</ul></section>
       <section class="ad-card pv in" style="--d:1"><h2>The line right now</h2><table class="ad-q"><thead><tr><th scope="col">Kind</th><th scope="col">Waiting</th><th scope="col">Longest wait</th></tr></thead><tbody>${LINE.map(([k, n, w]) => `<tr><th scope="row">${k}</th><td>${n}</td><td>${w}</td></tr>`).join('')}</tbody></table></section></div>
-      <div class="ad-go">${go.map(([k, i, b, s], n) => `<a class="pv in" style="--d:${n}" href="#admin-${k}">${icon(i)}<span><b>${b}</b>${s}</span>${icon('arrow-up-right')}</a>`).join('')}</div>
-      <section class="ad-card ad-last pv in"><h2>Latest in the audit log</h2><ul>${LOG.slice(0, 4).map(logRow).join('')}</ul><a class="lnk" href="#admin-audit">Open the audit log</a></section>`; } });
+      <div class="ad-go">${go.map(([k, i, b, s], n) => `<a class="pv in" style="--d:${n}" href="${Nav.url(`admin-${k}`)}">${icon(i)}<span><b>${b}</b>${s}</span>${icon('arrow-up-right')}</a>`).join('')}</div>
+      <section class="ad-card ad-last pv in"><h2>Latest in the audit log</h2><ul>${LOG.slice(0, 4).map(logRow).join('')}</ul><a class="lnk" href="/admin/audit">Open the audit log</a></section>`; } });
   const when = (m) => (m < 1 ? 'Just now' : m < 60 ? `${n2(m, 'minute')} ago` : m < 1440 ? `${n2(Math.round(m / 60), 'hour')} ago` : `${n2(Math.round(m / 1440), 'day')} ago`);
   function logRow(x) { return `<li><time>${when(x.min)}</time><div><b>${esc(x.what)}</b><span>${esc(x.who)}</span></div>${tag('mut', x.area)}</li>`; }
 
@@ -112,7 +112,7 @@
     { id: 3, who: 'Noor Haddad', what: 'Studio, one month', amt: 49, days: 17, used: 320, why: 'The team moved to another tool.' },
   ];
   AD.add('refunds', { n: 'Refunds', i: 'coins', d: 'Requests waiting for a yes or a no.', count: () => REFUNDS.length,
-    draw: () => (REFUNDS.length ? `<ul class="ad-rf">${REFUNDS.map((r, i) => { const ok = r.days <= BIZ.refundDays; return `<li class="pv in${ok ? '' : ' late'}" style="--d:${i}"><b class="ad-amt">$${r.amt}</b><div><h2>${r.who}</h2><span>${r.what}</span><p>${esc(r.why)}</p></div><dl><div><dt>Paid</dt><dd>${n2(r.days, 'day')} ago</dd></div><div><dt>Credits used since</dt><dd>${num(r.used)}</dd></div><div><dt>Inside the ${BIZ.refundDays} days</dt><dd>${ok ? 'Yes' : 'No'}</dd></div></dl><div class="ad-ra"><button class="btn line sm" type="button" data-ad="no" data-id="${r.id}">Decline</button><button class="btn dark sm" type="button" data-ad="yes" data-id="${r.id}">Refund $${r.amt}</button></div></li>`; }).join('')}</ul><p class="ad-fn">The <a class="tx" href="#refunds">refund policy</a> gives money back within ${BIZ.refundDays} days of a first payment. Later requests need a reason from you.</p>` : none('No refund requests are waiting', 'Every request has an answer.')),
+    draw: () => (REFUNDS.length ? `<ul class="ad-rf">${REFUNDS.map((r, i) => { const ok = r.days <= BIZ.refundDays; return `<li class="pv in${ok ? '' : ' late'}" style="--d:${i}"><b class="ad-amt">$${r.amt}</b><div><h2>${r.who}</h2><span>${r.what}</span><p>${esc(r.why)}</p></div><dl><div><dt>Paid</dt><dd>${n2(r.days, 'day')} ago</dd></div><div><dt>Credits used since</dt><dd>${num(r.used)}</dd></div><div><dt>Inside the ${BIZ.refundDays} days</dt><dd>${ok ? 'Yes' : 'No'}</dd></div></dl><div class="ad-ra"><button class="btn line sm" type="button" data-ad="no" data-id="${r.id}">Decline</button><button class="btn dark sm" type="button" data-ad="yes" data-id="${r.id}">Refund $${r.amt}</button></div></li>`; }).join('')}</ul><p class="ad-fn">The <a class="tx" href="/refund-policy">refund policy</a> gives money back within ${BIZ.refundDays} days of a first payment. Later requests need a reason from you.</p>` : none('No refund requests are waiting', 'Every request has an answer.')),
     on: (a, id) => { const r = REFUNDS.find((x) => x.id === +id);
       if (a === 'no') return AD.out(REFUNDS, id, `Declined the refund for ${r.who}`, 'Money');
       UI.ask({ title: `Refund $${r.amt}?`, lines: L([['Account', r.who], ['Payment', r.what], [`Inside the ${BIZ.refundDays} days`, r.days <= BIZ.refundDays ? 'Yes' : `No, paid ${r.days} days ago`]]), yes: `Refund $${r.amt}`, note: NOTE, run: () => AD.out(REFUNDS, id, `Refunded $${r.amt} to ${r.who}`, 'Money') }); } });
@@ -125,7 +125,7 @@
     { id: 4, tool: 'tts', who: 'Elena Rossi', line: 'This is your bank. Read out the code we just sent you.', why: 'Automatic check: reads like a message meant to trick someone.' },
   ];
   AD.add('reports', { n: 'Reports', i: 'flag', d: 'Results a visitor or an automatic check has flagged.', count: () => REPORTS.length,
-    draw: () => (REPORTS.length ? `<ul class="ad-rp">${REPORTS.map((r, i) => { const t = tool(r.tool); return `<li class="pv in" style="--d:${Math.min(i, 4)}"><div><small>${icon(t.i)}${t.n}, by ${r.who}</small><blockquote>${esc(r.line)}</blockquote><p>${icon('flag')}${r.why}</p></div><div class="ad-ra"><button class="btn line sm" type="button" data-ad="keep" data-id="${r.id}">Keep it</button><button class="btn dark sm" type="button" data-ad="rm" data-id="${r.id}">Remove it</button></div></li>`; }).join('')}</ul><p class="ad-fn">Each decision is checked against the <a class="tx" href="#rules">acceptable use policy</a>. Removing a result also tells its maker why.</p>` : none('No reports are waiting', 'New reports show up here as soon as they come in.')),
+    draw: () => (REPORTS.length ? `<ul class="ad-rp">${REPORTS.map((r, i) => { const t = tool(r.tool); return `<li class="pv in" style="--d:${Math.min(i, 4)}"><div><small>${icon(t.i)}${t.n}, by ${r.who}</small><blockquote>${esc(r.line)}</blockquote><p>${icon('flag')}${r.why}</p></div><div class="ad-ra"><button class="btn line sm" type="button" data-ad="keep" data-id="${r.id}">Keep it</button><button class="btn dark sm" type="button" data-ad="rm" data-id="${r.id}">Remove it</button></div></li>`; }).join('')}</ul><p class="ad-fn">Each decision is checked against the <a class="tx" href="/acceptable-use">acceptable use policy</a>. Removing a result also tells its maker why.</p>` : none('No reports are waiting', 'New reports show up here as soon as they come in.')),
     on: (a, id) => { const r = REPORTS.find((x) => x.id === +id);
       if (a === 'keep') return AD.out(REPORTS, id, `Kept a reported result by ${r.who}`, 'Content');
       UI.ask({ title: 'Remove this result?', lines: L([['Made by', r.who], ['Tool', tool(r.tool).n], ['Line', r.line]]), yes: 'Remove the result', danger: true, note: NOTE, run: () => AD.out(REPORTS, id, `Removed a reported result by ${r.who}`, 'Content') }); } });

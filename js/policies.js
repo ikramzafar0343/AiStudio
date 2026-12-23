@@ -13,7 +13,7 @@ const BIZ = {
 };
 
 const POLICIES = (() => {
-  const a = (hash, text) => `<a class="tx" href="#${hash}">${text}</a>`, D = BIZ.refundDays;
+  const a = (hash, text) => `<a class="tx" href="${Nav.url(hash)}">${text}</a>`, D = BIZ.refundDays;
   const write = BIZ.email ? `email <a class="tx" href="mailto:${BIZ.email}">${BIZ.email}</a>` : `write to us from the ${a('contact', 'contact page')}`;
   const Write = write.charAt(0).toUpperCase() + write.slice(1);
   const who = [BIZ.company && `Company: ${BIZ.company}.`, BIZ.address && `Address: ${BIZ.address}.`, BIZ.phone && `Phone: ${BIZ.phone}.`].filter(Boolean).join(' ');

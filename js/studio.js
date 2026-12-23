@@ -33,7 +33,7 @@ class Studio {
       else if (b.dataset.play !== undefined) this.play();
       else if (b.dataset.try !== undefined) { this.$('line').value = this.t.ex; this.grow(); this.$('line').focus(); }
       else if (b.dataset.clear !== undefined) { this.src = null; this.source(); }
-      else if (b.dataset.more !== undefined) location.hash = '#billing';
+      else if (b.dataset.more !== undefined) Nav.to('/billing');
     });
     r.addEventListener('change', (e) => {
       const el = e.target;
@@ -83,7 +83,7 @@ class Studio {
     const job = ++this.job; this.busy = true; this.msg(''); Sound.stop(); this.show('create');
     const go = this.$('go'); go.disabled = true;
     const scene = t.out === 'cutout' ? 'man' : this.src && this.src.scene ? this.src.scene : sceneFor(p, t.out === 'image' ? 'dunes' : 'sea');
-    this.$('view').innerHTML = `<div class="st-wait"><div class="st-grain" style="background-image:url(img/${scene}-s.webp)"></div><div class="st-load"><b data-pct>0%</b><span data-step>Reading your line</span><i><u data-fill></u></i></div></div>`;
+    this.$('view').innerHTML = `<div class="st-wait"><div class="st-grain" style="background-image:url(/img/${scene}-s.webp)"></div><div class="st-load"><b data-pct>0%</b><span data-step>Reading your line</span><i><u data-fill></u></i></div></div>`;
     const steps = { image: ['Reading your line', 'Setting the light', 'Painting four versions'], video: ['Reading your line', 'Placing the camera', 'Drawing the frames'], voice: ['Reading your line', 'Finding the tone', 'Recording'], music: ['Picking the key', 'Writing the chords', 'Mixing'], solid: ['Finding the shape', 'Building the surface', 'Adding the finish'] }[t.out] || ['Looking closely', 'Finding the edges', 'Cleaning up'];
     const total = calm ? 200 : this.demo ? 1500 : 1900, t0 = performance.now();
     await new Promise((res) => {
@@ -113,11 +113,11 @@ class Studio {
     this.it = it; const t = tool(it.tool), s = it.s, v = this.$('view'), at = `object-position:${SCENES[s] ? SCENES[s].at : '50% 50%'}`;
     const next = { image: [['img2vid', 'Make it move'], ['cutout', 'Remove background'], ['img23d', 'Make it 3D']], video: [['tts', 'Add a voice'], ['music', 'Add music'], ['upscale', 'Upscale']], voice: [['music', 'Put music under it'], ['stt', 'Write it out']], music: [['txt2vid', 'Make a video for it']], cutout: [['img2vid', 'Make it move'], ['img23d', 'Make it 3D']], upscale: [['tts', 'Add a voice'], ['music', 'Add music']], text: [['tts', 'Read it aloud']], solid: [['img2vid', 'Make it move']] }[t.out];
     let body = '';
-    if (t.out === 'image') body = `<div class="r-img"><img class="r-big" src="img/${s}.webp" style="${at}" alt="Sample picture"><div class="r-thumbs">${['', '-a', '-b', '-c'].map((k, i) => `<button type="button" data-shot="${i + 1}" class="${i ? '' : 'on'}" aria-label="Version ${i + 1}"><img src="img/${s}${k || '-s'}.webp" alt=""></button>`).join('')}</div></div>`;
-    if (t.out === 'video') body = `<div class="r-vid"><img class="r-own${calm ? ' stop' : ''}" src="${it.own || `img/${s}.webp`}" style="${at}" alt="${it.own ? 'Your picture' : 'Sample picture'}, moving slowly"><div class="r-ctl"><button type="button" data-play aria-label="${calm ? 'Play' : 'Pause'}">${icon(calm ? 'play' : 'pause')}</button><i><u data-seek></u></i><span data-time>0:00</span></div></div>`;
-    if (t.out === 'cutout') body = compareHTML('<img src="img/man.webp" alt="Portrait on a yellow wall">', '<span class="chk"></span><img src="img/man-cut.webp" alt="The same portrait, cut out">', 'Original', 'Cut out', 'Compare the original with the cut out');
-    if (t.out === 'upscale') body = compareHTML('<img src="img/peak-low.webp" alt="Soft low resolution frame of a snowy peak">', '<img src="img/peak.webp" alt="The same frame, sharp">', '240p', '4K', 'Compare before and after');
-    if (t.out === 'voice' || t.out === 'music') body = `<div class="r-snd ${t.out}">${t.out === 'music' ? '<img src="img/cover.webp" alt="">' : ''}<div class="r-snd-in"><p>${t.out === 'voice' ? '"' + it.p.replace(/[<&]/g, '') + '"' : it.p.replace(/[<&]/g, '')}</p><canvas data-wave></canvas><div class="r-ctl"><button type="button" data-play aria-label="Play">${icon('play')}</button><span>${t.out === 'voice' ? 'Play it. Your browser reads this one.' : 'Play it. Written live in your browser.'}</span></div></div></div>`;
+    if (t.out === 'image') body = `<div class="r-img"><img class="r-big" src="/img/${s}.webp" style="${at}" alt="Sample picture"><div class="r-thumbs">${['', '-a', '-b', '-c'].map((k, i) => `<button type="button" data-shot="${i + 1}" class="${i ? '' : 'on'}" aria-label="Version ${i + 1}"><img src="/img/${s}${k || '-s'}.webp" alt=""></button>`).join('')}</div></div>`;
+    if (t.out === 'video') body = `<div class="r-vid"><img class="r-own${calm ? ' stop' : ''}" src="${it.own || `/img/${s}.webp`}" style="${at}" alt="${it.own ? 'Your picture' : 'Sample picture'}, moving slowly"><div class="r-ctl"><button type="button" data-play aria-label="${calm ? 'Play' : 'Pause'}">${icon(calm ? 'play' : 'pause')}</button><i><u data-seek></u></i><span data-time>0:00</span></div></div>`;
+    if (t.out === 'cutout') body = compareHTML('<img src="/img/man.webp" alt="Portrait on a yellow wall">', '<span class="chk"></span><img src="/img/man-cut.webp" alt="The same portrait, cut out">', 'Original', 'Cut out', 'Compare the original with the cut out');
+    if (t.out === 'upscale') body = compareHTML('<img src="/img/peak-low.webp" alt="Soft low resolution frame of a snowy peak">', '<img src="/img/peak.webp" alt="The same frame, sharp">', '240p', '4K', 'Compare before and after');
+    if (t.out === 'voice' || t.out === 'music') body = `<div class="r-snd ${t.out}">${t.out === 'music' ? '<img src="/img/cover.webp" alt="">' : ''}<div class="r-snd-in"><p>${t.out === 'voice' ? '"' + it.p.replace(/[<&]/g, '') + '"' : it.p.replace(/[<&]/g, '')}</p><canvas data-wave></canvas><div class="r-ctl"><button type="button" data-play aria-label="Play">${icon('play')}</button><span>${t.out === 'voice' ? 'Play it. Your browser reads this one.' : 'Play it. Written live in your browser.'}</span></div></div></div>`;
     if (t.out === 'text') body = `<div class="r-txt">${[['Host', '0:00', 'Welcome back to the show.'], ['Host', '0:03', 'Tonight we follow the river all the way down to the sea.'], ['Guest', '0:09', 'I grew up on that river. I still know it by the sound.'], ['Host', '0:14', 'So let us start there. What does it sound like?'], ['Guest', '0:18', 'In winter, like paper. In summer, like a crowd.']].map(([a, b, c]) => `<p><b>${a}</b><time>${b}</time><span>${c}</span></p>`).join('')}</div>`;
     if (t.out === 'solid') body = `<div class="r-3d"><canvas data-solid aria-label="A 3D knot. Drag to turn it."></canvas><span class="tag l">${icon('rotate-3d')} Drag to turn</span></div>`;
     v.innerHTML = `<div class="st-res">${body}<div class="st-act"><span class="st-note">Sample result</span><div>${next.map(([id, l]) => `<button type="button" class="chip" data-next="${id}">${icon(tool(id).i)}${l}</button>`).join('')}</div></div></div>`;
@@ -135,7 +135,7 @@ class Studio {
 
   shot(n) {
     const k = ['', '-a', '-b', '-c'][n - 1], big = this.root.querySelector('.r-big');
-    big.src = `img/${this.it.s}${k}.webp`; if (window.gsap && !calm) gsap.fromTo(big, { opacity: 0.3, scale: 1.03 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'power2.out' });
+    big.src = `/img/${this.it.s}${k}.webp`; if (window.gsap && !calm) gsap.fromTo(big, { opacity: 0.3, scale: 1.03 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'power2.out' });
     this.root.querySelectorAll('[data-shot]').forEach((b) => b.classList.toggle('on', +b.dataset.shot === n));
   }
 
@@ -153,7 +153,7 @@ class Studio {
 
   chain(id) {
     const it = this.it, t = tool(id), from = tool(it.tool);
-    this.src = t.needs ? { name: from.out === 'image' || from.out === 'cutout' ? 'Your picture' : from.out === 'video' || from.out === 'upscale' ? 'Your video' : 'Your ' + ({ voice: 'recording', music: 'track', solid: 'model', text: 'text' })[from.out], url: `img/${it.s}-s.webp`, scene: it.s } : null;
+    this.src = t.needs ? { name: from.out === 'image' || from.out === 'cutout' ? 'Your picture' : from.out === 'video' || from.out === 'upscale' ? 'Your video' : 'Your ' + ({ voice: 'recording', music: 'track', solid: 'model', text: 'text' })[from.out], url: `/img/${it.s}-s.webp`, scene: it.s } : null;
     this.pick(id); this.$('line').value = t.ex; this.grow();
     if (!this.demo) this.$('line').focus();
   }
@@ -165,7 +165,7 @@ class Studio {
     if (tab === 'library') { this.$('name').textContent = 'Library'; this.$('desc').textContent = 'Everything you make lands here.'; this.$('view').innerHTML = `<div class="st-lib">${this.items.map((i, n) => this.card(i, n)).join('')}</div>`; }
     else if (this.$('name').textContent === 'Library') { this.$('name').textContent = this.t.n; this.$('desc').textContent = this.t.d; if (this.it && this.it.tool === this.t.id) this.open(this.it); else this.empty(); }
   }
-  card(i, n) { const t = tool(i.tool), pic = { voice: '', text: '', music: 'cover-s', cutout: 'man-s', upscale: 'peak-s', video: i.s + (['dunes', 'fjord', 'sea', 'court', 'bottle'].includes(i.s) ? '-v' : '-s'), solid: '' }[t.out] ?? i.s + '-s'; return `<button type="button" data-item="${n}">${pic || i.pic ? `<img src="${i.pic || `img/${pic}.webp`}" alt="">` : `<span class="st-ph">${icon(t.i)}</span>`}<b>${t.n}</b><span>${i.p.replace(/[<&]/g, '')}</span></button>`; }
+  card(i, n) { const t = tool(i.tool), pic = { voice: '', text: '', music: 'cover-s', cutout: 'man-s', upscale: 'peak-s', video: i.s + (['dunes', 'fjord', 'sea', 'court', 'bottle'].includes(i.s) ? '-v' : '-s'), solid: '' }[t.out] ?? i.s + '-s'; return `<button type="button" data-item="${n}">${pic || i.pic ? `<img src="${i.pic || `/img/${pic}.webp`}" alt="">` : `<span class="st-ph">${icon(t.i)}</span>`}<b>${t.n}</b><span>${i.p.replace(/[<&]/g, '')}</span></button>`; }
   history() { this.$('hist').innerHTML = this.items.slice(0, 7).map((i, n) => this.card(i, n)).join(''); }
 
   // The hero plays itself: type, wait, show, move on to the next tool
@@ -176,7 +176,7 @@ class Studio {
       const [id, p, s] = reel[n % reel.length], line = this.$('line');
       while (!here()) await wait(500);
       this.pick(id); line.value = '';
-      if (tool(id).needs) { this.src = { name: 'portrait-240p.mp4', url: `img/${s}-s.webp`, scene: s }; this.source(); } else this.src = null;
+      if (tool(id).needs) { this.src = { name: 'portrait-240p.mp4', url: `/img/${s}-s.webp`, scene: s }; this.source(); } else this.src = null;
       for (let i = 1; i <= p.length; i++) { line.value = p.slice(0, i); await wait(26 + (i % 5) * 8); }
       this.grow(); await wait(350); this.$('go').classList.add('press'); await wait(180); this.$('go').classList.remove('press');
       this.credits = 120; await this.create(); await wait(400);

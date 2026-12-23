@@ -13,7 +13,7 @@
     const groups = []; rows.forEach((l) => { const g = groups[groups.length - 1]; if (g && g.days === l.days) g.rows.push(l); else groups.push({ days: l.days, rows: [l] }); });
     $('#ug-l').innerHTML = groups.length ? groups.map((g) => `<section><h2>${UI.when(g)}<span>${cr(g.rows.reduce((n, l) => n + l.cost, 0))}</span></h2><ul>${g.rows.map((l) => { const t = tool(l.tool); return `<li><i>${icon(t.i)}</i><div><b>${t.n}</b><span>${UI.TAG[t.out]}, one try</span></div><em>&minus;${l.cost}</em></li>`; }).join('')}</ul></section>`).join('')
       + (uk === 'all' && days === 30 ? `<section><h2>When you joined</h2><ul><li class="in"><i>${icon('gift')}</i><div><b>Free credits to start</b><span>Added with the account</span></div><em>+120</em></li></ul></section>` : '')
-      : `<div class="none"><b>No ${uk === 'all' ? 'usage' : KINDS.find((k) => k[0] === uk)[1].toLowerCase() + ' usage'} in the last ${days} days</b><p>Every result you make shows up here with what it cost.</p><a class="btn dark" href="#app">Open the studio</a></div>`;
+      : `<div class="none"><b>No ${uk === 'all' ? 'usage' : KINDS.find((k) => k[0] === uk)[1].toLowerCase() + ' usage'} in the last ${days} days</b><p>Every result you make shows up here with what it cost.</p><a class="btn dark" href="/studio">Open the studio</a></div>`;
   };
 
   // ---------- invoices ----------
@@ -25,7 +25,7 @@
     $('#nv-p').innerHTML = `<header><div><svg class="logo-m" aria-hidden="true"><use href="#logo"></use></svg><b>Ai Omni Suite</b></div><span class="tg">${v.sample ? 'Sample invoice' : 'Preview, not charged'}</span></header>
       <h2>Invoice ${no(open)}</h2><dl><div><dt>Date</dt><dd>${v.at}</dd></div><div><dt>Billed to</dt><dd>${esc(NQ.user.name)}<br>${esc(NQ.user.email)}</dd></div></dl>
       <table><thead><tr><th scope="col">Item</th><th scope="col">Amount</th></tr></thead><tbody><tr><td>${esc(v.what)}</td><td>$${v.usd}.00</td></tr><tr><td>Tax</td><td>$0.00</td></tr></tbody><tfoot><tr><th scope="row">Total</th><td>$${v.usd}.00</td></tr></tfoot></table>
-      <p>Tax is worked out on the payment page in the real app. No payment was taken for this invoice.</p><div class="nv-a"><button class="btn dark sm" type="button" data-nv-pdf>${icon('download')}Download PDF</button><a class="tx" href="#contact">Something wrong with it?</a></div>`;
+      <p>Tax is worked out on the payment page in the real app. No payment was taken for this invoice.</p><div class="nv-a"><button class="btn dark sm" type="button" data-nv-pdf>${icon('download')}Download PDF</button><a class="tx" href="/contact">Something wrong with it?</a></div>`;
   };
 
   // ---------- API ----------

@@ -11,7 +11,7 @@
     act: () => `<button class="btn dark sm" type="button" data-ad="save"${dirty ? '' : ' disabled'}>${icon('check')}Save changes</button>`,
     draw: () => `<div class="ad-pl">${P.map((x) => `<section class="ad-card"><h2>${x.n}</h2><div class="fd"><label for="pm-${x.id}">Price a month, in dollars</label><input class="ad-in" id="pm-${x.id}" type="number" min="0" max="999" value="${x.m}" data-p="${x.id}" data-f="m"${x.id === 'free' ? ' disabled' : ''}></div><div class="fd"><label for="pc-${x.id}">${x.id === 'free' ? 'Credits to start' : 'Credits a month'}</label><input class="ad-in" id="pc-${x.id}" type="number" min="0" step="10" value="${x.id === 'free' ? gift : x.cr}" data-p="${x.id}" data-f="cr"></div><p id="pp-${x.id}">${per(x)}</p></section>`).join('')}</div>
       <section class="ad-card ad-ct"><h2>Credits each tool takes</h2><p>One result, at standard quality.</p><ul>${TOOLS.map((t) => `<li>${icon(t.i)}<label for="tc-${t.id}">${t.n}</label><input class="ad-in sm" id="tc-${t.id}" type="number" min="1" max="99" value="${COST[t.id]}" data-cost="${t.id}"></li>`).join('')}</ul></section>
-      <p class="ad-fn">Changes here stay inside the panel in this preview. The <a class="tx" href="#plans">pricing page</a> keeps its own numbers.</p>`,
+      <p class="ad-fn">Changes here stay inside the panel in this preview. The <a class="tx" href="/pricing">pricing page</a> keeps its own numbers.</p>`,
     input: (t) => { const v = Math.max(0, +t.value || 0);
       if (t.dataset.p) { const x = P.find((y) => y.id === t.dataset.p); if (x.id === 'free') gift = v; else x[t.dataset.f] = v; $('#pp-' + x.id).textContent = per(x); } else if (t.dataset.cost) COST[t.dataset.cost] = v; else return;
       if (!dirty) { dirty = true; $('[data-ad="save"]').disabled = false; } },
@@ -20,7 +20,7 @@
 
   // ---------- content ----------
   const TYPES = ['Page', 'Post', 'Guide', 'Answer'];
-  const ITEMS = [['Page', 'About Ai Omni Suite', '#about', 1, 'Jonas Weber', 12], ['Page', 'Pricing', '#plans', 1, 'Aisha Khan', 4], ['Post', 'Saved voices can now be renamed', '#news', 1, 'Jonas Weber', 5], ['Post', 'Brand kit comes to the studio', '#news', 0, 'Jonas Weber', 1], ['Guide', 'Write a line that works', '#guide-lines', 1, 'Jonas Weber', 20], ['Guide', 'Make video move the right way', '#guide-motion', 1, 'Jonas Weber', 20], ['Answer', 'What is a credit?', '#help', 1, 'Mina Park', 31], ['Answer', 'Can I get a refund on a top-up?', '#help', 0, 'Mina Park', 0], ['Page', 'Acceptable use policy', '#rules', 1, 'Aisha Khan', 44]]
+  const ITEMS = [['Page', 'About Ai Omni Suite', '/about', 1, 'Jonas Weber', 12], ['Page', 'Pricing', '/pricing', 1, 'Aisha Khan', 4], ['Post', 'Saved voices can now be renamed', '/news', 1, 'Jonas Weber', 5], ['Post', 'Brand kit comes to the studio', '/news', 0, 'Jonas Weber', 1], ['Guide', 'Write a line that works', '/guides/lines', 1, 'Jonas Weber', 20], ['Guide', 'Make video move the right way', '/guides/motion', 1, 'Jonas Weber', 20], ['Answer', 'What is a credit?', '/help', 1, 'Mina Park', 31], ['Answer', 'Can I get a refund on a top-up?', '/help', 0, 'Mina Park', 0], ['Page', 'Acceptable use policy', '/acceptable-use', 1, 'Aisha Khan', 44]]
     .map(([type, t, path, live, by, days], id) => ({ id: id + 1, type, t, path, live: !!live, by, days, sum: '', body: '' }));
   const BAR = AD.BAR = { on: false, text: 'New: saved voices can now be renamed.' }; let cf = 'all', cseq = 20, draft = null;
   const editor = (x) => `<form class="ad-card ad-ed" id="f-ad-ed" novalidate><button class="ad-back" type="button" data-ad="back">${icon('arrow-left')}All content</button>
@@ -35,7 +35,7 @@
     input: (t) => { if (t.id === 'ann-t') { BAR.text = t.value; $('#ann-p span').textContent = t.value; } },
     submit: () => { const t = $('#ed-t'), e = $('#ed-t-e'), bad = !t.value.trim(); t.setAttribute('aria-invalid', bad); e.hidden = !bad; e.textContent = bad ? 'Give it a title.' : ''; if (bad) { t.focus(); return; }
       Object.assign(draft, { t: t.value.trim(), sum: $('#ed-s').value.trim(), body: $('#ed-b').value, type: $('#ed-ty').value, by: NQ.staff.name, days: 0 });
-      if (!draft.id) { draft.id = ++cseq; draft.path = '#news'; ITEMS.unshift(draft); } else Object.assign(ITEMS.find((x) => x.id === draft.id), draft);
+      if (!draft.id) { draft.id = ++cseq; draft.path = '/news'; ITEMS.unshift(draft); } else Object.assign(ITEMS.find((x) => x.id === draft.id), draft);
       AD.log('Content', `${draft.live ? 'Published' : 'Saved a draft of'} "${draft.t}"`); UI.toast(draft.live ? 'Published.' : 'Draft saved.'); draft = null; AD.draw(true); $('#ad-h').focus(); },
     on: (a, id, b) => {
       if (a === 'type') { cf = id; AD.draw(); $(`[data-ad="type"][data-id="${id}"]`).focus(); }
