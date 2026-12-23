@@ -2,7 +2,7 @@
 // Fill in BIZ once and every policy page shows it. An empty field is left out and never guessed.
 const BIZ = {
   brand: 'Ai Omni Suite',
-  site: 'ai-omni-suite.vercel.app',
+  site: 'aiomnisuite.com',
   company: '',   // registered company name and number
   address: '',   // registered or trading address
   email: '',     // support email that someone reads every working day
