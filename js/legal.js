@@ -16,7 +16,7 @@
     dpa: { t: 'Data processing', d: 'For teams that need to know who handles their data, and how.', short: ['You stay in charge of the data you put in.', 'We only use it to give you the service.', 'A signed agreement is available on the Studio plan.'], s: [
       ['Who does what', ['When you use Ai Omni Suite for work, you decide what goes in and why. We handle it for you, to make your results and keep your account running.']],
       ['What we handle', ['Lines you write, files you upload, the results that come back, and the account details needed to log in and to bill you.']],
-      ['Other companies involved', ['Results are made by AI providers, and payments go through Stripe or PayPal. Ask us for the current list and what each one receives, and we send it to you.']],
+      ['Other companies involved', ['Results are made by AI providers, and payments go through Paddle, our Merchant of Record. Ask us for the current list and what each one receives, and we send it to you.']],
       ['Keeping it safe', ['The <a class="tx" href="/security">security page</a> describes how data is protected and who inside Ai Omni Suite can reach it.']],
       ['How long', ['Your work stays until you delete it or close the account. The <a class="tx" href="/privacy-policy">privacy policy</a> gives the times for everything else.']],
       ['Getting a signed copy', ['Teams on the Studio plan can ask for a signed data processing agreement through <a class="tx" href="/contact-sales">bigger teams</a>.']] ] },
@@ -39,7 +39,7 @@
       ['Needed cookies', ['These keep you logged in, remember what is in your checkout and protect forms from misuse. The site cannot work without them, so they have no switch.', 'They last for your session, or up to 30 days if you tick Keep me logged in.']],
       ['Preference cookies', ['These remember choices such as monthly or yearly prices and the last tool you used. Off by default.']],
       ['Statistics cookies', ['These count which pages are opened so we can see what to improve. The numbers are grouped and not tied to your name. Off by default.']],
-      ['Other companies', ['Stripe and PayPal set their own cookies on their payment pages to prevent fraud. Their own cookie policies cover those.', 'Ai Omni Suite uses no advertising networks and no social media trackers.']],
+      ['Other companies', ['Paddle sets its own cookies in the checkout to prevent fraud. Its own cookie policy covers those.', 'Ai Omni Suite uses no advertising networks and no social media trackers.']],
       ['Changing your mind', ['Use the switches at the top of this page at any time. You can also clear cookies in your browser settings, which logs you out.']],
       ['Changes to this policy', ['If a new kind of cookie is added, this page is updated first and the switch for it starts in the off position.']],
     ] },

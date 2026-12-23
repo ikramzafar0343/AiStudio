@@ -152,7 +152,7 @@
     else if (d.f) { f = d.f; drawLib(true); }
     else if ('clear' in d) { f = 'all'; q = ''; $('#lb-q').value = ''; drawLib(true); }
     else if (d.to) toPlan(d.to);
-    else if ('addcard' in d) ask({ title: 'Add a card', lines: ['You add a card on the secure page of Stripe or PayPal when you pay for a plan or a top-up.', 'Ai Omni Suite never sees or stores the card number.'] });
+    else if ('addcard' in d) ask({ title: 'Add a card', lines: ['You add a card in the secure Paddle checkout when you pay for a plan or a top-up.', 'Ai Omni Suite never sees or stores the card number.'] });
     else if ('out' in d) { NQ.user = null; NQ.want = ''; NQ.emit(); location.assign('/');   // a fresh page, so nothing of this account stays in memory
      }
     else if (d.eye) { const i = $('#' + d.eye), on = i.type === 'password'; i.type = on ? 'text' : 'password'; eye(b, on); }
