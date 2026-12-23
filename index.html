@@ -162,7 +162,7 @@
     <figure class="rv c-pic"><i class="c-rings" aria-hidden="true"></i><figcaption><b>Plan a month of work</b>Move the sliders to match what you make.</figcaption></figure>
     <div class="rv c-chart"><p class="c-h">Where the credits go</p><div class="c-bars" id="c-bars" aria-hidden="true"></div></div>
     <form class="rv c-form" id="c-form" aria-label="Credit calculator"></form>
-    <div class="rv c-out" aria-live="polite"><p>You would use about</p><p class="c-num"><b id="c-total">0</b> credits a month</p><p class="c-fit">Fits the <b id="c-plan">Free</b> plan, <span id="c-price">$0</span></p><a class="btn lime" href="#plans">Compare plans</a><small>Example prices. Final plans are set before launch.</small></div>
+    <div class="rv c-out" aria-live="polite"><p>You would use about</p><p class="c-num"><b id="c-total">0</b> credits a month</p><p class="c-fit">Fits the <b id="c-plan">Free</b> plan, <span id="c-price">$0</span></p><a class="btn lime" href="#plans">Compare plans</a><small>Example prices in US dollars (USD). Final plans are set before launch.</small></div>
   </div>
 </section>
 
@@ -183,7 +183,7 @@
     <article class="rv best"><h3>Creator</h3><p>For regular work.</p><b class="amt">$19<span>a month</span></b><a class="btn lime" href="#signup" data-plan="creator">Choose Creator</a><ul><li>1,500 credits a month</li><li>4K pictures and video</li><li>Use results in client work</li><li>Your own saved voices</li></ul></article>
     <article class="rv"><h3>Studio</h3><p>For a team.</p><b class="amt">$49<span>a month</span></b><a class="btn line" href="#signup" data-plan="studio">Choose Studio</a><ul><li>5,000 credits a month</li><li>Five seats, one Library</li><li>Shared credit balance</li><li>First in the queue</li></ul></article>
   </div>
-  <p class="fine">Example prices. Final plans are set before launch.</p>
+  <p class="fine">Example prices in US dollars (USD). Final plans are set before launch.</p>
   <div class="more"><a class="lnk" href="#plans">Compare all plans<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
 </section>
 
@@ -212,7 +212,7 @@
   <div class="ph-r pv"><p>One balance of credits pays for all fourteen tools. Pick the size that fits a month of your work.</p>
     <div class="seg lt" role="group" aria-label="Billing period"><button type="button" data-per="m" aria-pressed="true">Monthly</button><button type="button" data-per="y" aria-pressed="false">Yearly<em>2 months free</em></button></div></div>
 </section>
-<div class="wrap"><div class="plans" id="pl-cards"></div><p class="fine">Example prices. Final plans are set before launch.</p></div>
+<div class="wrap"><div class="plans" id="pl-cards"></div><p class="fine">Example prices in US dollars (USD). Final plans are set before launch.</p></div>
 
 <section class="sec wrap" style="padding-top:clamp(60px,8vw,110px)">
   <div class="sh"><h2 class="big pw">Every plan, <span class="g">side by side</span></h2></div>
@@ -261,7 +261,7 @@
     <div class="tu-r"><div class="tu-o" id="pk-cards" role="group" aria-label="Top-up size"></div>
       <div class="tu-b"><p id="tu-say" aria-live="polite"></p><a class="btn lime arr" id="tu-go" href="#signup">Add credits<i><svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></i></a></div></div>
   </div>
-  <p class="fine">Example prices. Top-ups are bought from Credits and billing once you have an account.</p>
+  <p class="fine">Example prices in US dollars (USD). Top-ups are bought from Credits and billing once you have an account.</p>
 </section>
 
 <section class="sec wrap">
@@ -270,7 +270,7 @@
     <div class="pv"><dt>What happens when my credits run out?</dt><dd>The tools pause until you top up or your plan renews. Nothing is charged on its own.</dd></div>
     <div class="pv" style="--d:1"><dt>Do unused credits carry over?</dt><dd>Monthly credits start fresh each month. Credits you bought as a top-up stay until you use them.</dd></div>
     <div class="pv"><dt>Can I change or cancel my plan?</dt><dd>Yes, at any time from Credits and billing. You keep what you already made in your Library.</dd></div>
-    <div class="pv" style="--d:1"><dt>How do I pay?</dt><dd>By card, on the payment provider's own secure page. Naqsh never sees or stores your card number.</dd></div>
+    <div class="pv" style="--d:1"><dt>How do I pay?</dt><dd>By card through Stripe, or with PayPal, on their own secure pages. Naqsh never sees or stores your card number.</dd></div>
   </dl>
 </section>
 
@@ -384,7 +384,7 @@
   <aside class="ck-s" aria-label="Your order">
     <a class="brand" href="#top"><svg class="logo-m" aria-hidden="true"><use href="#logo"></use></svg><b>Naqsh</b></a>
     <div class="ck-o" id="ck-o" aria-live="polite"></div>
-    <p class="ck-n">Example prices. No payment is taken in this preview.</p>
+    <p class="ck-n">Example prices in US dollars (USD). No payment is taken in this preview.</p>
   </aside>
   <div class="ck-m">
     <a class="ck-bk" href="#plans" id="ck-bk"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"></use></svg><span>Back to pricing</span></a>
@@ -402,9 +402,9 @@
             <div class="fd"><label for="ck-co">Company <small>optional</small></label><input id="ck-co" name="company" type="text" autocomplete="organization"></div>
           </div></li>
         <li class="pv" style="--d:2"><h2>Payment</h2>
-          <div class="ck-pay"><i aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-lock"></use></svg></i><p>You type your card on the payment provider's own secure page. Naqsh never sees or stores the card number.</p></div>
+          <div class="ck-pay"><i aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-lock"></use></svg></i><p>You pay on the secure page of Stripe or PayPal. Naqsh never sees or stores the card number.</p></div>
           <button class="btn lime arr" type="submit"><span id="ck-go">Continue to payment</span><i><svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></i></button>
-          <p class="ck-tm">By paying you agree to the <a href="#terms">Terms</a> and the <a href="#refunds">Refund policy</a>.</p></li>
+          <p class="ck-tm">By paying you agree to the <a href="#terms">Terms</a>, the <a href="#refunds">14-day refund policy</a> and the <a href="#privacy">Privacy policy</a>. Credits are added right away. A plan renews until you <a href="#delivery">cancel</a>.</p></li>
       </ol>
     </form>
     <div class="ck-ok" id="ck-ok" hidden></div>
@@ -471,7 +471,7 @@
         <article class="card pv"><h2>Payment method</h2><p data-card>No card on file.</p><button class="btn line" type="button" data-addcard>Add a card</button></article>
         <article class="card pv" style="--d:1"><h2>Invoices</h2><div id="bl-inv"></div><a class="lnk bl-k" href="#invoices">All invoices<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></article>
       </div>
-      <p class="fine">Example prices and sample usage. No payment is taken in this preview.</p>
+      <p class="fine">Example prices in US dollars (USD) and sample usage. No payment is taken in this preview.</p>
     </section>
 
     <section id="ap-account" hidden>
@@ -601,7 +601,7 @@
       <header class="ap-h"><div><h1 class="pw" tabindex="-1">Change your plan</h1><p class="pv">Move up or down at any time. You see what changes before you confirm.</p></div><a class="btn line sm" href="#billing"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"></use></svg>Credits and billing</a></header>
       <div class="none" id="cp-0" hidden><b>You are not logged in</b><p>Log in to change your plan.</p><div class="ac-0a"><a class="btn dark" href="#login">Log in</a><a class="btn line" href="#signup">Create an account</a></div></div>
       <div id="cp-in"><div class="cp" id="cp-b"></div></div>
-      <p class="fine">Example prices and dates. No payment is taken in this preview.</p>
+      <p class="fine">Example prices in US dollars (USD) and dates. No payment is taken in this preview.</p>
     </section>
 
     <section id="ap-cancel-plan" hidden>
@@ -1001,7 +1001,7 @@
 <!-- ===== terms, privacy, refunds: drawn from one list ===== -->
 <main class="pg lg" id="pg-legal" hidden>
   <section class="wrap lg-h">
-    <nav class="lg-tab" aria-label="Legal pages"><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#refunds">Refunds</a><a href="#rules">Rules</a><a href="#cookies">Cookies</a><a href="#licence">Licence</a><a href="#accessibility">Accessibility</a><a href="#dpa">Data processing</a></nav>
+    <nav class="lg-tab" aria-label="Legal pages"><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#refunds">Refunds</a><a href="#delivery">Delivery and cancellation</a><a href="#disclaimer">Disclaimers</a><a href="#rules">Rules</a><a href="#cookies">Cookies</a><a href="#licence">Licence</a><a href="#accessibility">Accessibility</a><a href="#dpa">Data processing</a></nav>
     <h1 class="pw" tabindex="-1" id="lg-t"></h1>
     <p class="pv" id="lg-d"></p>
   </section>
@@ -1009,7 +1009,7 @@
     <nav class="lg-n" id="lg-n" aria-label="On this page"></nav>
     <article class="lg-b" id="lg-b"></article>
   </div>
-  <p class="fine wrap">Draft wording for the design preview. It is not legal advice and has to be checked by a lawyer before launch.</p>
+  <p class="fine wrap">These policies apply to everyone who uses Naqsh. Questions? <a class="tx" href="#contact">Contact us</a>.</p>
 </main>
 
 <dialog class="dg sm" id="dg-ok" aria-labelledby="dg-ok-h"></dialog>
@@ -1028,7 +1028,7 @@
       <div><b>Build</b><a href="#integrations">Integrations</a><a href="#docs">API docs</a><a href="#emails">Emails we send</a><a href="#pieces">Interface pieces</a><a href="#sitemap">Site map</a></div>
     </nav>
   </div>
-  <div class="ft-b"><p>Design preview. The name, prices and plan details are placeholders. Pictures on this page are samples made with Figma AI. Inside the app, a separate set of sample pictures stands in for results until the models are connected; the background removal sample is a stock photo.</p><nav class="ft-lg" aria-label="Legal"><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#refunds">Refunds</a><a href="#rules">Rules</a><a href="#cookies">Cookies</a><a href="#licence">Licence</a><a href="#accessibility">Accessibility</a></nav><a class="ft-up" href="#top" aria-label="Back to top"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
+  <div class="ft-b"><p>Design preview. The name, prices and plan details are placeholders. Pictures on this page are samples made with Figma AI. Inside the app, a separate set of sample pictures stands in for results until the models are connected; the background removal sample is a stock photo.</p><nav class="ft-lg" aria-label="Legal"><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#refunds">Refunds</a><a href="#delivery">Delivery and cancellation</a><a href="#disclaimer">Disclaimers</a><a href="#rules">Rules</a><a href="#cookies">Cookies</a><a href="#licence">Licence</a><a href="#accessibility">Accessibility</a></nav><a class="ft-up" href="#top" aria-label="Back to top"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
   <p class="ft-w" aria-hidden="true">Naqsh</p>
 </footer>
 </div>
@@ -1065,6 +1065,7 @@
 <script src="js/open.js"></script>
 <script src="js/kit.js"></script>
 <script src="js/save.js"></script>
+<script src="js/policies.js"></script>
 <script src="js/legal.js"></script>
 </body>
 </html>

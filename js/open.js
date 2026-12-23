@@ -80,7 +80,7 @@
     ['Learn', [['all-tools', 'All tools'], ['uses', 'Use cases'], ['guides', 'Guides'], ['templates', 'Presets'], ['gallery', 'Sample work'], ['explore', 'Made with Naqsh'], ['help', 'Questions']]],
     ['Build', [['integrations', 'Integrations'], ['docs', 'API docs'], ['status', 'Status'], ['security', 'Security'], ['pieces', 'Interface pieces']]], ['Naqsh', [['about', 'About'], ['news', "What's new"], ['careers', 'Careers'], ['press', 'Press kit'], ['affiliate', 'Affiliates'], ['contact', 'Contact'], ['emails', 'Emails we send']]],
     ['Your account', [['dashboard', 'Dashboard'], ['library', 'Library'], ['activity', 'Activity'], ['history', 'Line history'], ['billing', 'Credits and billing'], ['account', 'Account'], ['safety', 'Log in safety'], ['tickets', 'Support tickets'], ['api', 'API'], ['webhooks', 'Webhooks'], ['playground', 'API playground']]],
-    ['Small print', [['terms', 'Terms'], ['privacy', 'Privacy'], ['refunds', 'Refunds'], ['rules', 'Acceptable use'], ['cookies', 'Cookies'], ['licence', 'Licence'], ['accessibility', 'Accessibility'], ['dpa', 'Data processing']]]];
+    ['Small print', [['terms', 'Terms'], ['privacy', 'Privacy'], ['refunds', 'Refunds'], ['delivery', 'Delivery and cancellation'], ['disclaimer', 'Disclaimers'], ['rules', 'Acceptable use'], ['cookies', 'Cookies'], ['licence', 'Licence'], ['accessibility', 'Accessibility'], ['dpa', 'Data processing']]]];
   $('#smp-g').innerHTML = MAP.map(([h, links]) => `<section><h2>${h}<span>${links.length}</span></h2><ul>${links.map(([k, n]) => `<li><a href="#${k}">${n}</a></li>`).join('')}</ul></section>`).join('');
   $('#smp-n').textContent = `${MAP.reduce((n, g) => n + g[1].length, 0)} pages, in ${MAP.length} groups.`;
 
