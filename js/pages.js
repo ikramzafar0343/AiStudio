@@ -47,7 +47,7 @@ const UI = {
     $('#pl-cards').innerHTML = PLANS.map((p, i) => {
       const mine = NQ.user && NQ.plan === p.id;
       return `<article class="pv in${p.id === 'creator' ? ' best' : ''}" style="--d:${i}"><h3>${p.n}</h3><p>${p.d}</p><b class="amt"><i${pop && p.m ? ' class="pop"' : ''}>$${NQ.per === 'y' ? p.y : p.m}</i>${p.m ? '<span>a month</span>' : ''}</b><small class="pl-y">${!p.m ? 'No monthly charge' : NQ.per === 'y' ? `Billed $${p.yr} a year` : 'Billed every month'}</small>`
-        + `<a class="btn ${p.id === 'creator' ? 'lime' : 'line'}" href="${!NQ.user ? '#signup' : p.m ? '#checkout' : '#billing'}" data-plan="${p.id}"${mine ? ' aria-disabled="true" tabindex="-1"' : ''}>${mine ? 'Your plan' : p.m ? 'Choose ' + p.n : 'Start free'}</a><ul>${p.f.map((f) => `<li>${f}</li>`).join('')}</ul></article>`;
+        + `<a class="btn ${p.id === 'creator' ? 'lime' : 'line'}" href="${!NQ.user ? (p.m ? '#signup' : '#login') : p.m ? '#checkout' : '#billing'}" data-plan="${p.id}"${mine ? ' aria-disabled="true" tabindex="-1"' : ''}>${mine ? 'Your plan' : p.m ? 'Choose ' + p.n : 'Start free'}</a><ul>${p.f.map((f) => `<li>${f}</li>`).join('')}</ul></article>`;
     }).join('');
     $$('[data-tu]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.tu === tu));
     $('#tu-say').textContent = `${UI.fmt(k.n)} credits for $${k.usd}, paid once. ${+(k.usd * 100 / k.n).toFixed(2)} cent${k.usd * 100 === k.n ? '' : 's'} a credit.`;
@@ -60,7 +60,7 @@ const UI = {
   const press = (sel, key, val) => $$(sel).forEach((b) => b.setAttribute('aria-pressed', b.dataset[key] === val));
   const sync = () => {
     press('[data-per]', 'per', NQ.per); drawPlans(per !== NQ.per); per = NQ.per;
-    $$('[data-acct]').forEach((a) => { a.textContent = NQ.user ? 'Dashboard' : 'Start free'; a.setAttribute('href', NQ.user ? '#dashboard' : '#signup'); });
+    $$('[data-acct]').forEach((a) => { a.textContent = NQ.user ? 'Dashboard' : 'Start free'; a.setAttribute('href', NQ.user ? '#dashboard' : '#login'); });
     $$('[data-guest]').forEach((a) => { a.hidden = !!NQ.user; });
   };
   document.addEventListener('click', (e) => {
@@ -222,12 +222,16 @@ const UI = {
     if (/^shared-\d+$/.test(k)) return { k: 'shared', id: 'pg-shared' };
     if (/^guide-[a-z]+$/.test(k)) return { k: 'guide', id: 'pg-guide' }; if (/^use-[a-z]+$/.test(k)) return { k: 'use', id: 'pg-use' };
     return /^[a-z0-9-]+$/i.test(k) && k !== 'top' && !HOST.test(k) && !document.getElementById(k) ? { k: 'lost', id: 'pg-lost' } : null; };
+  // account pages open after logging in; the API pages stay open to read
+  const LOCKED = /^#(dashboard|library|billing|account|team|voices|usage|invoices|invite|notifications|projects|change-plan|cancel-plan|brand|activity|safety|tickets|history|webhooks|result-\d+)$/;
   const show = () => {
     let h = location.hash; if (h === '#app') return;                       // the studio opens over whatever page is showing
     if (NQ.user && (h === '#signup' || h === '#login')) { history.replaceState(null, '', '#dashboard'); h = '#dashboard'; }
+    if (!NQ.user && LOCKED.test(h)) { NQ.next = /^#dashboard$/.test(h) ? {} : { page: h }; history.replaceState(null, '', '#login'); h = '#login'; }
     const v = parse(h), k = v ? v.k : '', fresh = k !== cur; cur = k; window.NQview = k;
     if (fresh) { pages.forEach((p) => { p.hidden = !v || p.id !== v.id; }); home.hidden = !!v; site.classList.toggle('bare', BARE.includes(k)); site.classList.toggle('lt', PLAIN.includes(k) || !!(v && v.tool && 'sd'.includes(VAR[tool(v.tool).out]))); nav.classList.remove('open'); }
     drop(false); nb.classList.toggle('on', !!(v && v.tool)); $$('a', dd).forEach((a) => (a.getAttribute('href') === '#' + k ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+    if (!['login', 'signup', 'forgot', 'reset', 'verify'].includes(k)) NQ.next = null;   // left the login pages: forget what was asked for
     if (v) {
       const el = document.getElementById(v.id); if (v.tool) drawTool(v.tool);
       dispatchEvent(new CustomEvent('nq:view', { detail: { k, fresh } }));

@@ -128,8 +128,14 @@
     app.$('line').focus({ preventScroll: true });
   };
   const shut = () => { if (wrap.hidden) return; Sound.stop(); wrap.hidden = true; site.inert = false; document.body.classList.remove('locked'); if (back && back.focus) back.focus({ preventScroll: true }); };
-  const route = () => (location.hash === '#app' ? openApp() : shut());
-  const go = (toolId, line) => { history.pushState(null, '', '#app'); openApp(); if (toolId) { app.src = null; app.pick(toolId); } if (line) { app.$('line').value = line; app.grow(); } };
+  // the studio needs a login: remember what was asked for, and carry on with it after logging in
+  const route = () => {
+    if (location.hash !== '#app') return shut();
+    if (NQ.user) return openApp();
+    NQ.next = {}; history.replaceState(null, '', '#login'); shut();
+  };
+  const go = (toolId, line) => { if (!NQ.user) { NQ.next = { tool: toolId, line }; location.hash = '#login'; return; } history.pushState(null, '', '#app'); openApp(); if (toolId) { app.src = null; app.pick(toolId); } if (line) { app.$('line').value = line; app.grow(); } };
+  NQ.studio = go;
   addEventListener('hashchange', route); addEventListener('popstate', route);
   document.addEventListener('click', (e) => { const a = e.target.closest('a[href="#app"]'); if (a) { e.preventDefault(); go(a.dataset.tool, a.dataset.line); } });
   addEventListener('keydown', (e) => { if (e.key === 'Escape') menu(false); if (e.key === 'Escape' && !wrap.hidden) { history.replaceState(null, '', location.pathname + location.search + (window.NQview ? '#' + window.NQview : '')); shut(); } });

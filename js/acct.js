@@ -47,7 +47,12 @@
   };
   const eye = (b, on) => { b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Hide password' : 'Show password'); $('use', b).setAttribute('href', on ? '#i-eye-off' : '#i-eye'); };
   wire($('#f-up'), 'Creating your account', (v) => { NQ.user = v; NQ.fresh = true; NQ.emit(); location.hash = '#verify'; toast(`Almost there, ${v.name.split(' ')[0]}. Confirm your email to finish.`); });
-  wire($('#f-in'), 'Logging in', (v) => { const n = v.email.split('@')[0].split(/[._-]/)[0]; NQ.user = { name: n.charAt(0).toUpperCase() + n.slice(1), email: v.email }; NQ.emit(); location.hash = NQ.want ? '#checkout' : '#dashboard'; toast('You are logged in.'); });
+  wire($('#f-in'), 'Logging in', (v) => { const n = v.email.split('@')[0].split(/[._-]/)[0]; NQ.user = { name: n.charAt(0).toUpperCase() + n.slice(1), email: v.email }; NQ.emit(); toast('You are logged in.');
+    const n2 = NQ.next || {}; NQ.next = null;
+    if (NQ.want) location.hash = '#checkout';
+    else if (n2.page) location.hash = n2.page;
+    else { history.replaceState(null, '', '#dashboard'); UI.show(); NQ.studio(n2.tool, n2.line); }   // the dashboard waits behind the studio
+  });
 
   // ---------- one result, drawn the same way everywhere ----------
   const TAG = { image: 'Picture', cutout: 'Cut-out', video: 'Video', upscale: 'Video', voice: 'Voice', music: 'Music', text: 'Text', solid: '3D' };

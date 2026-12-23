@@ -1,9 +1,7 @@
 // Downloads, and keeping a sample session when the page is refreshed. Everything happens in the browser.
 {
-  const KEY = 'naqsh-demo', KEEP = ['user', 'plan', 'per', 'want', 'credits', 'seq', 'items', 'log', 'inv', 'staff'];
-
-  // ---------- session: lasts until this tab is closed, or until you log out ----------
-  try { const d = JSON.parse(sessionStorage.getItem(KEY)); if (d) KEEP.forEach((k) => { if (k in d) NQ[k] = d[k]; }); } catch (e) { /* storage is blocked or damaged: start fresh */ }
+  // ---------- session: lasts until this tab is closed, or until you log out (data.js reads it back) ----------
+  const { KEY, KEEP } = SESSION;
   const keep = () => {
     try {
       if (!NQ.user && !NQ.staff) return sessionStorage.removeItem(KEY);

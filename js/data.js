@@ -94,3 +94,7 @@ const NQ = {
 };
 NQ.log = NQ.items.map((it) => ({ tool: it.tool, days: it.days, cost: it.cost }));
 NQ.credits = 120 - NQ.log.reduce((n, l) => n + l.cost, 0);
+
+// ---------- the sample session, read back before anything is drawn (save.js writes it) ----------
+const SESSION = { KEY: 'naqsh-demo', KEEP: ['user', 'plan', 'per', 'want', 'credits', 'seq', 'items', 'log', 'inv', 'staff'] };
+try { const d = JSON.parse(sessionStorage.getItem(SESSION.KEY)); if (d) SESSION.KEEP.forEach((k) => { if (k in d) NQ[k] = d[k]; }); } catch (e) { /* storage is blocked or damaged: start fresh */ }
