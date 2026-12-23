@@ -57,7 +57,8 @@
     const b = e.target.closest('[data-uk], [data-ud], [data-ug-csv], [data-nv], [data-nv-demo], [data-nv-pdf], [data-ak], [data-ak-copy], [data-ak-code], [data-ak-hide], [data-ak-out]'); if (!b) return; const d = b.dataset;
     if (d.uk) { uk = d.uk; drawUsage(); $(`[data-uk="${uk}"]`).focus(); }
     else if (d.ud) { days = +d.ud; drawUsage(); $(`[data-ud="${days}"]`).focus(); }
-    else if ('ugCsv' in d || 'nvPdf' in d) UI.toast('Downloads are switched off in this preview.');
+    else if ('ugCsv' in d) UI.saveUsage();
+    else if ('nvPdf' in d) UI.saveInvoice();
     else if (d.nv) { open = +d.nv; drawInv(); $(`[data-nv="${open}"]`).focus(); }
     else if ('nvDemo' in d) { demo = true; drawInv(); $('[data-nv="0"]').focus(); }
     else if (d.ak) { lang = d.ak; drawApi(); $(`[data-ak="${lang}"]`).focus(); }

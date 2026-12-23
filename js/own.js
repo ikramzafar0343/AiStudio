@@ -22,7 +22,7 @@
     const b = e.target.closest('[data-go], [data-mail], [data-del]'); if (!b) return; const d = b.dataset;
     if (d.go) { mark(d.go); spy.hold = true; clearTimeout(spy.t); spy.t = setTimeout(() => { spy.hold = false; }, 900); document.getElementById(d.go).scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); }
     else if (d.mail) { NQ.mail[d.mail] = !NQ.mail[d.mail]; b.setAttribute('aria-checked', NQ.mail[d.mail]); UI.toast(NQ.mail[d.mail] ? 'You will get this email.' : 'This email is off.'); }
-    else UI.ask({ title: 'Delete your account?', yes: 'Delete my account', danger: true, note: 'Preview only. Nothing is stored, so this just logs you out.',
+    else UI.ask({ title: 'Delete your account?', yes: 'Delete my account', danger: true, note: 'Preview only. No real account exists, so this just logs you out.',
       lines: ['Your profile, your Library and the credits you have left are removed for good.', 'A paid plan stops at once, with no further charge.'],
       run: () => { NQ.user = null; NQ.want = ''; NQ.plan = 'free'; NQ.emit(); location.hash = '#top'; UI.toast('Account deleted in this preview.'); } });
   });
@@ -73,7 +73,7 @@
     else if (b.dataset.rt === 'link') { NQ.shared.add(it.id); say(b, location.href.replace(/#.*$/, '') + '#shared-' + it.id, 'Link copied'); if (!$('.rt-sh', box)) b.insertAdjacentHTML('afterend', UI.sharedLink(it.id)); }
     else if (b.dataset.rt === 'fav') { const on = !NQ.fav.has(it.id); on ? NQ.fav.add(it.id) : NQ.fav.delete(it.id); b.setAttribute('aria-pressed', on); $('span', b).textContent = on ? 'In favourites' : 'Add to favourites'; UI.toast(on ? 'Added to your favourites.' : 'Taken out of your favourites.'); }
     else if (b.dataset.rt === 'dir') UI.pickFolder(it);
-    else if (b.dataset.rt === 'save') UI.toast('Downloads are switched off in this preview.');
+    else if (b.dataset.rt === 'save') UI.saveResult();
     else { const i = NQ.items.indexOf(it); NQ.items.splice(i, 1); it.gone = 0; NQ.bin.unshift(it); NQ.emit(); location.hash = '#library'; UI.toast('Moved to the trash.', 'Undo', () => { NQ.bin.splice(NQ.bin.indexOf(it), 1); NQ.items.splice(i, 0, it); NQ.emit(); }); }
   });
   addEventListener('nq:view', (e) => { if (e.detail.k !== 'result') { quiet(); shown = 0; box.innerHTML = ''; } });

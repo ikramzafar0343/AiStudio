@@ -3,7 +3,17 @@
 <head>
 <meta charset="utf-8">
 <title>Naqsh AI studio</title>
-<meta name="claude:search" content="Design preview for Naqsh, an all in one AI media studio. A home page with notched image frames and a working studio preview, plus pages for pricing, each of the fourteen tools, sign up, log in, a dashboard, a library and credits and billing. Light page, black, lime and blue. Results, prices and accounts are samples.">
+<meta name="description" content="Naqsh is one studio for pictures, video, voice, music and 3D. Write one line, pick a result and send it to the next tool.">
+<meta name="theme-color" content="#1a66e8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Naqsh AI studio">
+<meta property="og:description" content="Pictures, video, voice, music and 3D in a single studio.">
+<meta property="og:url" content="https://naqsh-ai-studio.vercel.app/">
+<meta property="og:image" content="https://naqsh-ai-studio.vercel.app/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <link rel="preload" href="font/Nourd-Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -1054,7 +1064,7 @@
 <script src="js/self.js"></script>
 <script src="js/open.js"></script>
 <script src="js/kit.js"></script>
+<script src="js/save.js"></script>
 <script src="js/legal.js"></script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
